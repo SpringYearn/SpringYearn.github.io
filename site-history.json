@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Matched the Milestones heading to the homepage section typography."
+      "Updated the dates of two illustration projects."
     ],
     "zh": [
-      "統一首頁「里程碑」的標題字型。"
+      "更新兩件繪畫作品的日期。"
     ]
   },
   "releases": [
+    {
+      "version": "V.125",
+      "date": "2026-12-04",
+      "en": ["Updated the dates of two illustration projects."],
+      "zh": ["更新兩件繪畫作品的日期。"]
+    },
     {
       "version": "V.124",
       "date": "2026-11-26",

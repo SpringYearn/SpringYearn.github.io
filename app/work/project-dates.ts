@@ -5,7 +5,7 @@ export type ProjectDates = {
   recorded?: string;
 };
 
-// Public publication records and matched original-file timestamps, in Asia/Taipei.
+// Publication records, confirmed work dates, and matched source-file timestamps in Asia/Taipei.
 // Missing values are deliberate; checkout / website upload dates are not artwork dates.
 export const projectDates: Record<string, ProjectDates> = {
   "01": { published: "2026-03-31", created: "2026-03-31", updated: "2026-03-31" },
@@ -32,5 +32,7 @@ export const projectDates: Record<string, ProjectDates> = {
   "23": { updated: "2025-01-15" },
   "24": { updated: "2025-01-15" },
   "25": { updated: "2024-06-21" },
+  "26": { recorded: "2026-06-23" },
+  "27": { recorded: "2026-06-14" },
   "28": { published: "2025-02-12", created: "2025-02-12", updated: "2025-02-12" },
 };

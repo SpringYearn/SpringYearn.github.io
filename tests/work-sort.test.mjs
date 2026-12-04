@@ -45,6 +45,12 @@ test("publication dates use the site's Taipei timezone, independently of file cr
   for (const dates of Object.values(projectDates)) {
     for (const value of Object.values(dates)) assert.match(value, /^\d{4}(?:-\d{2}){0,2}$/);
   }
-  for (const id of ["19", "26", "27"]) assert.equal(projectDates[id], undefined);
+  assert.equal(projectDates["19"], undefined);
+  assert.deepEqual(projectDates["26"], { recorded: "2026-06-23" });
+  assert.deepEqual(projectDates["27"], { recorded: "2026-06-14" });
+  const illustrations = projects.filter(project => project.category === "drawing");
+  for (const key of ["date", "updated"]) {
+    assert.deepEqual(sortWorkProjects(illustrations, projectDates, key, "desc").slice(0, 2).map(project => project.id), ["26", "27"]);
+  }
   for (const id of ["13", "14", "15", "16", "17", "18", "22", "23", "24", "25"]) assert.equal(projectDates[id].created, undefined);
 });

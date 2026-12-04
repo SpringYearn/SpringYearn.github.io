@@ -11,7 +11,7 @@ export function WorkDate({ id, language, basis = "date" }: { id: string; languag
     published: zh ? "發布於" : "Published",
     created: zh ? "建立於" : "File created",
     updated: zh ? "" : (basis === "updated" ? "File modified" : "File clue"),
-    recorded: zh ? "年份紀錄" : "Recorded",
+    recorded: "",
   };
   const label = labels[source];
   const details = [
