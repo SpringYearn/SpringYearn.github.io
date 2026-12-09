@@ -1360,6 +1360,7 @@ html.archive-is-transitioning { overflow: hidden; }
 }
 .lab-card-foot {
   justify-content: flex-start;
+  flex-wrap: wrap;
   padding-top: 1rem;
   border-top: 1px solid rgba(var(--foreground-rgb),0.13);
   color: var(--muted-foreground);
@@ -1368,6 +1369,14 @@ html.archive-is-transitioning { overflow: hidden; }
   margin-left: auto;
   color: var(--muted-foreground);
 }
+.lab-download-total {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  font-variant-numeric: tabular-nums;
+}
+.lab-download-total strong { color: var(--fg); font-weight: 650; }
+.lab-access-note .lab-download-note { margin-top: .5rem; font-size: .75rem; }
 .lab-status-dot {
   width: 6px;
   height: 6px;

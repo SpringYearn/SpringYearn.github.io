@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Updated the dates of two illustration projects."
+      "Added automatically updated download totals to LAB."
     ],
     "zh": [
-      "更新兩件繪畫作品的日期。"
+      "LAB 新增自動更新的總下載量。"
     ]
   },
   "releases": [
+    {
+      "version": "V.126",
+      "date": "2026-12-09",
+      "en": ["Added automatically updated download totals to LAB."],
+      "zh": ["LAB 新增自動更新的總下載量。"]
+    },
     {
       "version": "V.125",
       "date": "2026-12-04",

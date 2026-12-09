@@ -33,9 +33,10 @@ const copy = {
   },
 };
 
-export function LabDownload({ project, language }: {
+export function LabDownload({ project, language, recordDownload }: {
   project: (typeof labExperiments)[number];
   language: "en" | "zh";
+  recordDownload: (projectId: string) => Promise<void>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const controller = useRef<AbortController | null>(null);
@@ -67,7 +68,7 @@ export function LabDownload({ project, language }: {
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!build || busy) return;
+    if (!build || busy || controller.current) return;
     const form = event.currentTarget;
     const password = new FormData(form).get("password");
     form.reset();
@@ -101,6 +102,7 @@ export function LabDownload({ project, language }: {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
       setMessage("success");
+      void recordDownload(project.id).catch(() => {});
     } catch (error) {
       if (dialog.current?.open && !request.signal.aborted) {
         setMessage(error instanceof Error && error.message === "ACCESS_DENIED" ? "denied" : "failed");

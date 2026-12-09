@@ -7,6 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown } from "lucide
 import { useSiteLanguage } from "../site-language";
 import { labExperiments } from "../lab-data";
 import { LabDownload } from "./lab-download";
+import { historicalDownloadEstimates, useLabDownloadTotals } from "./download-totals";
 import { LabAuthorIntro } from "./lab-author-intro";
 import { ResourceSections } from "../resources/resource-sections";
 import { SortSelect } from "../sort-select";
@@ -21,6 +22,8 @@ const copy = {
     access: "These experimental builds are available for authorized testing only. To request a download, please contact SpringYearn directly for access.",
     buildLanguage: "Build language",
     languageNotice: "Most files currently available here are Traditional Chinese versions.",
+    downloadTotal: "Total downloads",
+    downloadNote: "Existing builds include an estimated starting count of 10 to 50. New downloads are added when the site starts them after verification.",
     sort: "Sort by", direction: "Order", asc: "Ascending", desc: "Descending",
     sortKeys: { original: "Original order", updated: "Last updated", created: "Created date", name: "Name", type: "Tool type" },
     sorted: "Current order:",
@@ -33,6 +36,8 @@ const copy = {
     access: "此實驗版本僅提供授權測試。若需要下載，請直接聯絡 SpringYearn 取得存取權限。",
     buildLanguage: "版本語言",
     languageNotice: "目前大多數檔案都是繁體中文版本。",
+    downloadTotal: "總下載量",
+    downloadNote: "既有版本含 10 到 50 次的估算基準。通過驗證後由網站啟動的新下載會自動累計。",
     sort: "排列依據", direction: "排列方向", asc: "升序", desc: "降序",
     sortKeys: { original: "原始順序", updated: "最後更新日", created: "建立日期", name: "名稱", type: "工具類型" },
     sorted: "目前排列：",
@@ -40,7 +45,9 @@ const copy = {
 };
 
 export function LabContent({ showResourceSections = false }: { showResourceSections?: boolean }) {
-  const { language } = useSiteLanguage();
+  const { language, locale } = useSiteLanguage();
+  const { counts, recordDownload } = useLabDownloadTotals();
+  const numberFormat = new Intl.NumberFormat(locale);
   const [sortKey, setSortKey] = useState<LabSortKey>("updated");
   const [sortDirection, setSortDirection] = useState<LabSortDirection>("desc");
   const projects = useMemo(() => sortLabProjects(labExperiments, sortKey, sortDirection), [sortKey, sortDirection]);
@@ -59,7 +66,7 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
       </section>
       <section className="section-block lab-records" aria-labelledby="lab-platform-title">
         <div className="lab-platform-heading"><h2 id="lab-platform-title">DaVinci Resolve / Fusion · Blender</h2></div>
-        <div className="lab-access-note"><div><p>{t.access}</p><p className="lab-language-note"><span>{t.buildLanguage}</span>{t.languageNotice}</p></div><Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link></div>
+        <div className="lab-access-note"><div><p>{t.access}</p><p className="lab-language-note"><span>{t.buildLanguage}</span>{t.languageNotice}</p><p className="lab-download-note">{t.downloadNote}</p></div><Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link></div>
         <div className="lab-sort-controls lab-sort-panel">
           <SortSelect id="lab-sort-key" label={t.sort} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
           <fieldset className="lab-sort-direction"><legend className="sr-only">{t.direction}</legend>
@@ -83,8 +90,12 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
               </div>
               <div className="lab-card-foot">
                 <span className="status-pill"><span className="lab-status-dot" aria-hidden="true" />{experiment.status[language]}</span>
+                <span className="lab-download-total">
+                  {t.downloadTotal}
+                  <strong>{counts ? numberFormat.format((counts[experiment.id] ?? 0) + (historicalDownloadEstimates[experiment.id] ?? 0)) : "—"}</strong>
+                </span>
               </div>
-              <LabDownload project={experiment} language={language} />
+              <LabDownload project={experiment} language={language} recordDownload={recordDownload} />
             </article>
           ))}
         </div>

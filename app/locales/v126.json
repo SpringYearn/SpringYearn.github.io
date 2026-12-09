@@ -1,0 +1,29 @@
+[
+  {
+    "id": "v126.release",
+    "en": "Added automatically updated download totals to LAB.",
+    "zh": "LAB 新增自動更新的總下載量。",
+    "ja": "LAB に自動更新されるダウンロード総数を追加しました。",
+    "ko": "LAB에 자동으로 갱신되는 총 다운로드 수를 추가했어요.",
+    "ru": "В LAB добавлено автоматически обновляемое число загрузок.",
+    "vi": "Đã thêm tổng lượt tải tự động cập nhật vào LAB."
+  },
+  {
+    "id": "v126.lab-download-total",
+    "en": "Total downloads",
+    "zh": "總下載量",
+    "ja": "総ダウンロード数",
+    "ko": "총 다운로드 수",
+    "ru": "Всего загрузок",
+    "vi": "Tổng lượt tải"
+  },
+  {
+    "id": "v126.lab-download-note",
+    "en": "Existing builds include an estimated starting count of 10 to 50. New downloads are added when the site starts them after verification.",
+    "zh": "既有版本含 10 到 50 次的估算基準。通過驗證後由網站啟動的新下載會自動累計。",
+    "ja": "既存のビルドには10〜50件の推定初期値が含まれます。認証後にサイトが開始したダウンロードは自動で加算されます。",
+    "ko": "기존 빌드는 추정 시작값 10~50회를 포함합니다. 인증 후 사이트에서 시작한 다운로드는 자동으로 더해집니다.",
+    "ru": "Для существующих сборок учтена начальная оценка в 10–50 загрузок. Новые загрузки, начатые сайтом после проверки доступа, добавляются автоматически.",
+    "vi": "Các bản dựng hiện có gồm mức ước tính ban đầu từ 10 đến 50 lượt. Lượt tải do trang web bắt đầu sau khi xác minh sẽ được cộng tự động."
+  }
+]
