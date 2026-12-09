@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added automatically updated download totals to LAB."
+      "Made the visitor count load immediately and refresh in the background."
     ],
     "zh": [
-      "LAB 新增自動更新的總下載量。"
+      "改善總瀏覽人數的載入與背景更新。"
     ]
   },
   "releases": [
+    {
+      "version": "V.127",
+      "date": "2026-12-09",
+      "en": ["Made the visitor count load immediately and refresh in the background."],
+      "zh": ["改善總瀏覽人數的載入與背景更新。"]
+    },
     {
       "version": "V.126",
       "date": "2026-12-09",

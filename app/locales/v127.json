@@ -1,0 +1,29 @@
+[
+  {
+    "id": "v127.release",
+    "en": "Made the visitor count load immediately and refresh in the background.",
+    "zh": "改善總瀏覽人數的載入與背景更新。",
+    "ja": "訪問者数の表示を高速化し、バックグラウンドで更新するようにしました。",
+    "ko": "방문자 수를 바로 표시하고 백그라운드에서 갱신하도록 개선했어요.",
+    "ru": "Число посетителей отображается сразу и обновляется в фоновом режиме.",
+    "vi": "Số khách truy cập hiển thị ngay và được cập nhật trong nền."
+  },
+  {
+    "id": "v127.visitors.cached",
+    "en": "Showing the last confirmed count. Select to refresh.",
+    "zh": "顯示最近確認的數字。點一下可重新讀取。",
+    "ja": "最後に確認した人数を表示しています。選択して更新できます。",
+    "ko": "마지막으로 확인한 수치예요. 누르면 새로 불러옵니다.",
+    "ru": "Показано последнее подтверждённое значение. Нажмите, чтобы обновить.",
+    "vi": "Đang hiển thị số liệu đã xác nhận gần nhất. Chọn để cập nhật."
+  },
+  {
+    "id": "v127.visitors.note",
+    "en": "Includes historical totals and visitors counted by browser. Different browsers or devices may count separately.",
+    "zh": "包含歷史累計與之後按瀏覽器統計的訪客。不同瀏覽器或裝置可能分別計入。",
+    "ja": "過去の累計とブラウザー単位の訪問者数を含みます。ブラウザーや端末が異なる場合は別々に数えることがあります。",
+    "ko": "기존 누계와 브라우저별 방문자 수를 합산합니다. 브라우저나 기기가 다르면 별도로 집계될 수 있어요.",
+    "ru": "Включает прежний итог и посетителей, учтённых по браузерам. Разные браузеры или устройства могут учитываться отдельно.",
+    "vi": "Gồm tổng số trước đây và khách truy cập tính theo trình duyệt. Các trình duyệt hoặc thiết bị khác nhau có thể được tính riêng."
+  }
+]

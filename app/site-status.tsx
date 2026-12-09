@@ -5,11 +5,10 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import history from "../site-history.json";
 import { groupReleasesByDate } from "./site-history";
-import { getVisitors } from "./visitor-count";
+import { getCachedVisitors, getVisitors, VISITOR_REFRESH_MS, VISITOR_SNAPSHOT } from "./visitor-count";
 
 const lastUpdated = process.env.NEXT_PUBLIC_SITE_UPDATED || history.initialLastUpdated;
 const displayDate = lastUpdated.replaceAll("-", ".");
-const VISITOR_BASELINE = 3280;
 const [latestDay, ...pastDays] = groupReleasesByDate(history.releases);
 
 const copy = {
@@ -25,9 +24,8 @@ const copy = {
     allDailyUpdates: "All updates for this day",
     showUpdate: "View update summary",
     replayVisitors: "Replay visitor count animation",
-    pending: "Loading visitor count",
-    unavailable: "Visitor count temporarily unavailable",
-    note: "Includes the historical baseline and estimated unique visitors counted since the statistics service changed on 2026-10-03. Different browsers or devices may count separately. Powered by Busuanzi / 9420.",
+    cached: "Showing the last confirmed count. Select to refresh.",
+    note: "Includes historical totals and visitors counted by browser. Different browsers or devices may count separately.",
   },
   zh: {
     status: "狀態",
@@ -41,9 +39,8 @@ const copy = {
     allDailyUpdates: "查看當日全部更新",
     showUpdate: "查看更新內容",
     replayVisitors: "重播瀏覽人數動畫",
-    pending: "正在讀取瀏覽人數",
-    unavailable: "瀏覽人數暫時無法讀取",
-    note: "包含歷史基準值與 2026-10-03 更換統計服務後累計的訪客估計值；不同瀏覽器或裝置可能分別計算。統計由不蒜子 / 9420 提供。",
+    cached: "顯示最近確認的數字。點一下可重新讀取。",
+    note: "包含歷史累計與之後按瀏覽器統計的訪客。不同瀏覽器或裝置可能分別計入。",
   },
 };
 
@@ -71,8 +68,10 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
   const [replay, setReplay] = useState(0);
   const lastVisitorReplay = useRef(-Infinity);
   const [visitorReplay, setVisitorReplay] = useState(0);
-  const [visitors, setVisitors] = useState<number | null>(null);
-  const [countState, setCountState] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [visitors, setVisitors] = useState(VISITOR_SNAPSHOT);
+  const [liveTotal, setLiveTotal] = useState(false);
+  const [visitorRefresh, setVisitorRefresh] = useState(0);
+  const visitorNoteId = useId();
 
   const keepSummaryOpen = () => {
     if (closeSummaryTimer.current) clearTimeout(closeSummaryTimer.current);
@@ -96,12 +95,12 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
   }, []);
 
   const animateVisitors = useCallback(() => {
-    if (visitors === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const now = performance.now();
     if (now - lastVisitorReplay.current < 1100) return;
     lastVisitorReplay.current = now;
     setVisitorReplay((value) => value + 1);
-  }, [visitors]);
+  }, []);
 
   useEffect(() => {
     const element = root.current;
@@ -114,9 +113,8 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
   }, [animateDate]);
 
   useEffect(() => {
-    // Wait for a real count and visibility; scrolling before it loads is safe.
     const element = root.current;
-    if (!element || visitors === null) return;
+    if (!element) return;
     if (!("IntersectionObserver" in window)) { animateVisitors(); return; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { animateVisitors(); observer.disconnect(); }
@@ -127,36 +125,49 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
 
   useEffect(() => {
     // Local QA and the private backup must not contaminate the public total.
-    if (window.location.hostname !== "springyearn.github.io") {
-      const timer = setTimeout(() => setCountState("unavailable"), 0);
-      return () => clearTimeout(timer);
-    }
+    if (window.location.hostname !== "springyearn.github.io") return;
     let active = true;
-    let attempts = 0;
-    let retry: ReturnType<typeof setTimeout> | undefined;
-    const load = () => {
-      if (!active) return;
-      if (retry) clearTimeout(retry);
-      attempts += 1;
-      setCountState("loading");
-      getVisitors().then((count) => {
-        if (active) { setVisitors(count); setCountState("ready"); }
-      }).catch(() => {
-        if (!active) return;
-        setCountState("unavailable");
-        if (attempts < 3) retry = setTimeout(load, attempts * 3000);
-      });
+    let loading = false;
+    let retryDelay = 1000;
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = (delay: number) => {
+      clearTimeout(timer);
+      timer = setTimeout(load, delay);
     };
-    const online = () => { attempts = 0; load(); };
-    retry = setTimeout(load, 0);
-    window.addEventListener("online", online);
-    return () => { active = false; clearTimeout(retry); window.removeEventListener("online", online); };
-  }, []);
+    const load = async () => {
+      if (!active || loading || document.hidden) return;
+      setVisitors(current => Math.max(current, getCachedVisitors()));
+      if (!navigator.onLine) { setLiveTotal(false); return; }
+      loading = true;
+      try {
+        const count = await getVisitors();
+        if (!active) return;
+        setVisitors(current => Math.max(current, count));
+        setLiveTotal(true);
+        retryDelay = 1000;
+        schedule(VISITOR_REFRESH_MS);
+      } catch {
+        if (!active) return;
+        setLiveTotal(false);
+        schedule(retryDelay);
+        retryDelay = Math.min(retryDelay * 4, VISITOR_REFRESH_MS);
+      } finally {
+        loading = false;
+      }
+    };
+    schedule(0);
+    window.addEventListener("online", load);
+    document.addEventListener("visibilitychange", load);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      window.removeEventListener("online", load);
+      document.removeEventListener("visibilitychange", load);
+    };
+  }, [visitorRefresh]);
 
-  const displayedVisitors = visitors === null ? null : VISITOR_BASELINE + visitors;
-  const countText = displayedVisitors === null ? "—" : displayedVisitors.toLocaleString("en-US");
-  const countLabel = countState === "ready" ? `${t.visitors}: ${countText}`
-    : countState === "loading" ? t.pending : t.unavailable;
+  const countText = visitors.toLocaleString("en-US");
+  const countLabel = `${t.visitors}: ${countText}`;
 
   return <Localized>{(
     <div className="site-status" ref={root}>
@@ -246,14 +257,21 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
         className="status-visitors"
         onPointerEnter={animateVisitors}
         onFocus={animateVisitors}
-        onClick={animateVisitors}
-        aria-label={`${countLabel}. ${countState === "ready" ? `${t.replayVisitors}. ` : ""}${t.note}`}
+        onClick={() => {
+          animateVisitors();
+          if (!liveTotal) setVisitorRefresh(value => value + 1);
+        }}
+        aria-label={countLabel}
+        aria-describedby={visitorNoteId}
+        data-count-source={liveTotal ? "live" : "saved"}
       >
         <span className="status-label">{t.visitors}</span>
         <span className="status-count" aria-live="polite" aria-label={countLabel}>
-          {visitors === null ? "—" : <RollingDigits value={countText} replay={visitorReplay} className="status-count-digits" />}
+          <RollingDigits value={countText} replay={visitorReplay} className="status-count-digits" />
         </span>
-        <span className="status-note" role="tooltip">{countState === "unavailable" ? `${t.unavailable}。` : ""}{t.note}</span>
+        <span id={visitorNoteId} className="status-note" role="tooltip">
+          {liveTotal ? <>{t.replayVisitors}{". "}</> : <>{t.cached}{" "}</>}{t.note}
+        </span>
       </button>
       <div className="status-version">
         <span className="status-label">{t.version}</span>

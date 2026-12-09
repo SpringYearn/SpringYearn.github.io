@@ -46,10 +46,10 @@ test("all eight original records and the full checkpoint survive the new LAB pro
   assert.equal(records[12].platform, "blender");
 });
 
-test("V.126 extends V.125 without changing existing releases or date automation", () => {
-  const before = JSON.parse(execFileSync("git", ["show", "77e6f64214aa61bd40cc99a8f3c25c146fd26179:site-history.json"], { encoding: "utf8" }));
+test("V.127 extends V.126 without changing existing releases or date automation", () => {
+  const before = JSON.parse(execFileSync("git", ["show", "25be86390e5dce96ca36054e5c32a32a5850e07a:site-history.json"], { encoding: "utf8" }));
   const after = JSON.parse(read("site-history.json"));
-  assert.equal(after.releases[0].version, "V.126");
+  assert.equal(after.releases[0].version, "V.127");
   assert.deepEqual(after.releases.slice(1), before.releases);
   for (const key of ["initialLastUpdated", "previousReleaseCommit", "timeZone"]) {
     assert.equal(after[key], before[key]);
@@ -58,7 +58,7 @@ test("V.126 extends V.125 without changing existing releases or date automation"
     const unwrapped=read(path).replace(/^import \{ Localized \} from .*;\r?\n/m,"").replaceAll("<Localized>{","").replaceAll("}</Localized>","");
     assert.equal(unwrapped.replaceAll("\r\n","\n"),gitFile(path).replaceAll("\r\n","\n"),path+" logic changed unexpectedly");
   }
-  assert.match(read("app/site-status.tsx"), /const VISITOR_BASELINE = 3280/);
+  assert.match(read("app/visitor-count.ts"), /const VISITOR_BASELINE = 3280/);
   for (const path of ["scripts/build-github.mjs", "app/interaction-audio.tsx", "app/cursor-trail.tsx", "app/pointer-burst.tsx"]) {
     assert.equal(read(path).replaceAll("\r\n", "\n"), gitFile(path).replaceAll("\r\n", "\n"), path + " changed unexpectedly");
   }

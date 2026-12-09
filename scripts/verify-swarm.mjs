@@ -52,11 +52,12 @@ async function context(options={}){
   });
   // A whiteboard view check must never change the public board or send email.
   await context.route('https://springyearn-whiteboard.springyearn.chatgpt.site/api/**',async route=>{
-    if(new URL(route.request().url()).pathname.endsWith('/session'))return route.fulfill({json:{token:'a'.repeat(64),owner:'00000000-0000-4000-8000-000000000076'}});
+    const path=new URL(route.request().url()).pathname;
+    if(path==='/api/site-visitors')return route.fulfill({json:{count:1}});
+    if(path.endsWith('/session'))return route.fulfill({json:{token:'a'.repeat(64),owner:'00000000-0000-4000-8000-000000000076'}});
     if(route.request().method()!=='GET')throw new Error('Verification attempted a public write');
     return route.fulfill({json:{board:{id:1,revision:1,epoch:1},boards:[{id:1,revision:1,epoch:1}],requested:false,emailReady:true,strokes:[],undoId:null}});
   });
-  await context.route('https://busuanzi.9420.ltd/api',route=>route.fulfill({json:{success:true,data:{site_uv:1}}}));
   return context;
 }
 async function clean(page){

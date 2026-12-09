@@ -2,58 +2,89 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 let moduleId = 0;
+const visitorIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const endpoint = "https://springyearn-whiteboard.springyearn.chatgpt.site/api/site-visitors";
+const newClient = () => import("../app/visitor-count.ts?test=" + ++moduleId);
+const reply = count => Response.json({ count });
+
 async function withClient(run) {
-  const original = { window: globalThis.window, localStorage: globalThis.localStorage, fetch: globalThis.fetch };
-  globalThis.window = { location: { origin: "https://springyearn.github.io" } };
+  const original = { localStorage: globalThis.localStorage, fetch: globalThis.fetch };
   const storage = new Map();
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
-  const { getVisitors } = await import("../app/visitor-count.ts?test=" + ++moduleId);
-  try { await run(getVisitors, storage); }
+  try { await run(await newClient(), storage); }
   finally { Object.assign(globalThis, original); }
 }
-const reply = count => Response.json({ success: true, data: { site_uv: count } }, { headers: { "Set-Bsz-Identity": "signed-anonymous-id" } });
 
-test("one server-backed UV request is shared across concurrent callers and route reuse", () => withClient(async (getVisitors, storage) => {
-  let calls = 0;
+test("first visit shares one registration and reload reuses the same browser ID", () => withClient(async (client, storage) => {
+  const requests = [];
   globalThis.fetch = async (url, options) => {
-    calls++;
-    assert.equal(url, "https://busuanzi.9420.ltd/api");
+    assert.equal(url, endpoint);
     assert.equal(options.method, "POST");
-    assert.equal(options.headers.get("x-bsz-referer"), "https://springyearn.github.io/");
     assert.equal(options.credentials, "omit");
+    assert.equal(options.headers, undefined);
+    assert.match(options.body, visitorIdPattern);
+    requests.push(options.body);
     return reply(27);
   };
-  assert.deepEqual(await Promise.all([getVisitors(), getVisitors()]), [27, 27]);
-  assert.equal(await getVisitors(), 27);
-  assert.equal(calls, 1);
-  assert.equal(storage.get("sy-busuanzi-identity"), "signed-anonymous-id");
+  const expected = client.VISITOR_SNAPSHOT + 27;
+  assert.deepEqual(await Promise.all([client.getVisitors(), client.getVisitors()]), [expected, expected]);
+  assert.equal(await client.getVisitors(), expected);
+  assert.equal(requests.length, 1);
+  assert.equal(storage.get("springyearn:visitor-id"), requests[0]);
+  const reloaded = await newClient();
+  assert.equal(reloaded.getCachedVisitors(), expected);
+  assert.equal(await reloaded.getVisitors(), expected);
+  assert.deepEqual(requests, [requests[0], requests[0]]);
 }));
 
-test("a failed first request does not permanently poison visitor statistics", () => withClient(async getVisitors => {
-  let calls = 0;
-  globalThis.fetch = async () => ++calls === 1 ? new Response("upstream outage", { status: 502 }) : reply(28);
-  await assert.rejects(getVisitors(), /unavailable/);
-  assert.equal(await getVisitors(), 28);
-  assert.equal(calls, 2);
+test("a slow or failed request keeps the verified snapshot and can retry with the same ID", () => withClient(async client => {
+  const requests = [];
+  let rejectRead;
+  globalThis.fetch = async (_, options) => {
+    requests.push(options.body);
+    return requests.length === 1 ? new Promise((_, reject) => { rejectRead = reject; }) : reply(1);
+  };
+  const pending = client.getVisitors();
+  assert.equal(client.VISITOR_BASELINE, 3280);
+  assert.equal(client.getCachedVisitors(), client.VISITOR_SNAPSHOT);
+  rejectRead(new Error("offline"));
+  await assert.rejects(pending, /offline/);
+  assert.equal(client.getCachedVisitors(), client.VISITOR_SNAPSHOT);
+  assert.equal(await client.getVisitors(), client.VISITOR_SNAPSHOT + 1);
+  assert.equal(requests[0], requests[1]);
 }));
 
-test("invalid counts cannot turn into fabricated totals and remain retryable", () => withClient(async getVisitors => {
-  for (const count of [-1, 1.25, "5", null, Number.MAX_SAFE_INTEGER + 1]) {
+test("already-counted visitors get a read-only total and never send the old identity", () => withClient(async (client, storage) => {
+  storage.set("sy-busuanzi-identity", "existing-signed-id");
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, endpoint);
+    assert.equal(options.method, undefined);
+    assert.equal(options.body, undefined);
+    assert.equal(options.headers, undefined);
+    return reply(29);
+  };
+  assert.equal(await client.getVisitors(), client.VISITOR_SNAPSHOT + 29);
+  assert.equal(storage.has("springyearn:visitor-id"), false);
+}));
+
+test("invalid or smaller upstream counts leave the last confirmed number intact", () => withClient(async (client, storage) => {
+  const cached = client.VISITOR_SNAPSHOT + 4;
+  storage.set("springyearn:visitor-count", String(cached));
+  for (const count of [-1, 1.25, "5", null, Number.MAX_SAFE_INTEGER]) {
     globalThis.fetch = async () => reply(count);
-    await assert.rejects(getVisitors(), /Invalid visitor count/);
+    await assert.rejects(client.getVisitors(), /Invalid visitor count/);
+    assert.equal(client.getCachedVisitors(), cached);
   }
   globalThis.fetch = async () => reply(0);
-  assert.equal(await getVisitors(), 0);
+  assert.equal(await client.getVisitors(), cached);
 }));
 
-test("anonymous identity is reused; unavailable storage does not break the count", () => withClient(async (getVisitors, storage) => {
-  storage.set("sy-busuanzi-identity", "existing-signed-id");
-  globalThis.fetch = async (_, options) => {
-    assert.equal(options.headers.get("Authorization"), "Bearer existing-signed-id");
-    throw new TypeError("offline");
-  };
-  await assert.rejects(getVisitors(), /offline/);
+test("blocked browser storage still shows real totals without registering on every load", () => withClient(async client => {
   globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
-  globalThis.fetch = async (_, options) => { assert.equal(options.headers.has("Authorization"), false); return reply(29); };
-  assert.equal(await getVisitors(), 29);
+  globalThis.fetch = async (_, options) => {
+    assert.equal(options.method, undefined);
+    return reply(3);
+  };
+  assert.equal(client.getCachedVisitors(), client.VISITOR_SNAPSHOT);
+  assert.equal(await client.getVisitors(), client.VISITOR_SNAPSHOT + 3);
 }));
