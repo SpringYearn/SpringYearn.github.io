@@ -3,6 +3,7 @@ import { ThemeProvider } from "next-themes";
 import { SiteLanguageProvider } from "./site-language";
 import { SiteCursor } from "./site-cursor";
 import { ScrollPanels } from "./scroll-panels";
+import { SmoothScroll } from "./smooth-scroll";
 import "./globals.css";
 import "./editorial.css";
 import "./interactions.css";
@@ -71,6 +72,7 @@ export default function RootLayout({
           storageKey="springyearn:theme" themes={["dark", "light"]}>
           <SiteLanguageProvider>
             <SiteCursor />
+            <SmoothScroll />
             <ScrollPanels />
             {children}
           </SiteLanguageProvider>

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Made the visitor count load immediately and refresh in the background."
+      "Smoothed vertical scrolling on desktop."
     ],
     "zh": [
-      "改善總瀏覽人數的載入與背景更新。"
+      "讓桌機版的上下捲動更流暢。"
     ]
   },
   "releases": [
+    {
+      "version": "V.128",
+      "date": "2026-12-12",
+      "en": ["Smoothed vertical scrolling on desktop."],
+      "zh": ["讓桌機版的上下捲動更流暢。"]
+    },
     {
       "version": "V.127",
       "date": "2026-12-09",
