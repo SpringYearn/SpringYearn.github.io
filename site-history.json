@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Smoothed vertical scrolling on desktop."
+      "Gave desktop scrolling a gentler slowdown."
     ],
     "zh": [
-      "讓桌機版的上下捲動更流暢。"
+      "讓桌機捲動的收尾更柔和。"
     ]
   },
   "releases": [
+    {
+      "version": "V.129",
+      "date": "2026-12-12",
+      "en": ["Gave desktop scrolling a gentler slowdown."],
+      "zh": ["讓桌機捲動的收尾更柔和。"]
+    },
     {
       "version": "V.128",
       "date": "2026-12-12",
