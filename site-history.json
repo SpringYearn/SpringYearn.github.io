@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Brightened the backgrounds and softened the white text and lime accents."
+      "Restored the SPRING YEARN homepage headline and removed the text beside the navigation logo."
     ],
     "zh": [
-      "稍微調亮背景，讓白字與萊姆綠更柔和。"
+      "首頁換回 SPRING YEARN 大標，導覽列左上角只保留 Logo。"
     ]
   },
   "releases": [
+    {
+      "version": "V.131",
+      "date": "2026-12-12",
+      "en": ["Restored the SPRING YEARN homepage headline and removed the text beside the navigation logo."],
+      "zh": ["首頁換回 SPRING YEARN 大標，導覽列左上角只保留 Logo。"]
+    },
     {
       "version": "V.130",
       "date": "2026-12-12",

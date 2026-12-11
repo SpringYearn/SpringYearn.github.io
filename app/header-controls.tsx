@@ -81,8 +81,7 @@ export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
       event.preventDefault();
       window.scrollTo({ top: 0 });
     }}>
-      <span className="wordmark-symbol"><img src="/logo.png" alt="" width="30" height="32" /></span>
-      <span className="wordmark-text" lang="en" data-localize="off">SPRINGYEARN</span>
+      <img src="/logo.png" alt="" width="30" height="32" />
     </Link>
     <nav className="desktop-nav" aria-label={navLabel}>
       {pages.map(page => <Link key={page.id} href={page.href}

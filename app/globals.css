@@ -2190,10 +2190,6 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
 @media (max-width: 620px) {
   .site-header, .section-block, .contact-section, .site-footer, .site-status { width: min(100% - 24px, 1520px); }
   .site-header { height: 76px; }
-  .wordmark { font-size: .82rem; }
-  .wordmark-symbol { width: 30px; height: 32px; }
-  .wordmark-symbol { margin-right: .45rem; }
-  .wordmark-symbol img { width: 21px; height: 22px; }
   .contact-lower { grid-template-columns: 1fr; gap: 1.5rem; }
   .text-link { justify-self: start; }
   .archive-home-link { justify-self: start; }

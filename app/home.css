@@ -1,10 +1,3 @@
-@font-face {
-  font-family: "Noto Sans TC Hero";
-  src: url("/fonts/hero-zh-sans.woff2") format("woff2");
-  font-weight: 500 900;
-  font-display: swap;
-}
-
 .editorial-hero, .editorial-band {
   width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
   margin-inline: auto;
@@ -34,12 +27,13 @@
 }
 .editorial-statement {
   grid-area: statement;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .22em;
   min-width: 0;
   margin: 0 0 clamp(1rem, 2.6vw, 3.2rem);
-  font: 500 clamp(2.55rem, 8.6cqi, 8.5rem)/.98 var(--body-type);
-  letter-spacing: -.062em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+  font: 500 clamp(2.5rem, 10.6cqi, 10rem)/.98 var(--body-type);
 }
 .editorial-statement strong {
   font-family: var(--display-type);
@@ -50,25 +44,6 @@
   color: var(--accent);
   font: italic 400 1.24em/.8 var(--italic-type);
   letter-spacing: -.026em;
-}
-.editorial-statement:is(:lang(zh), :lang(ja)) :is(strong, em) { white-space: nowrap; }
-.editorial-statement:lang(zh) {
-  font: 500 clamp(1.72rem, 9.3cqi, 7.7rem)/1.14 "Noto Sans TC Hero", "PingFang TC", "Microsoft JhengHei", var(--body-type);
-  letter-spacing: -.045em;
-  text-wrap: wrap;
-}
-.editorial-statement:lang(zh) strong {
-  display: inline-block;
-  margin-inline-start: .05em;
-  font-family: inherit;
-  font-weight: 900;
-  letter-spacing: -.025em;
-  transform: skewX(-7deg);
-}
-.editorial-statement:lang(zh) em {
-  color: var(--accent-text);
-  font: italic 400 1.12em/.98 "LXGW WenKai TC", var(--italic-type);
-  letter-spacing: -.048em;
 }
 .editorial-hero-story {
   grid-area: story;
@@ -661,7 +636,6 @@
   }
   .editorial-statement:hover strong { color: var(--accent); }
   .editorial-statement:hover em { color: var(--fg); text-decoration-color: var(--accent); }
-  .editorial-statement:lang(zh):hover strong,
   .editorial-brand-copy dt:hover span { color: var(--accent-text); }
   .editorial-work-card:is(:hover, :focus-visible) { border-color: var(--accent); }
   .editorial-work-card:is(:hover, :focus-visible) .editorial-work-footer h2 {
@@ -732,6 +706,12 @@
     margin-top: 1.25rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "byline" "statement" "story" "facts";
+  }
+  .editorial-statement {
+    display: grid;
+    justify-items: start;
+    row-gap: .05em;
+    font-size: clamp(2.5rem, 15.5cqi, 5.75rem);
   }
   .editorial-facts { justify-self: stretch; width: auto; }
   .editorial-profile-intro, .editorial-brand, .editorial-practice, .editorial-history-heading, .editorial-contact-info { grid-template-columns: minmax(0, 1fr); }

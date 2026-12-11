@@ -87,14 +87,26 @@ test("the three work stories retain supplied results, software versions and link
   assert.ok(read('work/14/index.html').includes('class="section-block item-story"'));
 });
 
+test("the shared header has an accessible, logo-only home link", () => {
+  for (const path of ["index.html", "work/index.html", "work/02/index.html", "resources/index.html", "lab/index.html", "project-files/index.html", "whiteboard/index.html"]) {
+    const header = read(path).match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+    const logo = header.match(/(<a\b[^>]*\bclass="wordmark"[^>]*>)([\s\S]*?)<\/a>/);
+    assert.ok(logo, path);
+    assert.match(logo[1], /href="\/#top"/);
+    assert.match(logo[1], /aria-label="SpringYearn home"/);
+    assert.match(logo[2], /<img\b[^>]*\bsrc="\/logo\.png"/);
+    assert.equal(logo[2].replace(/<[^>]*>/g, "").trim(), "");
+  }
+});
+
 test("homepage headline and section labels lead into a single showreel link", () => {
   const home = read("index.html").split("</header>")[1].split("</main>")[0];
   assert.match(home, /<p class="editorial-hero-overline mono-label">VISUAL ARTIST &amp; EDITOR \/\/ TAIWAN<\/p>/);
   const headline = home.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   assert.ok(headline);
-  assert.equal(headline.replace(/<[^>]*>/g, ""), "I make images move, and sometimes stay still.");
-  assert.match(headline, /<strong>move<\/strong>/);
-  assert.match(headline, /<em>still\.<\/em>/);
+  assert.equal(headline.replace(/<[^>]*>/g, ""), "SPRING YEARN");
+  assert.match(headline, /<strong>SPRING<\/strong>/);
+  assert.match(headline, /<em>YEARN<\/em>/);
   assert.match(home, /href="#work" class="editorial-cta editorial-cta-primary"/);
   assert.match(home, /href="#contact" class="editorial-cta editorial-cta-secondary"/);
   assert.deepEqual([...home.matchAll(/<div class="editorial-index mono-label"[^>]*>([\s\S]*?)<\/div>/g)]

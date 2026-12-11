@@ -37,11 +37,9 @@ h1, h2, h3 { font-family: var(--display-type); }
   background: var(--bg);
   z-index: 60;
 }
-.wordmark { display: inline-flex; align-items: center; width: fit-content; gap: .55rem; }
-.wordmark-symbol { display: grid; place-items: center; width: 30px; height: 32px; flex: 0 0 30px; }
-.wordmark-symbol img { width: 30px; height: 32px; object-fit: contain; filter: brightness(0) invert(.95); }
-[data-theme="light"] .wordmark-symbol img { filter: brightness(0); }
-.wordmark-text { font: 750 .98rem/1 var(--display-type); letter-spacing: -.025em; }
+.wordmark { display: inline-flex; align-items: center; width: 44px; height: 44px; }
+.wordmark img { width: 30px; height: 32px; object-fit: contain; filter: brightness(0) invert(.95); }
+[data-theme="light"] .wordmark img { filter: brightness(0); }
 .desktop-nav { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 1.65vw, 2rem); }
 .desktop-nav a, .header-extra-tools > .whiteboard-nav-link, .mobile-nav-links a {
   font-size: .6875rem;
@@ -194,6 +192,5 @@ h1, h2, h3 { font-family: var(--display-type); }
   .site-status > :is(.status-register, button, .status-version) { min-height: 66px; }
   .site-status > :nth-child(2) { border-inline-end: 0; }
   .site-status > :nth-child(n+3) { border-top: 1px solid var(--border); }
-  .wordmark-text { font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

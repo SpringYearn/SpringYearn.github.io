@@ -18,7 +18,6 @@ const copy = {
   en: {
     contact: "Contact",
     heroEyebrow: "VISUAL ARTIST & EDITOR // TAIWAN",
-    heroStatement: "I make images move, and sometimes stay still.",
     intro: "I work across editing, motion, drawing, graphic design and 3D. If an idea calls for a different medium, I’m happy to try it.",
     exploreWorks: "Explore Works",
     reelLabel: "Showreel",
@@ -55,7 +54,6 @@ const copy = {
   zh: {
     contact: "聯絡",
     heroEyebrow: "視覺藝術家與剪輯師 // 台灣",
-    heroStatement: "讓畫面動起來，有時也讓它安靜停格。",
     intro: "創作橫跨剪輯、動態設計、繪畫、平面與 3D。只要點子需要不同的媒材呈現，我都樂於嘗試。",
     exploreWorks: "探索作品",
     reelLabel: "作品精華",
@@ -251,32 +249,6 @@ const annualReels = [
   },
 ];
 
-const emphasis: Record<Locale, [string, string]> = {
-  en: ["move", "still."],
-  zh: ["動起來", "安靜停格。"],
-  ja: ["動かします", "静かな一枚"],
-  ko: ["움직이게", "남기기도 합니다."],
-  ru: ["двигаться", "неподвижными."],
-  vi: ["chuyển động", "đứng yên."],
-};
-
-function HeroStatement({ text, locale }: { text: string; locale: Locale }) {
-  const statement = localizeText(text, locale);
-  const [move, still] = emphasis[locale];
-  const first = statement.indexOf(move);
-  const last = statement.lastIndexOf(still);
-  if (first < 0 || last < first + move.length) {
-    return <h1 id="hero-title" className="editorial-statement" data-localize="off">{statement}</h1>;
-  }
-  const middle = statement.slice(first + move.length, last);
-  const lineBreak = locale === "zh" ? middle.indexOf("，") + 1 : 0;
-  return <h1 id="hero-title" className="editorial-statement" lang={locale === "zh" ? "zh-Hant" : undefined} data-localize="off">
-    {statement.slice(0, first)}<strong>{move}</strong>
-    {middle.slice(0, lineBreak)}{lineBreak > 0 && <br />}{middle.slice(lineBreak)}
-    <em>{still}</em>{statement.slice(last + still.length)}
-  </h1>;
-}
-
 function SectionIndex({ label, locale }: { label: string; locale: Locale }) {
   const [section, name] = localizeText(label, locale).split(" // ");
   return <div className="editorial-index mono-label" data-localize="off">
@@ -347,7 +319,9 @@ export default function Home() {
 
       <section className="editorial-hero" aria-labelledby="hero-title">
         <p className="editorial-hero-overline mono-label">{t.heroEyebrow}</p>
-        <HeroStatement text={t.heroStatement} locale={locale} />
+        <h1 id="hero-title" className="editorial-statement" lang="en" translate="no" data-localize="off">
+          <strong>SPRING</strong>{" "}<em>YEARN</em>
+        </h1>
         <div className="editorial-hero-story">
           <p>{t.intro}</p>
           <div className="editorial-hero-actions">
