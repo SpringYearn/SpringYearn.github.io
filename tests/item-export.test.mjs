@@ -106,8 +106,9 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.ok(headline);
   assert.equal(headline.replace(/<[^>]*>/g, ""), "SPRING YEARN");
   assert.deepEqual([...headline.matchAll(/<span>([^<]+)<\/span>/g)].map(([, word]) => word), ["SPRING", "YEARN"]);
-  assert.match(home, /href="#work" class="editorial-cta editorial-cta-primary"/);
-  assert.match(home, /href="#contact" class="editorial-cta editorial-cta-secondary"/);
+  assert.doesNotMatch(home, /editorial-hero-actions/);
+  assert.match(home, /class="editorial-feature-link"[^>]*href="\/work\/01\/"/);
+  assert.match(home, /id="edit-title"[^>]*>Blight<\/h2>/);
   for (const name of ["work", "profile", "history", "contact"]) {
     assert.ok(home.match(new RegExp('<section id="' + name + '"[^>]*aria-labelledby="' + name + '-title"')));
     assert.ok(home.includes('<h2 id="' + name + '-title">'));
@@ -120,21 +121,23 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.ok(homeWorks?.includes(archiveEntries[0]), "The archive link belongs in the Works section");
   const card = homeWorks.match(/<a\b[^>]*class="editorial-work-card"[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.ok(card?.startsWith(archiveEntries[0]));
-  assert.match(card, /class="editorial-work-showreel"><span data-reveal-text="true">Showreel<\/span>/);
+  assert.match(card, /<img\b[^>]*\bsrc="\/works\/home-reel-poster\.webp/);
   assert.doesNotMatch(card, /class="editorial-work-archive"/);
   assert.match(card, /<h2 id="work-title"><span data-reveal-text="true">Explore Works<\/span><\/h2>/);
   const video = card.match(/<video\b[^>]*>/)?.[0];
   assert.ok(video);
-  for (const attr of ["autoplay", "muted", "loop", "playsinline"]) {
+  for (const attr of ["muted", "loop", "playsinline"]) {
     assert.match(video, new RegExp(`\\b${attr}=""`, "i"));
   }
   assert.match(video, /poster="\/works\/home-reel-poster\.webp/);
-  assert.doesNotMatch(video, /\bsrc=/, "Video loading is deferred until the card enters view");
+  assert.doesNotMatch(video, /\b(?:src|autoplay)=/i, "The reel remains a still until the visitor interacts");
   assert.doesNotMatch(homeWorks, /href="\/work\/\d+\//);
   const resourcesLink = homeWorks.match(/<a\b[^>]*id="lab"[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.match(resourcesLink, /href="\/resources\/"/);
-  assert.match(resourcesLink, /class="editorial-resources-visual" aria-hidden="true"/);
-  for (const panel of ["editorial-bento", "editorial-profile-intro", "editorial-brand", "editorial-practice",
+  assert.match(resourcesLink, /Free project files and tools/);
+  assert.match(homeWorks, /youtu\.be\/nC9t-suMW7Y/);
+  assert.match(homeWorks, /youtu\.be\/B97PZErKCOQ/);
+  for (const panel of ["editorial-showreel", "editorial-profile-intro", "editorial-brand", "editorial-practice",
     "editorial-history-heading", "editorial-event", "editorial-contact-info", "editorial-socials"]) {
     assert.ok([...home.matchAll(new RegExp(`class="${panel}"[^>]*>`, "g"))].some(([tag]) => tag.includes("data-reveal=")), panel);
   }

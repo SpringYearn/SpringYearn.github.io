@@ -1,0 +1,29 @@
+[
+  {
+    "id": "v134.release",
+    "en": "Added editing notes to the homepage and carried its gallery layout through the portfolio, resources and whiteboard.",
+    "zh": "首頁加入剪輯手記，作品集、資源區與塗鴉板沿用相同的留白與配色。",
+    "ja": "トップページに編集ノートを追加し、作品集、リソース、落書きボードの余白と配色を揃えました。",
+    "ko": "홈에 편집 노트를 추가하고 작품집, 자료실, 낙서판의 여백과 색상을 통일했어요.",
+    "ru": "На главной появились заметки о монтаже. Портфолио, ресурсы и общая доска получили ту же палитру и больше свободного пространства.",
+    "vi": "Thêm ghi chú dựng phim vào trang chủ và thống nhất khoảng trống, màu sắc cho trang tác phẩm, tài nguyên và bảng vẽ."
+  },
+  {
+    "id": "v134.editing-notes",
+    "en": "Editing notes",
+    "zh": "剪輯手記",
+    "ja": "編集ノート",
+    "ko": "편집 노트",
+    "ru": "Заметки о монтаже",
+    "vi": "Ghi chú dựng phim"
+  },
+  {
+    "id": "v134.read-edit",
+    "en": "Read about the edit",
+    "zh": "閱讀創作簡介",
+    "ja": "制作メモを読む",
+    "ko": "작업 이야기 읽기",
+    "ru": "О работе над монтажом",
+    "vi": "Đọc về quá trình dựng"
+  }
+]

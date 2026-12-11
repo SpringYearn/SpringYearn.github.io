@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Localized } from "../localized";
 import { projects, projectTitle } from "../portfolio-data";
 import { useSiteLanguage } from "../site-language";
@@ -24,7 +24,6 @@ export function FeaturedWork() {
               <div className="featured-work-art">
                 <img src={project.thumbnail} alt="" loading="lazy" width={1280} height={720}
                   style={{ objectFit: project.fit ?? "cover" }} />
-                <span className="featured-work-corner" aria-hidden="true"><ArrowUpRight /></span>
               </div>
               <div className="featured-card-heading">
                 <h3 id={`featured-title-${id}`} data-localize="off">{projectTitle(project, locale)}</h3>

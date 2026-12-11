@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Enlarged key headings on the homepage, work archive and resources page, with more space around them."
+      "Added editing notes to the homepage and carried its gallery layout through the portfolio, resources and whiteboard."
     ],
     "zh": [
-      "放大首頁、作品集與資源區的主要標題，增加標題周圍的留白。"
+      "首頁加入剪輯手記，作品集、資源區與塗鴉板沿用相同的留白與配色。"
     ]
   },
   "releases": [
+    {
+      "version": "V.134",
+      "date": "2026-12-12",
+      "en": ["Added editing notes to the homepage and carried its gallery layout through the portfolio, resources and whiteboard."],
+      "zh": ["首頁加入剪輯手記，作品集、資源區與塗鴉板沿用相同的留白與配色。"]
+    },
     {
       "version": "V.133",
       "date": "2026-12-12",

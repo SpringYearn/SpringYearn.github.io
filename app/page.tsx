@@ -3,7 +3,7 @@ import { Localized } from "./localized";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Copy, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Copy } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SiteHeader } from "./header-controls";
 import { useSiteLanguage } from "./site-language";
@@ -11,6 +11,8 @@ import { SiteStatus } from "./site-status";
 import { ForNever } from "./for-never";
 import { SpringLogo } from "./spring-logo";
 import { HomeReel } from "./home-reel";
+import { projects, projectTitle } from "./portfolio-data";
+import { featuredSummaries } from "./work/featured-data";
 import "./home.css";
 
 const copy = {
@@ -19,7 +21,6 @@ const copy = {
     heroEyebrow: "VISUAL ARTIST & EDITOR // TAIWAN",
     intro: "I work across editing, motion, drawing, graphic design and 3D. If an idea calls for a different medium, I’m happy to try it.",
     exploreWorks: "Explore Works",
-    reelLabel: "Showreel",
     showreelTitle: "A year of edits",
     showreelView: "Watch showreel",
     profileTitle: "Hi, I’m\nSpringYearn.",
@@ -52,7 +53,6 @@ const copy = {
     heroEyebrow: "視覺藝術家與剪輯師 // 台灣",
     intro: "創作橫跨剪輯、動態設計、繪畫、平面與 3D。只要點子需要不同的媒材呈現，我都樂於嘗試。",
     exploreWorks: "探索作品",
-    reelLabel: "作品精華",
     showreelTitle: "這一年剪了什麼",
     showreelView: "觀看 Showreel",
     profileTitle: "嗨，我是\nSpringYearn。",
@@ -233,17 +233,17 @@ const annualReels = [
   {
     year: "2025",
     href: "https://youtu.be/nC9t-suMW7Y?si=yDNmrzpVW0p3dn1x",
-    thumbnail: "https://i.ytimg.com/vi/nC9t-suMW7Y/hqdefault.jpg",
   },
   {
     year: "2024",
     href: "https://youtu.be/B97PZErKCOQ?si=Nin7dyxTOY2-jSlJ",
-    thumbnail: "https://i.ytimg.com/vi/B97PZErKCOQ/hqdefault.jpg",
   },
 ];
 
+const featuredEdit = projects.find(project => project.id === "01");
+
 export default function Home() {
-  const { language } = useSiteLanguage();
+  const { language, locale } = useSiteLanguage();
   const [copyResult, setCopyResult] = useState<"success" | "failed" | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -308,58 +308,47 @@ export default function Home() {
         <h1 id="hero-title" className="editorial-statement" lang="en" translate="no" data-localize="off">
           <span>SPRING</span>{" "}<span>YEARN</span>
         </h1>
-        <div className="editorial-hero-story">
-          <p>{t.intro}</p>
-          <div className="editorial-hero-actions">
-            <a href="#work" className="editorial-cta editorial-cta-primary">{t.exploreWorks}<ArrowDown aria-hidden="true" /></a>
-            <a href="#contact" className="editorial-cta editorial-cta-secondary">{t.contact}<ArrowUpRight aria-hidden="true" /></a>
-          </div>
-        </div>
       </section>
 
       <section id="work" className="editorial-band editorial-works" aria-labelledby="work-title" tabIndex={-1}>
-        <div className="editorial-bento" data-reveal>
+        <div className="editorial-showreel" data-reveal>
           <Link href="/work/" className="editorial-work-card" aria-labelledby="work-title">
-            <div className="editorial-work-meta">
-              <span className="editorial-work-showreel"><span data-reveal-text>{t.reelLabel}</span></span>
-            </div>
             <div className="editorial-work-film" aria-hidden="true"><HomeReel /></div>
             <div className="editorial-work-footer">
               <h2 id="work-title"><span data-reveal-text>{t.exploreWorks}</span></h2>
               <ArrowRight aria-hidden="true" />
             </div>
           </Link>
-          <div className="editorial-bento-side">
+          <div className="editorial-work-links">
             <div className="editorial-reels">
               <h3><span data-reveal-text>{t.showreelTitle}</span></h3>
               <div className="editorial-reel-links">
                 {annualReels.map(reel => (
                   <a href={reel.href} target="_blank" rel="noreferrer"
                     aria-label={reel.year + " — " + t.showreelView} key={reel.year}>
-                    <span className="editorial-reel-cover">
-                      <img src={reel.thumbnail} alt="" loading="lazy" width="480" height="360" />
-                    </span>
-                    <span className="editorial-reel-year"><strong>{reel.year}</strong><ArrowUpRight aria-hidden="true" /></span>
+                    {reel.year}<ArrowUpRight aria-hidden="true" />
                   </a>
                 ))}
               </div>
             </div>
-            <Link id="lab" href="/resources/" className="editorial-resources-card">
-              <div>
-                <h3><span data-reveal-text>{chinese ? "資源區 // LAB" : "Resources // LAB"}</span></h3>
-                <p>{chinese ? "免費專案檔與開發工具" : "Free project files and tools"}</p>
-              </div>
-              <div className="editorial-resources-visual" aria-hidden="true">
-                <div className="editorial-resources-stack">
-                  <span className="editorial-resource-frame editorial-resource-frame-files"><Clapperboard /></span>
-                  <span className="editorial-resource-frame editorial-resource-frame-lab"><Workflow /></span>
-                </div>
-                <span className="editorial-resources-arrow"><ArrowUpRight /></span>
-              </div>
+            <Link id="lab" href="/resources/" className="editorial-resource-link">
+              {chinese ? "免費專案檔與開發工具" : "Free project files and tools"}<ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
+
+      {featuredEdit && <section className="editorial-band editorial-feature" aria-labelledby="edit-title" data-reveal>
+        <Link className="editorial-feature-link" href={`/work/${featuredEdit.id}/`} aria-labelledby="edit-title edit-action">
+          <img src={featuredEdit.thumbnail} alt="" width="1280" height="720" loading="lazy" />
+          <div className="editorial-feature-copy">
+            <p className="mono-label">{chinese ? "剪輯手記" : "Editing notes"}</p>
+            <h2 id="edit-title" data-localize="off">{projectTitle(featuredEdit, locale)}</h2>
+            <p>{featuredSummaries[featuredEdit.id][locale] ?? featuredSummaries[featuredEdit.id][language]}</p>
+            <span id="edit-action">{chinese ? "閱讀創作簡介" : "Read about the edit"}<ArrowRight aria-hidden="true" /></span>
+          </div>
+        </Link>
+      </section>}
 
       <section id="profile" className="editorial-band editorial-profile" aria-labelledby="profile-title">
         <div className="editorial-profile-intro" data-reveal>
@@ -386,6 +375,7 @@ export default function Home() {
         <div className="editorial-practice" data-reveal>
           <section aria-labelledby="capabilities-title">
             <h3 id="capabilities-title"><span data-reveal-text>{t.services}</span></h3>
+            <p className="editorial-practice-intro">{t.intro}</p>
             <ul className="editorial-capabilities">
               {capabilities.map(item => (
                 <li key={item}>

@@ -2,6 +2,14 @@
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
 
+@font-face {
+  font-family: "SpringYearn Syne";
+  src: url("/fonts/syne.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Syne's official Stylistic Set 04 alternate for lowercase g. */
 @font-face {
   font-family: "SpringYearn Display G";
@@ -13,8 +21,8 @@
 }
 
 :root, [data-theme] {
-  --charcoal-rgb: 20,20,22;
-  --warm-white-rgb: 229,228,223;
+  --charcoal-rgb: 24,25,26;
+  --warm-white-rgb: 227,226,221;
   --bg: rgb(var(--background-rgb));
   --bg-surface: rgb(var(--surface-rgb));
   --fg: rgb(var(--foreground-rgb));
@@ -23,15 +31,15 @@
 :root, [data-theme="dark"] {
   color-scheme: dark;
   --background-rgb: var(--charcoal-rgb);
-  --surface-rgb: 27,27,31;
+  --surface-rgb: 32,33,34;
   --foreground-rgb: var(--warm-white-rgb);
-  --bg-elevated: #232328;
-  --fg-muted: #98978F;
-  --accent: #C8E649;
+  --bg-elevated: #2B2C2C;
+  --fg-muted: #B0B0AA;
+  --accent: #C2D497;
   --accent-ink: var(--bg);
   --border: rgba(var(--foreground-rgb), 0.16);
   --border-strong: rgba(var(--foreground-rgb), 0.36);
-  --muted-rgb: 152,151,143;
+  --muted-rgb: 176,176,170;
   --action-ink: var(--accent-ink);
   --accent-text: var(--accent);
   --destructive: #ef9b8c;
@@ -39,24 +47,24 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --background-rgb: 247,244,238;
-  --surface-rgb: 240,235,226;
-  --foreground-rgb: 17,17,17;
-  --bg-elevated: #E8E2CF;
-  --fg-muted: #5D5A52;
-  --accent: #FF3D00;
+  --background-rgb: 246,245,240;
+  --surface-rgb: 239,239,232;
+  --foreground-rgb: 31,33,30;
+  --bg-elevated: #E4E6DD;
+  --fg-muted: #595D54;
+  --accent: #4E633C;
   --accent-ink: rgb(var(--warm-white-rgb));
   --border: rgba(var(--foreground-rgb), 0.18);
   --border-strong: rgba(var(--foreground-rgb), 0.45);
-  --muted-rgb: 93,90,82;
-  --action-ink: var(--fg);
-  --accent-text: #B32900;
+  --muted-rgb: 89,93,84;
+  --action-ink: var(--bg);
+  --accent-text: #425730;
   --destructive: #9d270e;
 }
 
 :root {
-  --body-type: "Satoshi", "LXGW WenKai TC", Georgia, serif;
-  --display-type: "SpringYearn Display G", "Syne", "LXGW WenKai TC", Georgia, serif;
+  --body-type: "Satoshi", system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --display-type: "SpringYearn Display G", "SpringYearn Syne", "Syne", var(--body-type);
   --italic-type: "Instrument Serif", "LXGW WenKai TC", Georgia, serif;
   --code-type: "IBM Plex Mono", "LXGW WenKai TC", Consolas, monospace;
   --background: var(--bg);
