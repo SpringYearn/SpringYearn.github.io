@@ -207,7 +207,7 @@ export default function WhiteboardPage() {
     }
   };
 
-  const statusText=status==="loading"?(zh?"連線中":"Connecting"):status==="saving"?(zh?"儲存中":"Saving"):status==="offline"?(zh?"等待重新連線":"Waiting for connection"):(zh?"已同步 · 塗鴉板":"Synced · shared board");
+  const statusText=status==="loading"?(zh?"連線中":"Connecting"):status==="saving"?(zh?"儲存中":"Saving"):status==="offline"?(zh?"等待重新連線":"Waiting for connection"):(zh?"已同步":"Synced");
   return <Localized>{<main id="top" className="site-shell whiteboard-page">
     <SiteHeader active="whiteboard" />
     <section className="section-block board-intro"><div><h1>{zh?"有空嗎？畫點什麼吧。":"Got a minute? Doodle something."}</h1><p>{zh?"這是大家共用的塗鴉板。畫個塗鴉、小圖，或隨手留一條線，給下一位訪客看看。":"This board is shared with everyone who visits. Leave a doodle, a little sketch, or just a line for the next person to find."}</p></div><Leaf className="board-intro-leaf" aria-hidden="true"/></section>
@@ -226,7 +226,10 @@ export default function WhiteboardPage() {
         <div className="board-frame-bottom"><span className="board-sync mono-label status-pill" data-status={status} role="status"><i aria-hidden="true"/>{statusText}</span>{board !== null && <span className="board-current-id mono-label">{(zh ? "畫布 " : "Canvas ") + String(board).padStart(2, "0")}</span>}<span className="mono-label">1920 × 1080</span></div>
       </div>
       <div className="board-footnote">{tool==="eraser"&&<p>{zh?"橡皮擦只會擦掉你自己筆跡中滑過的部分，其他人的畫會保留。":"The eraser only removes your own marks where you pass over them. Other visitors’ drawings are kept."}</p>}{status==="offline"&&<button type="button" className="text-link" onClick={()=>{void sync().then(flush);}}><RefreshCw aria-hidden="true"/>{zh?"重試連線":"Retry connection"}</button>}</div>
-      <p className="board-instructions">{zh?"使用右上角的滑桿或 + / - 按鈕縮放。開啟「拖曳」後，可用滑鼠左鍵或單指移動畫布；點選畫筆或橡皮擦即可繼續作畫。":"Use the top-right slider or + / − buttons to zoom. Turn on Drag to move the canvas with the left mouse button or one finger; choose Pen or Eraser to keep drawing."}</p>
+      <details className="board-guide">
+        <summary>{zh?"畫布操作說明":"Canvas controls"}</summary>
+        <p className="board-instructions">{zh?"使用右上角的滑桿或 + / - 按鈕縮放。開啟「拖曳」後，可用滑鼠左鍵或單指移動畫布；點選畫筆或橡皮擦即可繼續作畫。":"Use the top-right slider or + / − buttons to zoom. Turn on Drag to move the canvas with the left mouse button or one finger; choose Pen or Eraser to keep drawing."}</p>
+      </details>
       <p className="board-message" role="status">{message}</p>
       <BoardRequest loaded={loaded} online={status!=="offline"} emailReady={emailReady} requested={requested} requesting={requesting} failed={requestFailed} onRequest={()=>void requestBoard()}/>
     </section>

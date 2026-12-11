@@ -3,7 +3,7 @@ import { Localized } from "../localized";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Download, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Download, ArrowRight } from "lucide-react";
 import { useSiteLanguage } from "../site-language";
 import { projectFiles } from "./files";
 import { materialLabel } from "../share-data";
@@ -11,7 +11,7 @@ import { ResourceSections } from "../resources/resource-sections";
 
 const copy = {
   en: {
-    work: "Work archive", contact: "Contact", back: "Return home",
+    contact: "Contact",
     title: "Go ahead,\nopen the timeline.",
     intro: "These are project files from my edits, free to download. Watch the video first, then open the project and take a look around.",
     count: "07 files / 02 applications", free: "Free / public downloads",
@@ -21,7 +21,7 @@ const copy = {
     fileLabel: "Project file", aepNote: "Original .aep project file", zipNote: "Original ZIP package",
   },
   zh: {
-    work: "作品集", contact: "聯絡", back: "返回首頁",
+    contact: "聯絡",
     title: "時間軸在這，\n打開看看。",
     intro: "這裡放的是我免費分享的剪輯專案檔。先看影片，再打開專案，看看裡面的剪法和設定。",
     count: "07 個檔案 / 02 種軟體", free: "免費 / 公開下載",
@@ -33,8 +33,8 @@ const copy = {
 };
 
 const groups = [
-  { id: "ae", name: "After Effects", abbreviation: "Ae" },
-  { id: "davinci", name: "DaVinci Resolve", abbreviation: "DR" },
+  { id: "ae", name: "After Effects" },
+  { id: "davinci", name: "DaVinci Resolve" },
 ] as const;
 
 function formatSize(bytes: number) {
@@ -80,9 +80,6 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
           <div><h1 id="pf-title">{t.title}</h1></div>
           <div className="pf-timeline-mark" aria-hidden="true"><div className="pf-timeline-tracks"><i /><i /><i /><i /><span /></div></div>
         </div>
-        <nav className="lab-page-links" aria-label={language === "en" ? "Explore the site" : "網站導覽"}>
-          <Link href="/" className="text-link"><ArrowLeft aria-hidden="true" />{t.back}</Link><Link href="/work" className="text-link">{t.work}<ArrowUpRight aria-hidden="true" /></Link>
-        </nav>
       </section>
       <aside className="pf-help-note" aria-label={t.helpLabel}><div><p>{t.help}</p><p>{language === "en" ? "ZIP packages include media; standalone AEP files do not." : "ZIP 檔已包含素材；獨立 AEP 檔未包含素材。"}</p></div><Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link></aside>
       <div className="pf-category-index" role="group" aria-label={language === "en" ? "Project file categories" : "專案檔分類"}>
@@ -90,16 +87,15 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
       </div>
       {groups.map(group => (
         <section className="pf-group" key={group.id} id={group.id} aria-labelledby={group.id + "-title"} hidden={software !== group.id}>
-          <div className="pf-group-heading" data-reveal><span className="pf-software-mark" aria-hidden="true">{group.abbreviation}</span><div><h2 id={group.id + "-title"}>{group.name}</h2></div></div>
+          <h2 className="sr-only" id={group.id + "-title"}>{group.name}</h2>
           <div className="pf-grid">
             {projectFiles.filter(file => file.software === group.id).map(file => {
               const previewUrl = "youtubeId" in file.preview ? "https://youtu.be/" + file.preview.youtubeId : file.preview.video;
               return <article className="pf-card" key={file.id} id={file.id} data-reveal>
-                <div className="pf-card-meta mono-label"><span>{formatSize(file.bytes)}</span></div>
                 {"youtubeId" in file.preview ? <Link className="pf-preview-link pf-detail-preview" href={`/project-files/${file.id}/`} aria-label={file.title + " — " + t.details}>
                   <img loading="lazy" src={"https://i.ytimg.com/vi/" + file.preview.youtubeId + "/hqdefault.jpg"} alt={file.title + " — " + t.preview} />
                 </Link> : <video ref={initializePreviewVolume} className="pf-preview-video" controls playsInline preload="none" poster={file.preview.poster} aria-label={t.preview + " — " + file.title}><source src={file.preview.video} type="video/mp4" /><a href={previewUrl}>{t.preview}</a></video>}
-                <div className="pf-card-copy"><h3><Link href={`/project-files/${file.id}/`}>{file.title}</Link></h3><p><span>{materialLabel(file, language)}</span><span className="mono-label">{file.filename.endsWith(".aep") ? "AEP" : "ZIP"}</span></p></div>
+                <div className="pf-card-copy"><h3><Link href={`/project-files/${file.id}/`}>{file.title}</Link></h3><p><span>{materialLabel(file, language)}</span><span className="mono-label">{formatSize(file.bytes)}</span></p></div>
                 <div className="pf-card-actions"><Link className="item-details-cta" href={`/project-files/${file.id}/`}>{t.details}<ArrowRight aria-hidden="true" /></Link><div className="pf-secondary-actions"><a className="text-link pf-preview-action" href={previewUrl} target="_blank" rel="noreferrer">{t.preview}<ArrowUpRight aria-hidden="true" /></a>
                   <a className="pf-download-link" href={file.downloadUrl} download={file.downloadUrl.startsWith("/") ? file.filename : undefined} target={file.downloadUrl.startsWith("/") ? undefined : "_blank"} rel="noreferrer" aria-label={t.download + " — " + file.title}><span>{t.download}</span><Download aria-hidden="true" /></a></div></div>
               </article>;

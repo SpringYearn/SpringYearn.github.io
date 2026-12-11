@@ -122,7 +122,6 @@ export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
             </Link>)}
           </nav>
           <div className="mobile-nav-settings">
-            <span className="mono-label">{chinese ? "語言" : "Language"}</span>
             {picker(true)}
             {themeSwitch}
           </div>

@@ -30,10 +30,9 @@ export function ResourcePicker({ active, animate, onSelect }: {
   const { language } = useSiteLanguage();
   const title = language === "zh" ? "資源區" : "Resources";
   return <Localized>
-    <section className="section-block resource-picker" data-expanded={active === null} data-animate={animate} aria-labelledby="resource-picker-title">
-      <div className="resource-picker-heading">
-        {active === null ? <h1 id="resource-picker-title">{title}</h1> : <p id="resource-picker-title">{title}</p>}
-      </div>
+    <section className="section-block resource-picker" data-expanded={active === null} data-animate={animate}
+      aria-labelledby={active === null ? "resource-picker-title" : undefined} aria-label={active === null ? undefined : title}>
+      {active === null && <div className="resource-picker-heading"><h1 id="resource-picker-title">{title}</h1></div>}
       <nav className="resource-choice-grid" aria-label={language === "zh" ? "資源分類" : "Resource categories"}>
         {choices.map(({ id, title, description, Icon }) => <Link
           key={id}

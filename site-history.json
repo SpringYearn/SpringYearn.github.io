@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Restored the SPRING YEARN homepage headline and removed the text beside the navigation logo."
+      "Set the homepage name in two staggered lines and simplified labels and dividers throughout the site."
     ],
     "zh": [
-      "首頁換回 SPRING YEARN 大標，導覽列左上角只保留 Logo。"
+      "首頁大標改為上下交錯的粗體，並精簡全站的重複標示與分隔線。"
     ]
   },
   "releases": [
+    {
+      "version": "V.132",
+      "date": "2026-12-12",
+      "en": ["Set the homepage name in two staggered lines and simplified labels and dividers throughout the site."],
+      "zh": ["首頁大標改為上下交錯的粗體，並精簡全站的重複標示與分隔線。"]
+    },
     {
       "version": "V.131",
       "date": "2026-12-12",

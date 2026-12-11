@@ -33,7 +33,6 @@ const copy = {
     sortKeys: { original: "Original order", date: "Artwork date clues", created: "Source file created", updated: "Last updated", name: "Name", category: "Discipline" },
     dateNote: "Last updated uses file modification dates when known, then publication dates or existing year clues. Unconfirmed dates stay last.",
     view: "View details",
-    footer: "SpringYearn® — Work Archive",
     backTop: "Back to top",
   },
   zh: {
@@ -50,7 +49,6 @@ const copy = {
     sortKeys: { original: "原始順序", date: "作品日期", created: "原檔建立日", updated: "最後更新日", name: "名稱", category: "媒介分類" },
     dateNote: "依作品完成或發布時間排序（未標註日期之早期作品列於最後）。",
     view: "查看詳情",
-    footer: "SpringYearn® — 作品集",
     backTop: "回到頂端",
   },
 };
@@ -125,7 +123,7 @@ export default function WorkArchive() {
           </div>
         </div>
         <div className="lab-sort-controls work-sort-controls">
-          <SortSelect id="work-sort-key" label={t.sort} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
+          <SortSelect id="work-sort-key" label={t.sort} description={sortKey === "updated" ? t.dateNote : undefined} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
           <fieldset className="lab-sort-direction">
             <legend className="sr-only">{t.direction}</legend>
             <button type="button" aria-pressed={sortDirection === "asc"} onClick={() => setSortDirection("asc")}><ArrowUp aria-hidden="true" />{t.asc}</button>
@@ -133,7 +131,6 @@ export default function WorkArchive() {
           </fieldset>
           <span className="sr-only" role="status">{t.sorted} {t.sortKeys[sortKey]} / {sortDirection === "asc" ? t.asc : t.desc}</span>
         </div>
-        {sortKey === "updated" && <p className="work-date-note">{t.dateNote}</p>}
 
         <div className="archive-spreads" data-length={filteredProjects.length === 1 ? "single" : "multiple"}>
           {filteredProjects.map(project => {
@@ -146,7 +143,7 @@ export default function WorkArchive() {
                   <div className="archive-entry-caption">
                     <div>
                       <div className="archive-entry-meta">
-                        <span className="mono-label">{t.filters[project.category]}</span>
+                        {filter === "all" && <span className="mono-label">{t.filters[project.category]}</span>}
                         <WorkDate id={project.id} language={language} basis={sortKey} />
                       </div>
                       <h3 data-localize="off">{title}</h3>
@@ -162,7 +159,7 @@ export default function WorkArchive() {
 
       <SiteStatus language={language} />
       <footer className="site-footer">
-        <span>{t.footer}</span>
+        <span>SpringYearn®</span>
         <ForNever language={language} place="work" />
         <a href="#top">{t.backTop}<ArrowUpRight aria-hidden="true" /></a>
       </footer>

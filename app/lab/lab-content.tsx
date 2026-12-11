@@ -3,7 +3,7 @@ import { Localized } from "../localized";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useSiteLanguage } from "../site-language";
 import { labExperiments } from "../lab-data";
 import { LabDownload } from "./lab-download";
@@ -15,12 +15,10 @@ import { sortLabProjects, type LabSortDirection, type LabSortKey } from "./proje
 
 const copy = {
   en: {
-    work: "Work archive", contact: "Contact",
+    contact: "Contact",
     title: "Small tools,\nideas to test.",
     intro: "Tools and experiments I’ve built for DaVinci Resolve, Fusion and Blender.",
-    back: "Return home",
     access: "These experimental builds are available for authorized testing only. To request a download, please contact SpringYearn directly for access.",
-    buildLanguage: "Build language",
     languageNotice: "Most files currently available here are Traditional Chinese versions.",
     downloadTotal: "Total downloads",
     downloadNote: "Existing builds include an estimated starting count of 10 to 50. New downloads are added when the site starts them after verification.",
@@ -29,12 +27,10 @@ const copy = {
     sorted: "Current order:",
   },
   zh: {
-    work: "作品集", contact: "聯絡",
+    contact: "聯絡",
     title: "工具、原型，\n還有一些實驗。",
     intro: "這裡記錄我為 DaVinci Resolve、Fusion 和 Blender 做的工具與實驗。",
-    back: "返回首頁",
     access: "此實驗版本僅提供授權測試。若需要下載，請直接聯絡 SpringYearn 取得存取權限。",
-    buildLanguage: "版本語言",
     languageNotice: "目前大多數檔案都是繁體中文版本。",
     downloadTotal: "總下載量",
     downloadNote: "既有版本含 10 到 50 次的估算基準。通過驗證後由網站啟動的新下載會自動累計。",
@@ -59,14 +55,9 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
         {showResourceSections && <ResourceSections active="lab" language={language} />}
         <h1 id="lab-title">{t.title}</h1>
         <LabAuthorIntro text={t.intro} />
-        <nav className="lab-page-links" aria-label={language === "en" ? "Explore the site" : "網站導覽"}>
-          <Link href="/" className="text-link archive-home-link"><ArrowLeft aria-hidden="true" />{t.back}</Link>
-          <Link href="/work" className="text-link">{t.work}<ArrowUpRight aria-hidden="true" /></Link>
-        </nav>
       </section>
-      <section className="section-block lab-records" aria-labelledby="lab-platform-title">
-        <div className="lab-platform-heading"><h2 id="lab-platform-title">DaVinci Resolve / Fusion · Blender</h2></div>
-        <div className="lab-access-note"><div><p>{t.access}</p><p className="lab-language-note"><span>{t.buildLanguage}</span>{t.languageNotice}</p><p className="lab-download-note">{t.downloadNote}</p></div><Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link></div>
+      <section className="section-block lab-records" aria-label="DaVinci Resolve / Fusion · Blender">
+        <div className="lab-access-note"><div><p>{t.access}</p><p className="lab-language-note">{t.languageNotice}</p><p className="lab-download-note">{t.downloadNote}</p></div><Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link></div>
         <div className="lab-sort-controls lab-sort-panel">
           <SortSelect id="lab-sort-key" label={t.sort} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
           <fieldset className="lab-sort-direction"><legend className="sr-only">{t.direction}</legend>

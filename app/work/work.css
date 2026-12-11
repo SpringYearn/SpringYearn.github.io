@@ -22,7 +22,6 @@
 .featured-work-heading {
   margin: 0;
   padding-block: .7rem;
-  border-block: 1px solid var(--border-strong);
   color: var(--fg-muted);
 }
 .featured-work-grid {
@@ -36,7 +35,6 @@
   flex-direction: column;
   min-width: 0;
   padding-bottom: .9rem;
-  border-bottom: 1px solid var(--border);
 }
 .featured-work-card:first-child { grid-row: span 2; }
 .featured-work-art {
@@ -175,7 +173,6 @@
 .work-detail-link {
   display: block;
   min-width: 0;
-  border-bottom: 1px solid var(--border);
 }
 .archive-entry-art {
   display: block;

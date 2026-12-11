@@ -1,6 +1,5 @@
 .whiteboard-page .board-archive-section {
   padding-block: clamp(1.3rem, 3vw, 2.6rem);
-  border-block: 1px solid rgba(var(--spring-ink-rgb), .35);
 }
 
 .board-folder-trigger {

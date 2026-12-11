@@ -62,7 +62,7 @@ export function ItemPage(props: Props) {
       <div className="item-preview">{video ? <video ref={quietPreview} controls playsInline preload="none" poster={poster} src={video} /> : <a className={`item-preview-link${sourceVideo ? " is-video-destination" : ""}`} href={source} target="_blank" rel="noreferrer" aria-label={`${title} — ${sourceLabel}, ${chinese ? "在新分頁開啟" : "opens in a new tab"}`}>
         <span className="item-preview-visual"><img src={preview} alt={title} style={{ objectFit: props.kind === "work" ? props.project.fit ?? "cover" : "cover" }} />
         {sourceVideo && <span className="item-preview-play" aria-hidden="true"><Play /></span>}</span>
-        <span className="item-preview-caption"><span>{!sourceVideo && <Expand aria-hidden="true" />}{sourceLabel}</span><span className="item-preview-newtab">{chinese ? "在新分頁開啟" : "New tab"}<ArrowUpRight aria-hidden="true" /></span></span>
+        <span className="item-preview-caption"><span>{!sourceVideo && <Expand aria-hidden="true" />}{sourceLabel}</span><ArrowUpRight aria-hidden="true" /></span>
       </a>}</div>
       <div className="item-information">
         {props.kind === "work" ? <>
@@ -80,6 +80,6 @@ export function ItemPage(props: Props) {
       </div>
     </section>
     {props.kind === "work" && <ProjectGallery project={props.project} />}
-    <SiteStatus language={language} /><footer className="site-footer"><span>SpringYearn® — {kind === "work" ? "WORK" : "PROJECT FILES"}</span><Link href={kind === "work" ? "/work/" : "/resources/"}>{chinese ? "返回索引" : "Back to index"}<ArrowUpRight aria-hidden="true" /></Link><a href="#top">{chinese ? "回到頂端" : "Back to top"}<ArrowUpRight aria-hidden="true" /></a></footer>
+    <SiteStatus language={language} /><footer className="site-footer"><span>SpringYearn®</span><Link href={kind === "work" ? "/work/" : "/resources/"}>{chinese ? "返回索引" : "Back to index"}<ArrowUpRight aria-hidden="true" /></Link><a href="#top">{chinese ? "回到頂端" : "Back to top"}<ArrowUpRight aria-hidden="true" /></a></footer>
   </main>}</Localized>;
 }

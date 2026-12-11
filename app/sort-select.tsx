@@ -4,9 +4,10 @@ import { Select } from "radix-ui";
 import { Check, ChevronDown } from "lucide-react";
 import { Localized } from "./localized";
 
-export function SortSelect<T extends string>({ id, label, value, options, onChange }: {
+export function SortSelect<T extends string>({ id, label, description, value, options, onChange }: {
   id: string;
   label: string;
+  description?: string;
   value: T;
   options: Record<T, string>;
   onChange: (value: T) => void;
@@ -14,7 +15,7 @@ export function SortSelect<T extends string>({ id, label, value, options, onChan
   return <Localized>{<div className="lab-sort-field">
     <label htmlFor={id}>{label}</label>
     <Select.Root value={value} onValueChange={key => onChange(key as T)}>
-      <Select.Trigger className="sort-select-trigger" id={id} data-sort-key={value}>
+      <Select.Trigger className="sort-select-trigger" id={id} data-sort-key={value} title={description} aria-description={description}>
         <Select.Value />
         <Select.Icon><ChevronDown aria-hidden="true" /></Select.Icon>
       </Select.Trigger>

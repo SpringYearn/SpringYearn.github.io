@@ -13,14 +13,12 @@ const [latestDay, ...pastDays] = groupReleasesByDate(history.releases);
 
 const copy = {
   en: {
-    status: "Status",
     version: "Version",
     updated: "Last updated",
     visitors: "Visitors",
     replay: "Replay date animation",
     updateSummary: "Daily update",
     changelog: "SY / Changelog",
-    changelogHint: "By date",
     allDailyUpdates: "All updates for this day",
     showUpdate: "View update summary",
     replayVisitors: "Replay visitor count animation",
@@ -28,14 +26,12 @@ const copy = {
     note: "Includes historical totals and visitors counted by browser. Different browsers or devices may count separately.",
   },
   zh: {
-    status: "狀態",
     version: "版本",
     updated: "最後更新日期",
     visitors: "總瀏覽人數",
     replay: "重播日期動畫",
     updateSummary: "當日更新",
     changelog: "SY / 更新歷史",
-    changelogHint: "依日期整合",
     allDailyUpdates: "查看當日全部更新",
     showUpdate: "查看更新內容",
     replayVisitors: "重播瀏覽人數動畫",
@@ -171,10 +167,6 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
 
   return <Localized>{(
     <div className="site-status" ref={root}>
-      <div className="status-register">
-        <span className="status-label">{t.status}</span>
-        <strong>SY / LOG</strong>
-      </div>
       <Popover open={summaryOpen} onOpenChange={setSummaryOpen}>
         <PopoverTrigger asChild>
           <button
@@ -220,12 +212,7 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
             </div>
           </div>
           <ul className="status-update-list">
-            {latestDay[language].slice(0, 2).map((item, index) => (
-              <li key={item}>
-                <span className="status-update-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <span>{item}</span>
-              </li>
-            ))}
+            {latestDay[language].slice(0, 2).map(item => <li key={item}>{item}</li>)}
           </ul>
           {latestDay[language].length > 2 && <details className="status-daily-more">
             <summary>{t.allDailyUpdates} <span>({latestDay[language].length})</span></summary>
@@ -234,7 +221,6 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
           <details className="status-changelog">
             <summary className="status-changelog-heading">
               <strong>{t.changelog}</strong>
-              <span>{t.changelogHint}</span>
             </summary>
             <ol className="status-changelog-list">
               {pastDays.map((release) => (

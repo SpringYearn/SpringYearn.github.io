@@ -1,0 +1,29 @@
+[
+  {
+    "id": "v132.release",
+    "en": "Set the homepage name in two staggered lines and simplified labels and dividers throughout the site.",
+    "zh": "首頁大標改為上下交錯的粗體，並精簡全站的重複標示與分隔線。",
+    "ja": "トップページの名前を太字で左右にずらした2段組みにし、サイト全体の重複したラベルや区切り線を整理しました。",
+    "ko": "홈페이지 이름을 두 줄의 굵은 글씨로 엇갈리게 배치하고 사이트 전체에서 중복되는 문구와 구분선을 줄였어요.",
+    "ru": "Название на главной теперь набрано жирным шрифтом в две строки со смещением. По всему сайту стало меньше повторяющихся подписей и разделителей.",
+    "vi": "Tên trên trang chủ được in đậm và xếp lệch thành hai dòng. Các nhãn lặp lại và đường phân cách trên toàn trang cũng được lược bớt."
+  },
+  {
+    "id": "v132.boardControls",
+    "en": "Canvas controls",
+    "zh": "畫布操作說明",
+    "ja": "キャンバスの操作方法",
+    "ko": "캔버스 조작 방법",
+    "ru": "Управление холстом",
+    "vi": "Cách điều khiển khung vẽ"
+  },
+  {
+    "id": "v132.synced",
+    "en": "Synced",
+    "zh": "已同步",
+    "ja": "同期済み",
+    "ko": "동기화 완료",
+    "ru": "Синхронизировано",
+    "vi": "Đã đồng bộ"
+  }
+]

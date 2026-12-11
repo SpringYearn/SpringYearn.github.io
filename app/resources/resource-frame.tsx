@@ -40,7 +40,6 @@ export function ResourceFrame({ section, onBrowseResources, children }: Props) {
 
   const sectionClass = section === "lab" ? " lab-page" : section === "project-files" ? " pf-page" : "";
   const pageClass = onBrowseResources ? " resources-page" : "";
-  const footerTitle = section === "lab" ? "LAB / EXPERIMENTS" : section === "project-files" ? "PROJECT FILES" : "Resources";
 
   return <Localized>
     <main id="top" className={`site-shell${sectionClass}${pageClass}`} ref={shell}>
@@ -50,7 +49,7 @@ export function ResourceFrame({ section, onBrowseResources, children }: Props) {
       {children}
       <SiteStatus language={language} />
       <footer className="site-footer">
-        <span>{`SpringYearn® — ${footerTitle}`}</span>
+        <span>SpringYearn®</span>
         {section === "lab" ? <ForNever language={language} place="lab" /> : <Link href="/#contact">{chinese ? "聯絡" : "Contact"}<ArrowUpRight aria-hidden="true" /></Link>}
         <a href="#top" onClick={onBrowseResources ? event => {
           event.preventDefault();

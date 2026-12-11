@@ -99,20 +99,20 @@ test("the shared header has an accessible, logo-only home link", () => {
   }
 });
 
-test("homepage headline and section labels lead into a single showreel link", () => {
+test("homepage sections are named by their headings and the showreel leads to the archive", () => {
   const home = read("index.html").split("</header>")[1].split("</main>")[0];
   assert.match(home, /<p class="editorial-hero-overline mono-label">VISUAL ARTIST &amp; EDITOR \/\/ TAIWAN<\/p>/);
   const headline = home.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   assert.ok(headline);
   assert.equal(headline.replace(/<[^>]*>/g, ""), "SPRING YEARN");
-  assert.match(headline, /<strong>SPRING<\/strong>/);
-  assert.match(headline, /<em>YEARN<\/em>/);
+  assert.deepEqual([...headline.matchAll(/<span>([^<]+)<\/span>/g)].map(([, word]) => word), ["SPRING", "YEARN"]);
   assert.match(home, /href="#work" class="editorial-cta editorial-cta-primary"/);
   assert.match(home, /href="#contact" class="editorial-cta editorial-cta-secondary"/);
-  assert.deepEqual([...home.matchAll(/<div class="editorial-index mono-label"[^>]*>([\s\S]*?)<\/div>/g)]
-    .map(([, label]) => label.replace(/<[^>]*>/g, "")), [
-    "SECTION 01 // WORKS", "SECTION 02 // PROFILE", "SECTION 03 // ALONG THE WAY", "SECTION 04 // CONTACT",
-  ]);
+  for (const name of ["work", "profile", "history", "contact"]) {
+    assert.ok(home.match(new RegExp('<section id="' + name + '"[^>]*aria-labelledby="' + name + '-title"')));
+    assert.ok(home.includes('<h2 id="' + name + '-title">'));
+  }
+  assert.doesNotMatch(home, /class="editorial-index|class="editorial-facts/);
   const homeLinks = [...home.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
   const homeWorks = home.match(/<section id="work"[^>]*>[\s\S]*?<\/section>/)?.[0];
   const archiveEntries = homeLinks.filter(tag => tag.includes('href="/work/"'));
@@ -121,7 +121,7 @@ test("homepage headline and section labels lead into a single showreel link", ()
   const card = homeWorks.match(/<a\b[^>]*class="editorial-work-card"[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.ok(card?.startsWith(archiveEntries[0]));
   assert.match(card, /class="editorial-work-showreel"><span data-reveal-text="true">Showreel<\/span>/);
-  assert.match(card, /class="editorial-work-archive"><span data-reveal-text="true">ARCHIVE<\/span>/);
+  assert.doesNotMatch(card, /class="editorial-work-archive"/);
   assert.match(card, /<h2 id="work-title"><span data-reveal-text="true">Explore Works<\/span><\/h2>/);
   const video = card.match(/<video\b[^>]*>/)?.[0];
   assert.ok(video);
@@ -182,7 +182,7 @@ test("preview links explain their destination and Project Files retains one deta
   for (const path of ["work/01", "work/05", "work/14", "project-files/500lbs"]) {
     const html = read(path + "/index.html");
     assert.ok(html.includes("item-preview-caption"));
-    assert.ok(html.includes("New tab"));
+    assert.match(html, /<a class="item-preview-link[^"]*"[^>]*aria-label="[^"]*opens in a new tab"/);
   }
   assert.ok(!read("project-files/ratchet/index.html").includes('class="item-preview-play"'));
 });

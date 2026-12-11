@@ -6,8 +6,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Copy, Workflow } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SiteHeader } from "./header-controls";
-import { useSiteLanguage, type Locale } from "./site-language";
-import { localizeText } from "./localization";
+import { useSiteLanguage } from "./site-language";
 import { SiteStatus } from "./site-status";
 import { ForNever } from "./for-never";
 import { SpringLogo } from "./spring-logo";
@@ -21,7 +20,6 @@ const copy = {
     intro: "I work across editing, motion, drawing, graphic design and 3D. If an idea calls for a different medium, I’m happy to try it.",
     exploreWorks: "Explore Works",
     reelLabel: "Showreel",
-    workArchive: "ARCHIVE",
     showreelTitle: "A year of edits",
     showreelView: "Watch showreel",
     profileTitle: "Hi, I’m\nSpringYearn.",
@@ -34,7 +32,6 @@ const copy = {
       "Spring is about fresh starts, hope, and the energy to try again.",
     yearnMeaning:
       "Yearn is the urge to learn something new and make the next thing a little better.",
-    brandClosing: "Put them together: stay curious, keep learning, keep making.",
     services: "What I do",
     contactTitle: "Contact me",
     contactBody:
@@ -46,7 +43,6 @@ const copy = {
     emailCopied: "COPIED TO CLIPBOARD",
     emailFailed: "Could not copy the address",
     socials: "Find me elsewhere",
-    footer: "SpringYearn® — Visual Artist / Designer / Editor",
     legacyNote: "Legacy site / no longer updated",
     legacyEnter: "Open previous website",
     backTop: "Back to top",
@@ -57,7 +53,6 @@ const copy = {
     intro: "創作橫跨剪輯、動態設計、繪畫、平面與 3D。只要點子需要不同的媒材呈現，我都樂於嘗試。",
     exploreWorks: "探索作品",
     reelLabel: "作品精華",
-    workArchive: "總覽",
     showreelTitle: "這一年剪了什麼",
     showreelView: "觀看 Showreel",
     profileTitle: "嗨，我是\nSpringYearn。",
@@ -68,7 +63,6 @@ const copy = {
     brandTitle: "SpringYearn 是什麼意思？",
     springMeaning: "象徵春天與新的開始，帶著希望與再次嘗試的動力。",
     yearnMeaning: "代表對新知與未知作品的渴望，期許每一次創作都能更進一步。",
-    brandClosing: "合在一起，就是保持好奇、繼續學、繼續做。",
     services: "我會做的事",
     contactTitle: "聯絡我",
     contactBody: "有專案想聊、點子想分享，或想討論鳳梨到底該不該放在披薩上，都歡迎寫信給我。",
@@ -79,7 +73,6 @@ const copy = {
     emailCopied: "已複製到剪貼簿",
     emailFailed: "無法複製信箱地址",
     socials: "其他地方也找得到我",
-    footer: "SpringYearn® — 視覺藝術家 / 設計師 / 剪輯師",
     legacyNote: "舊網站 / 已停止更新",
     legacyEnter: "進入舊版本網站",
     backTop: "回到頂端",
@@ -249,15 +242,8 @@ const annualReels = [
   },
 ];
 
-function SectionIndex({ label, locale }: { label: string; locale: Locale }) {
-  const [section, name] = localizeText(label, locale).split(" // ");
-  return <div className="editorial-index mono-label" data-localize="off">
-    <span>{section}</span>{" "}<span aria-hidden="true">//</span>{" "}<span>{name}</span>
-  </div>;
-}
-
 export default function Home() {
-  const { language, locale } = useSiteLanguage();
+  const { language } = useSiteLanguage();
   const [copyResult, setCopyResult] = useState<"success" | "failed" | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -320,7 +306,7 @@ export default function Home() {
       <section className="editorial-hero" aria-labelledby="hero-title">
         <p className="editorial-hero-overline mono-label">{t.heroEyebrow}</p>
         <h1 id="hero-title" className="editorial-statement" lang="en" translate="no" data-localize="off">
-          <strong>SPRING</strong>{" "}<em>YEARN</em>
+          <span>SPRING</span>{" "}<span>YEARN</span>
         </h1>
         <div className="editorial-hero-story">
           <p>{t.intro}</p>
@@ -329,25 +315,13 @@ export default function Home() {
             <a href="#contact" className="editorial-cta editorial-cta-secondary">{t.contact}<ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
-        <dl className="editorial-facts">
-          <div>
-            <dt>{chinese ? "創作跨度" : "Creative practice"}</dt>
-            <dd>2020—NOW</dd>
-          </div>
-          <div>
-            <dt>{chinese ? "核心媒介" : "Primary medium"}</dt>
-            <dd>{chinese ? "剪輯 / 動態設計" : "Editing / Motion"}</dd>
-          </div>
-        </dl>
       </section>
 
       <section id="work" className="editorial-band editorial-works" aria-labelledby="work-title" tabIndex={-1}>
-        <SectionIndex label="SECTION 01 // WORKS" locale={locale} />
         <div className="editorial-bento" data-reveal>
           <Link href="/work/" className="editorial-work-card" aria-labelledby="work-title">
             <div className="editorial-work-meta">
               <span className="editorial-work-showreel"><span data-reveal-text>{t.reelLabel}</span></span>
-              <span className="editorial-work-archive"><span data-reveal-text>{t.workArchive}</span><ArrowUpRight aria-hidden="true" /></span>
             </div>
             <div className="editorial-work-film" aria-hidden="true"><HomeReel /></div>
             <div className="editorial-work-footer">
@@ -388,7 +362,6 @@ export default function Home() {
       </section>
 
       <section id="profile" className="editorial-band editorial-profile" aria-labelledby="profile-title">
-        <SectionIndex label="SECTION 02 // PROFILE" locale={locale} />
         <div className="editorial-profile-intro" data-reveal>
           <h2 id="profile-title"><span data-reveal-text>{t.profileTitle}</span></h2>
           <div>
@@ -407,21 +380,19 @@ export default function Home() {
               <div><dt className="editorial-brand-spring" lang="en" data-localize="off"><span>SPRING</span></dt><dd>{t.springMeaning}</dd></div>
               <div><dt className="editorial-brand-yearn" lang="en" data-localize="off"><span>YEARN</span></dt><dd>{t.yearnMeaning}</dd></div>
             </dl>
-            <p>{t.brandClosing}</p>
           </div>
         </div>
 
         <div className="editorial-practice" data-reveal>
           <section aria-labelledby="capabilities-title">
             <h3 id="capabilities-title"><span data-reveal-text>{t.services}</span></h3>
-            <ol className="editorial-capabilities">
-              {capabilities.map((item, index) => (
+            <ul className="editorial-capabilities">
+              {capabilities.map(item => (
                 <li key={item}>
-                  <span className="mono-label">{String(index + 1).padStart(2, "0")}</span>
                   <span className="editorial-capability-name">{item}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
           <section aria-labelledby="software-title">
             <h3 id="software-title"><span data-reveal-text>{chinese ? "使用軟體 / 工具" : "Software / Toolkit"}</span></h3>
@@ -443,12 +414,8 @@ export default function Home() {
       </section>
 
       <section id="history" className="editorial-band editorial-history" aria-labelledby="history-title">
-        <SectionIndex label="SECTION 03 // ALONG THE WAY" locale={locale} />
         <div className="editorial-history-heading" data-reveal>
           <h2 id="history-title"><span data-reveal-text>Milestones</span></h2>
-          <p>{chinese
-            ? "持續進行動態影像、繪畫、平面設計、合成與 3D 的自主創作。"
-            : "A self-directed practice across moving image, drawing, graphic design, compositing and 3D."}</p>
         </div>
         <ol className="editorial-timeline" ref={timelineRef}>
           {practiceHistory.map(item => (
@@ -478,7 +445,6 @@ export default function Home() {
       </section>
 
       <section id="contact" className="editorial-band editorial-contact" aria-labelledby="contact-title">
-        <SectionIndex label="SECTION 04 // CONTACT" locale={locale} />
         <div className="editorial-contact-info" data-reveal>
           <div>
             <h2 id="contact-title"><span data-reveal-text>{t.contactTitle}</span></h2>
@@ -494,8 +460,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <h3 className="mono-label editorial-social-title">{t.socials}</h3>
-        <ul className="editorial-socials" data-reveal>
+        <ul className="editorial-socials" aria-label={t.socials} data-reveal>
           {socialLinks.map(social => (
             <li key={social.href}>
               <a href={social.href} target="_blank" rel="noreferrer">
@@ -513,7 +478,7 @@ export default function Home() {
 
       <SiteStatus language={language} />
       <footer className="site-footer">
-        <span>{t.footer}</span>
+        <span lang="en" data-localize="off">SpringYearn®</span>
         <ForNever language={language} place="home" />
         <div className="legacy-index">
           <Popover>
