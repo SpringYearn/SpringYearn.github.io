@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Gave desktop scrolling a gentler slowdown."
+      "Brightened the backgrounds and softened the white text and lime accents."
     ],
     "zh": [
-      "讓桌機捲動的收尾更柔和。"
+      "稍微調亮背景，讓白字與萊姆綠更柔和。"
     ]
   },
   "releases": [
+    {
+      "version": "V.130",
+      "date": "2026-12-12",
+      "en": ["Brightened the backgrounds and softened the white text and lime accents."],
+      "zh": ["稍微調亮背景，讓白字與萊姆綠更柔和。"]
+    },
     {
       "version": "V.129",
       "date": "2026-12-12",

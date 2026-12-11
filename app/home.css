@@ -193,7 +193,7 @@
   min-height: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0a0a0c;
+  background: rgb(var(--charcoal-rgb));
 }
 .editorial-work-film video {
   position: absolute;

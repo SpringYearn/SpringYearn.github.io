@@ -12,20 +12,25 @@
   unicode-range: U+0067;
 }
 
+:root, [data-theme] {
+  --charcoal-rgb: 20,20,22;
+  --warm-white-rgb: 229,228,223;
+  --bg: rgb(var(--background-rgb));
+  --bg-surface: rgb(var(--surface-rgb));
+  --fg: rgb(var(--foreground-rgb));
+}
+
 :root, [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0A0A0C;
-  --bg-surface: #111115;
-  --bg-elevated: #17171D;
-  --fg: #F4F3EE;
+  --background-rgb: var(--charcoal-rgb);
+  --surface-rgb: 27,27,31;
+  --foreground-rgb: var(--warm-white-rgb);
+  --bg-elevated: #232328;
   --fg-muted: #98978F;
-  --accent: #D4FF00;
-  --accent-ink: #0A0A0C;
-  --border: rgba(244, 243, 238, 0.16);
-  --border-strong: rgba(244, 243, 238, 0.36);
-  --background-rgb: 10,10,12;
-  --foreground-rgb: 244,243,238;
-  --surface-rgb: 17,17,21;
+  --accent: #C8E649;
+  --accent-ink: var(--bg);
+  --border: rgba(var(--foreground-rgb), 0.16);
+  --border-strong: rgba(var(--foreground-rgb), 0.36);
   --muted-rgb: 152,151,143;
   --action-ink: var(--accent-ink);
   --accent-text: var(--accent);
@@ -34,18 +39,15 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #F4F1EA;
-  --bg-surface: #EDE8DD;
-  --bg-elevated: #E4DEC9;
-  --fg: #111111;
+  --background-rgb: 247,244,238;
+  --surface-rgb: 240,235,226;
+  --foreground-rgb: 17,17,17;
+  --bg-elevated: #E8E2CF;
   --fg-muted: #5D5A52;
   --accent: #FF3D00;
-  --accent-ink: #F4F1EA;
-  --border: rgba(17, 17, 17, 0.18);
-  --border-strong: rgba(17, 17, 17, 0.45);
-  --background-rgb: 244,241,234;
-  --foreground-rgb: 17,17,17;
-  --surface-rgb: 237,232,221;
+  --accent-ink: rgb(var(--warm-white-rgb));
+  --border: rgba(var(--foreground-rgb), 0.18);
+  --border-strong: rgba(var(--foreground-rgb), 0.45);
   --muted-rgb: 93,90,82;
   --action-ink: var(--fg);
   --accent-text: #B32900;
@@ -127,7 +129,7 @@ body {
   line-height: 1.62;
   text-rendering: geometricPrecision;
 }
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent-text); color: var(--accent-ink); }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
@@ -1565,10 +1567,10 @@ html.has-art-cursor .spring-logo.is-dragging { cursor: grabbing; }
 .pf-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem 2rem; }
 .pf-card { min-width: 0; border-top: 1px solid var(--divider); scroll-margin-top: 100px; }
 .pf-card-meta { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; font-size: .6rem; }
-.pf-preview-link, .pf-preview-video { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: #11110f; object-fit: contain; overflow: hidden; }
+.pf-preview-link, .pf-preview-video { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: rgb(var(--charcoal-rgb)); object-fit: contain; overflow: hidden; }
 .pf-preview-link img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
 .pf-preview-link:hover img { transform: scale(1.035); }
-.pf-play-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(242,241,234,.8); border-radius: 50%; color: #f2f1ea; background: rgba(17,17,15,.5); }
+.pf-play-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(var(--warm-white-rgb),.8); border-radius: 50%; color: rgb(var(--warm-white-rgb)); background: rgba(var(--charcoal-rgb),.5); }
 .pf-play-mark svg { width: 20px; height: 20px; margin-left: 3px; }
 .pf-card-copy { padding: 1.25rem 0; }
 .pf-card-copy h3 { margin: 0; font-size: clamp(1.5rem,2.5vw,2.2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
@@ -2491,10 +2493,10 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
   place-items: center;
   width: clamp(56px,6vw,78px);
   aspect-ratio: 1;
-  border: 1px solid #F4F3EE;
+  border: 1px solid currentColor;
   border-radius: var(--radius);
-  background: #0A0A0C;
-  color: #F4F3EE;
+  background: rgb(var(--charcoal-rgb));
+  color: rgb(var(--warm-white-rgb));
   transform: translate(-50%,-50%);
   transition: transform 300ms cubic-bezier(.22,1,.36,1);
   pointer-events: none;
