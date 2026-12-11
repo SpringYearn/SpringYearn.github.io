@@ -37,11 +37,21 @@ export function FeaturedCarousel() {
       onScreen = entry.intersectionRatio >= .35;
       syncVisibility();
     }, { threshold: .35 });
+    // A native fling can consume the next tap even when the slide has settled.
+    const keepSwipeLocal = (event: TouchEvent) => {
+      const start = swipe.current;
+      if (!start || !event.cancelable || event.touches.length !== 1) return;
+      const { clientX, clientY } = event.touches[0];
+      const dx = Math.abs(clientX - start.x);
+      if (dx > 8 && dx > Math.abs(clientY - start.y)) event.preventDefault();
+    };
+    element.addEventListener("touchmove", keepSwipeLocal, { passive: false });
     observer.observe(element);
     syncMotion();
     reduced.addEventListener("change", syncMotion);
     document.addEventListener("visibilitychange", syncVisibility);
     return () => {
+      element.removeEventListener("touchmove", keepSwipeLocal);
       observer.disconnect();
       reduced.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncVisibility);
