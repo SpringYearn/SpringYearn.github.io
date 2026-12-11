@@ -13,7 +13,7 @@ const siteOrigin =
     ? "https://springyearn.github.io"
     : "https://springyearn-portfolio.springyearn.chatgpt.site";
 
-const googleFonts = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=LXGW+WenKai+TC:wght@300;400;700&family=Syne:wght@400..800&display=swap";
+const googleFonts = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400..800&display=swap";
 const fontshare = "https://api.fontshare.com/v2/css?f%5B%5D=satoshi@300,400,500,700,900&display=swap";
 
 const shareTitle = "SpringYearn — Visual Artist & Editor";

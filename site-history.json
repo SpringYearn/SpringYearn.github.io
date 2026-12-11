@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added editing notes to the homepage and carried its gallery layout through the portfolio, resources and whiteboard."
+      "Added a featured work carousel and refreshed headings, Chinese typography and the cursor."
     ],
     "zh": [
-      "首頁加入剪輯手記，作品集、資源區與塗鴉板沿用相同的留白與配色。"
+      "首頁加入精選作品輪播，統一標題動效，更新中文字體與游標。"
     ]
   },
   "releases": [
+    {
+      "version": "V.135",
+      "date": "2026-12-12",
+      "en": ["Added a featured work carousel and refreshed headings, Chinese typography and the cursor."],
+      "zh": ["首頁加入精選作品輪播，統一標題動效，更新中文字體與游標。"]
+    },
     {
       "version": "V.134",
       "date": "2026-12-12",

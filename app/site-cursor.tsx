@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type Ref } from "react";
 
-const interactive = "a, button, input, select, summary, [role=combobox], [role=option], [role=menuitemradio]";
+const interactive = "a, button, input, select, summary, [role=combobox], [role=option], [role=menuitemradio], .spring-logo.is-rendered";
 const labDialog = ".lab-download-dialog[open]";
 
 export function CursorMark({ markerRef, inDialog = false }: {
@@ -11,7 +11,6 @@ export function CursorMark({ markerRef, inDialog = false }: {
 }) {
   return (
     <div ref={markerRef} className={`art-cursor${inDialog ? " lab-dialog-cursor" : ""}`} aria-hidden="true">
-      <span className="cursor-ring" />
       <span className="cursor-core" />
     </div>
   );

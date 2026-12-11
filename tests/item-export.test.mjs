@@ -107,8 +107,17 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.equal(headline.replace(/<[^>]*>/g, ""), "SPRING YEARN");
   assert.deepEqual([...headline.matchAll(/<span>([^<]+)<\/span>/g)].map(([, word]) => word), ["SPRING", "YEARN"]);
   assert.doesNotMatch(home, /editorial-hero-actions/);
-  assert.match(home, /class="editorial-feature-link"[^>]*href="\/work\/01\/"/);
-  assert.match(home, /id="edit-title"[^>]*>Blight<\/h2>/);
+  const slides = [...home.matchAll(/<a\b[^>]*class="editorial-feature-link"[^>]*>[\s\S]*?<\/a>/g)];
+  assert.deepEqual(slides.map(([slide]) => slide.match(/href="\/work\/(\d+)\/"/)?.[1]), featuredWorkIds);
+  for (const [position, [slide]] of slides.entries()) {
+    const work = projects.find(project => project.id === featuredWorkIds[position]);
+    assert.ok(slide.includes('src="' + work.thumbnail + '"'));
+    assert.ok(slide.includes(">" + work.title + "</h3>"));
+    assert.equal(slide.includes('inert=""'), position > 0);
+  }
+  for (const label of ["Previous featured work", "Pause slideshow", "Next featured work"]) {
+    assert.ok(home.includes('aria-label="' + label + '"'));
+  }
   for (const name of ["work", "profile", "history", "contact"]) {
     assert.ok(home.match(new RegExp('<section id="' + name + '"[^>]*aria-labelledby="' + name + '-title"')));
     assert.ok(home.includes('<h2 id="' + name + '-title">'));

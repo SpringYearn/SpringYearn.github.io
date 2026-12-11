@@ -11,8 +11,7 @@ import { SiteStatus } from "./site-status";
 import { ForNever } from "./for-never";
 import { SpringLogo } from "./spring-logo";
 import { HomeReel } from "./home-reel";
-import { projects, projectTitle } from "./portfolio-data";
-import { featuredSummaries } from "./work/featured-data";
+import { FeaturedCarousel } from "./featured-carousel";
 import "./home.css";
 
 const copy = {
@@ -240,10 +239,8 @@ const annualReels = [
   },
 ];
 
-const featuredEdit = projects.find(project => project.id === "01");
-
 export default function Home() {
-  const { language, locale } = useSiteLanguage();
+  const { language } = useSiteLanguage();
   const [copyResult, setCopyResult] = useState<"success" | "failed" | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -338,17 +335,7 @@ export default function Home() {
         </div>
       </section>
 
-      {featuredEdit && <section className="editorial-band editorial-feature" aria-labelledby="edit-title" data-reveal>
-        <Link className="editorial-feature-link" href={`/work/${featuredEdit.id}/`} aria-labelledby="edit-title edit-action">
-          <img src={featuredEdit.thumbnail} alt="" width="1280" height="720" loading="lazy" />
-          <div className="editorial-feature-copy">
-            <p className="mono-label">{chinese ? "剪輯手記" : "Editing notes"}</p>
-            <h2 id="edit-title" data-localize="off">{projectTitle(featuredEdit, locale)}</h2>
-            <p>{featuredSummaries[featuredEdit.id][locale] ?? featuredSummaries[featuredEdit.id][language]}</p>
-            <span id="edit-action">{chinese ? "閱讀創作簡介" : "Read about the edit"}<ArrowRight aria-hidden="true" /></span>
-          </div>
-        </Link>
-      </section>}
+      <FeaturedCarousel />
 
       <section id="profile" className="editorial-band editorial-profile" aria-labelledby="profile-title">
         <div className="editorial-profile-intro" data-reveal>

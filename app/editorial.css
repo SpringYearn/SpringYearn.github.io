@@ -6,9 +6,13 @@
   --index-title-size: clamp(2.85rem, 1.45rem + 6.5vw, 7.4rem);
   --index-intro-space: clamp(3.5rem, 6.4vw, 6.8rem);
   --index-title-gap: clamp(2rem, 4vw, 4rem);
+  --heading-weight: 680;
+  --section-heading-size: clamp(1.85rem, 1.12rem + 2.25vw, 3.35rem);
 }
 
-h1, h2, h3 { font-family: var(--display-type); }
+h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
+:root:lang(zh) { --heading-weight: 700; }
+.site-shell :is(h1, h2, h3):lang(zh):not(.sr-only) { line-height: 1.16; }
 :where(h1, h2) { letter-spacing: -.026em; }
 :where(p, dd) { line-height: 1.62; }
 :where(.mono-label, .eyebrow, time, .site-status, .status-update-meta) {
@@ -142,7 +146,7 @@ h1, h2, h3 { font-family: var(--display-type); }
   max-width: 100%;
   margin-block: 0;
   font-size: var(--index-title-size);
-  font-weight: 650;
+  font-weight: var(--heading-weight);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }

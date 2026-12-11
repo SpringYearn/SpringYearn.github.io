@@ -2,6 +2,16 @@
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
 
+/* Traditional Chinese characters and punctuation used in the portfolio. */
+@font-face {
+  font-family: "SpringYearn TC";
+  src: url("/fonts/noto-sans-tc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3100-312F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF60;
+}
+
 @font-face {
   font-family: "SpringYearn Syne";
   src: url("/fonts/syne.woff2") format("woff2");
@@ -65,8 +75,8 @@
 :root {
   --body-type: "Satoshi", system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
   --display-type: "SpringYearn Display G", "SpringYearn Syne", "Syne", var(--body-type);
-  --italic-type: "Instrument Serif", "LXGW WenKai TC", Georgia, serif;
-  --code-type: "IBM Plex Mono", "LXGW WenKai TC", Consolas, monospace;
+  --italic-type: "Instrument Serif", Georgia, serif;
+  --code-type: "IBM Plex Mono", Consolas, monospace;
   --background: var(--bg);
   --foreground: var(--fg);
   --surface: var(--bg-surface);
@@ -98,6 +108,12 @@
   --ring: var(--accent);
   --radius: 0px;
   --radius-pill: 999px;
+}
+
+:root:lang(zh) {
+  --body-type: "Satoshi", "SpringYearn TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --code-type: "IBM Plex Mono", "SpringYearn TC", Consolas, monospace;
+  --italic-type: "Instrument Serif", "SpringYearn TC", sans-serif;
 }
 
 @theme inline {
@@ -146,7 +162,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   html.has-art-cursor body,
   html.has-art-cursor a,
   html.has-art-cursor button,
-  html.has-art-cursor :is(input, textarea, select, summary, [role=menuitemradio]) { cursor: none; }
+  html.has-art-cursor :is(input, textarea, select, summary, [role=menuitemradio], [role=option], [role=combobox]) { cursor: none; }
 }
 
 .site-shell {
@@ -183,8 +199,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .art-cursor {
   --cursor-x: -40px;
   --cursor-y: -40px;
-  width: 34px;
-  height: 34px;
+  width: 12px;
+  height: 12px;
   position: fixed;
   left: 0;
   top: 0;
@@ -192,38 +208,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
   opacity: 0;
   transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%);
-  transition: opacity 180ms ease;
   mix-blend-mode: difference;
 }
 .art-cursor.is-visible { opacity: 1; }
-.cursor-ring {
-  position: absolute;
-  inset: 2px;
-  border: 1px solid #fff;
-  transform: rotate(45deg);
-  transition: inset 260ms cubic-bezier(.22,1,.36,1), transform 320ms cubic-bezier(.22,1,.36,1);
-}
-.cursor-ring::before,
-.cursor-ring::after {
-  content: "";
-  position: absolute;
-  background: #fff;
-}
-.cursor-ring::before { width: 9px; height: 1px; right: -5px; top: 50%; }
-.cursor-ring::after { width: 1px; height: 9px; left: 50%; bottom: -5px; }
 .cursor-core {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  left: 50%;
-  top: 50%;
+  display: block;
+  width: 100%;
+  height: 100%;
   background: #fff;
-  transform: translate(-50%, -50%) rotate(45deg);
-  transition: width 220ms ease, height 220ms ease;
+  border-radius: 50%;
 }
-.art-cursor.is-active .cursor-ring { inset: -7px; transform: rotate(135deg); }
-.art-cursor.is-active .cursor-core { width: 8px; height: 8px; }
-.art-cursor.is-pressed .cursor-ring { inset: 7px; }
+.art-cursor.is-active .cursor-core { border-radius: 12%; transform: rotate(45deg) scale(1.18); }
+.art-cursor.is-pressed .cursor-core { border-radius: 8%; transform: scale(.65); }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-core { transition: transform 200ms cubic-bezier(.2,.8,.25,1), border-radius 180ms ease; }
+  .art-cursor.is-pressed .cursor-core { transition-duration: 85ms; }
+}
 
 .cursor-trail-mark {
   --trail-x: -80px;
@@ -1357,9 +1357,9 @@ html.archive-is-transitioning { overflow: hidden; }
 .lab-card h2 {
   margin: 0;
   font-size: clamp(1.7rem, 3vw, 3.2rem);
-  line-height: .96;
-  letter-spacing: -.055em;
-  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 650;
 }
 .lab-card-main p {
   max-width: 610px;
@@ -1444,18 +1444,11 @@ html.archive-is-transitioning { overflow: hidden; }
 .spring-logo canvas { width: 100%; height: 100%; display: block; }
 .spring-logo.is-rendered { touch-action: none; user-select: none; }
 .spring-logo:focus-visible { outline: 1px solid var(--spring-ink); outline-offset: 4px; }
-html.has-art-cursor .spring-logo.is-rendered { cursor: grab; }
-html.has-art-cursor .spring-logo.is-dragging { cursor: grabbing; }
+html.has-art-cursor .spring-logo.is-rendered { cursor: none; }
 .spring-logo-controls { position: absolute; bottom: .65rem; right: 1.3rem; z-index: 2; display: none; align-items: center; gap: .8rem; font-size: .56rem; letter-spacing: .06em; }
 .brand-logo-panel:has(.spring-logo.is-rendered) .spring-logo-controls { display: flex; }
 .spring-logo-controls button { min-height: 44px; padding: .5rem .6rem; border: 1px solid rgba(var(--foreground-rgb),0.22); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
 .spring-logo-controls button:focus-visible { outline: 2px solid var(--spring-ink); outline-offset: 3px; }
-@media (pointer: fine) {
-  html:has(.spring-logo.is-rendered:hover) .art-cursor,
-  html:has(.spring-logo.is-rendered:hover) .cursor-trail-mark,
-  html:has(.spring-logo.is-dragging) .art-cursor,
-  html:has(.spring-logo.is-dragging) .cursor-trail-mark { visibility: hidden; }
-}
 @media (max-width: 700px) {
   .lab-entry-link { grid-template-columns: 70px minmax(0, 1fr); gap: 1rem; min-height: 0; }
   .lab-entry-specimen { justify-content: center; }
@@ -1570,7 +1563,7 @@ html.has-art-cursor .spring-logo.is-dragging { cursor: grabbing; }
 .pf-play-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(var(--warm-white-rgb),.8); border-radius: 50%; color: rgb(var(--warm-white-rgb)); background: rgba(var(--charcoal-rgb),.5); }
 .pf-play-mark svg { width: 20px; height: 20px; margin-left: 3px; }
 .pf-card-copy { padding: 1.25rem 0; }
-.pf-card-copy h3 { margin: 0; font-size: clamp(1.5rem,2.5vw,2.2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
+.pf-card-copy h3 { margin: 0; font-size: clamp(1.6rem,2.7vw,2.4rem); line-height: 1.16; letter-spacing: -.03em; font-weight: 660; }
 .pf-card-copy p { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: .75rem 0 0; font-size: .8rem; color: var(--muted-foreground); }
 .pf-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
 .pf-preview-action { font-size: .76rem; }
@@ -2422,13 +2415,13 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
 .item-preview img,.item-preview video { display: block; width: 100%; max-height: 70vh; aspect-ratio: 16/10; object-fit: contain; }
 .item-page-work .item-preview img { aspect-ratio: 16/9; }
 .item-information { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; border-top: 1px solid var(--divider); padding-top: 1rem; min-width: 0; }
-.item-information h2 { margin: 0; font-size: 1.6rem; font-weight: 500; letter-spacing: -.025em; }
+.item-information h2 { margin: 0; font-size: clamp(1.55rem, 2.4vw, 2.3rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.18; }
 .item-information p { margin: 0; line-height: 1.7; overflow-wrap: anywhere; }
 .item-information .pf-download-link { width: 100%; }
 .item-information .item-story { display: grid; width: 100%; gap: 1rem; padding: 1.1rem 0 0; border-top: 1px solid var(--divider); }
 .item-category { color: var(--spring-ink); }
 .item-story-heading { min-width: 0; }
-.item-story-heading h2 { margin: 0; font-size: clamp(1.25rem,2vw,1.8rem); line-height: 1.15; letter-spacing: -.03em; }
+.item-story-heading h2 { margin: 0; font-size: var(--section-heading-size); font-weight: var(--heading-weight); line-height: 1.15; letter-spacing: -.03em; }
 .item-story-software { margin-top: 1rem; color: var(--muted-foreground); }
 .item-story-software ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; margin: .35rem 0 0; font-size: .83rem; line-height: 1.65; }
 .item-story-body { min-width: 0; max-width: 72ch; line-height: 1.9; overflow-wrap: break-word; }

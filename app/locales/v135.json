@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v135.release",
+    "en": "Added a featured work carousel and refreshed headings, Chinese typography and the cursor.",
+    "zh": "首頁加入精選作品輪播，統一標題動效，更新中文字體與游標。",
+    "ja": "トップページに注目作品のカルーセルを追加し、見出しの動き、中国語フォント、カーソルを調整しました。",
+    "ko": "홈에 추천 작품 슬라이드를 추가하고 제목 효과, 중국어 글꼴과 커서를 다듬었어요.",
+    "ru": "На главной появилась карусель избранных работ. Обновлены заголовки, китайский шрифт и курсор.",
+    "vi": "Thêm trình chiếu tác phẩm nổi bật trên trang chủ, đồng bộ hiệu ứng tiêu đề và cập nhật phông chữ tiếng Trung cùng con trỏ."
+  },
+  {
+    "id": "v135.previous",
+    "en": "Previous featured work",
+    "zh": "上一件精選作品",
+    "ja": "前のピックアップ作品",
+    "ko": "이전 추천 작품",
+    "ru": "Предыдущая избранная работа",
+    "vi": "Tác phẩm nổi bật trước"
+  },
+  {
+    "id": "v135.next",
+    "en": "Next featured work",
+    "zh": "下一件精選作品",
+    "ja": "次のピックアップ作品",
+    "ko": "다음 추천 작품",
+    "ru": "Следующая избранная работа",
+    "vi": "Tác phẩm nổi bật tiếp theo"
+  },
+  {
+    "id": "v135.play",
+    "en": "Play slideshow",
+    "zh": "自動輪播",
+    "ja": "自動再生",
+    "ko": "자동 재생",
+    "ru": "Запустить показ",
+    "vi": "Tự động trình chiếu"
+  },
+  {
+    "id": "v135.pause",
+    "en": "Pause slideshow",
+    "zh": "暫停輪播",
+    "ja": "自動再生を一時停止",
+    "ko": "자동 재생 일시정지",
+    "ru": "Приостановить показ",
+    "vi": "Tạm dừng trình chiếu"
+  }
+]

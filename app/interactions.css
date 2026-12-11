@@ -97,80 +97,23 @@
 }
 [data-reveal-text] { display: inline-block; max-width: 100%; }
 
+/* Keep heading motion independent of layout and the text reveal on scroll. */
 @media (hover: hover) and (pointer: fine) {
-  :is(#archive-title, h1#resource-picker-title, #lab-title, #pf-title, .board-intro h1, .item-hero h1):hover {
+  .site-shell :is(h1, h2, h3, h4):not(.sr-only):hover,
+  .site-shell a:is(:hover, :focus-visible) :is(h2, h3) {
     color: var(--accent-text);
   }
-  :is(h1#resource-picker-title, #lab-title, #pf-title) {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-  }
-  .board-intro h1:hover {
-    text-decoration: underline wavy var(--accent-text) .018em;
-    text-underline-offset: .15em;
-  }
-  .item-page-project-files .item-hero h1:hover {
-    text-decoration: underline dotted var(--accent-text) .023em;
-    text-underline-offset: .16em;
-  }
 }
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #archive-title {
-    transition: color 240ms ease, transform 340ms ease-out, text-shadow 340ms ease-out;
-  }
-  #archive-title:hover {
-    transform: translateY(-.04em);
-    text-shadow: 0 .08em color-mix(in srgb, var(--accent-text) 25%, transparent);
-  }
-  h1#resource-picker-title::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -.12em;
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent-text) 0 76%, transparent 76% 79%, var(--accent-text) 79%);
-    pointer-events: none;
-    transform: scaleX(0);
+  .site-shell :is(h1, h2, h3, h4):not(.sr-only) {
     transform-origin: left center;
-    transition: transform 420ms cubic-bezier(.2, 1, .35, 1);
+    transition: color 260ms ease, translate 420ms cubic-bezier(.2,.75,.25,1), scale 420ms cubic-bezier(.2,.75,.25,1);
   }
-  h1#resource-picker-title:hover::after { transform: scaleX(1); }
-  #lab-title::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, var(--accent-text) 28% 73%, transparent) center / 100% 1px no-repeat;
-    opacity: 0;
-    pointer-events: none;
+  .site-shell :is(h1, h2, h3, h4):not(.sr-only):hover,
+  .site-shell a:is(:hover, :focus-visible) :is(h2, h3) {
+    translate: 0 -.045em;
+    scale: 1 1.035;
   }
-  #lab-title:hover::after { animation: editorial-title-scan 680ms ease-in-out both; }
-  #pf-title { transition: color 180ms ease, transform 330ms ease-out; }
-  #pf-title:hover { transform: translateX(.035em); }
-  .pf-timeline-tracks > span { transition: left 420ms cubic-bezier(.25, 1, .35, 1), background-color 180ms ease; }
-  .pf-hero-grid:has(#pf-title:hover) .pf-timeline-tracks > span { left: 79%; background: var(--accent-text); }
-  .pf-hero-grid:has(#pf-title:hover) .pf-timeline-tracks > span::before { background: var(--accent-text); }
-  .board-intro h1 {
-    transform-origin: left bottom;
-    transition: color 220ms ease, transform 320ms ease-out;
-  }
-  .board-intro h1:hover { transform: rotate(-.8deg); }
-  .board-intro .board-intro-leaf { transition: transform 460ms cubic-bezier(.22, 1.3, .36, 1); }
-  .board-intro:has(h1:hover) .board-intro-leaf { transform: rotate(8deg); }
-  .item-page-work .item-hero h1 {
-    transform-origin: left center;
-    transition: color 220ms ease, transform 340ms cubic-bezier(.2, 1, .3, 1);
-  }
-  .item-page-work .item-hero h1:hover { transform: scaleX(.963) scaleY(1.035); }
-  .item-page-project-files .item-hero h1 {
-    text-underline-offset: .065em;
-    transition: color 220ms ease, text-underline-offset 300ms ease-out;
-  }
-}
-@keyframes editorial-title-scan {
-  from { opacity: 0; transform: translateY(-50%); }
-  20%, 80% { opacity: .8; }
-  to { opacity: 0; transform: translateY(50%); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

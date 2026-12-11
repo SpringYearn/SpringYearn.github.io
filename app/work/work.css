@@ -11,7 +11,7 @@
   max-width: 100%;
   margin: 0;
   font-size: var(--index-title-size);
-  font-weight: 650;
+  font-weight: var(--heading-weight);
   line-height: .98;
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
@@ -23,7 +23,7 @@
 .featured-work-heading, .archive-controls h2 {
   margin: 0;
   font-size: clamp(2.05rem, 1.25rem + 2.35vw, 3.85rem);
-  font-weight: 600;
+  font-weight: var(--heading-weight);
   line-height: 1.08;
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -178,9 +178,9 @@
 .archive-entry-caption h3 {
   margin: .25rem 0 0;
   color: var(--fg);
-  font-size: clamp(1.12rem, 2.03vw, 1.8rem);
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
   line-height: 1.17;
-  font-weight: 620;
+  font-weight: 660;
   overflow-wrap: anywhere;
 }
 .archive-entry-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .7rem; color: var(--fg-muted); }
