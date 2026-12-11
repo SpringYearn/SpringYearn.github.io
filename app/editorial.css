@@ -142,6 +142,8 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 .site-shell :is(.lab-hero, .pf-hero, .item-hero, .board-intro) {
   padding-block: var(--index-intro-space) var(--index-title-gap);
 }
+.resource-sections { margin-bottom: clamp(1.75rem, 3.2vw, 3rem); }
+.site-shell .lab-records { padding-block-start: 0; }
 .site-shell :is(.lab-hero, .pf-hero, .item-hero, .board-intro) h1 {
   max-width: 100%;
   margin-block: 0;
@@ -167,9 +169,12 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 .lab-page .lab-records .lab-card {
   border: 0;
   border-top: 1px solid var(--border);
-  padding: clamp(1.2rem, 2.8vw, 2.5rem) 0;
+  padding: clamp(1.2rem, 2.25vw, 1.8rem) 0 .5rem;
   background: transparent;
 }
+.lab-page .lab-records .lab-grid { row-gap: clamp(1.6rem, 3vw, 2.75rem); }
+.lab-card:has(.lab-checkpoint[open]) { border-top-color: var(--accent); }
+.lab-card :is(.lab-checkpoint > summary, .lab-download-button):focus-visible { outline-offset: -2px; }
 :is(.item-hero, .lab-hero, .work-archive-heading, .pf-hero, .board-intro) h1 {
   letter-spacing: -.029em;
   line-height: .98;
@@ -177,7 +182,6 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 :is(.lab-card, .pf-card, .overview-item, .project-card, .board-frame) { border-color: var(--border); }
 :is(.lab-card, .pf-card, .project-card) { background: var(--bg-surface); box-shadow: none; }
 .work-page .project-art { background: var(--bg-surface); }
-.lab-card::before { display: none; }
 :is(.lab-sort-panel, .work-sort-controls) { border-block: 0; }
 :is(.lab-download-dialog, .board-archive-dialog, .status-update-panel, .legacy-index-panel, .for-never-note, .sort-select-content) {
   background: var(--bg-surface);

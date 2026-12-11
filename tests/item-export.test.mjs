@@ -6,6 +6,7 @@ import { projects } from "../app/portfolio-data.ts";
 import { projectFiles } from "../app/project-files/files.ts";
 import { featuredWorkIds } from "../app/work/featured-data.ts";
 import { workStories } from "../app/work/work-stories.ts";
+import { labExperiments } from "../app/lab-data.ts";
 
 const read = path => readFileSync(new URL("../out/" + path, import.meta.url), "utf8");
 const decode = value => value.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
@@ -108,12 +109,16 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.deepEqual([...headline.matchAll(/<span>([^<]+)<\/span>/g)].map(([, word]) => word), ["SPRING", "YEARN"]);
   assert.doesNotMatch(home, /editorial-hero-actions/);
   const slides = [...home.matchAll(/<a\b[^>]*class="editorial-feature-link"[^>]*>[\s\S]*?<\/a>/g)];
+  const previews = [...home.matchAll(/<button\b[^>]*class="feature-preview"[^>]*>/g)];
+  assert.equal(previews.length, featuredWorkIds.length - 1);
+  assert.doesNotMatch(home, /editorial-practice-intro|feature-position/);
   assert.deepEqual(slides.map(([slide]) => slide.match(/href="\/work\/(\d+)\/"/)?.[1]), featuredWorkIds);
   for (const [position, [slide]] of slides.entries()) {
     const work = projects.find(project => project.id === featuredWorkIds[position]);
     assert.ok(slide.includes('src="' + work.thumbnail + '"'));
     assert.ok(slide.includes(">" + work.title + "</h3>"));
     assert.equal(slide.includes('inert=""'), position > 0);
+    if (position) assert.ok(previews[position - 1][0].includes("Show featured work: " + work.title));
   }
   for (const label of ["Previous featured work", "Pause slideshow", "Next featured work"]) {
     assert.ok(home.includes('aria-label="' + label + '"'));
@@ -155,6 +160,7 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.ok(timeline);
   const entries = [...timeline.matchAll(/<li class="editorial-timeline-row"[^>]*>[\s\S]*?<\/li>/g)].map(([entry]) => entry);
   assert.equal(entries.length, 8);
+  assert.ok(entries.every(entry => entry.includes('class="milestone-symbol"')));
   assert.ok(entries.at(-2).includes(">LATE 2026</strong>"));
   assert.ok(entries.at(-2).includes("<span>Commercial &amp; Freelance</span>"));
   assert.ok(entries.at(-2).includes('<h3><span data-reveal-text="true">$10,000+ in Editing Projects</span></h3>'));
@@ -167,6 +173,28 @@ test("homepage sections are named by their headings and the showreel leads to th
     "https://youtube.com/@dfh-r6869?si=Ck2eNc0wMIyhQmBU",
     "https://x.com/ValorantEsports/status/2102684410382287046?s=20",
   ]);
+});
+
+test("LAB cards show short introductions and keep full project records in the disclosure", () => {
+  const html = read("lab/index.html").split("</header>")[1].split("</main>")[0];
+  const summaries = JSON.parse(readFileSync(new URL("../app/lab/summaries.json", import.meta.url), "utf8"));
+  const builds = JSON.parse(readFileSync(new URL("../app/lab/builds.json", import.meta.url), "utf8"));
+  const cards = [...html.matchAll(/<article class="lab-card"[^>]*>[\s\S]*?<\/article>/g)].map(([card]) => decode(card));
+  assert.equal(cards.length, labExperiments.length);
+  assert.doesNotMatch(html, /lab-authorship-intro|class="lab-intro"/);
+  for (const project of labExperiments) {
+    const card = cards.find(markup => markup.includes('id="' + project.id.toLowerCase() + '"'));
+    const summary = summaries[project.id];
+    for (const lang of ["en", "zh", "ja", "ko", "ru", "vi"]) {
+      assert.ok(summary[lang]?.trim(), project.id + " " + lang);
+    }
+    const [front, details] = card.split('<details class="lab-checkpoint">');
+    assert.ok(front.includes(summary.en) && !front.includes(project.body.en));
+    assert.ok(front.includes('class="lab-download-total"'));
+    assert.ok(details.includes(project.body.en));
+    assert.equal(details.match(/class="lab-checkpoint-heading"/g)?.length, project.history.length);
+    assert.equal(card.includes('class="lab-download-button"'), Boolean(builds[project.id]));
+  }
 });
 
 test("archive covers and titles lead to details while sharing stays in individual pages", () => {

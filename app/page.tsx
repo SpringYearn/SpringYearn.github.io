@@ -18,7 +18,6 @@ const copy = {
   en: {
     contact: "Contact",
     heroEyebrow: "VISUAL ARTIST & EDITOR // TAIWAN",
-    intro: "I work across editing, motion, drawing, graphic design and 3D. If an idea calls for a different medium, I’m happy to try it.",
     exploreWorks: "Explore Works",
     showreelTitle: "A year of edits",
     showreelView: "Watch showreel",
@@ -50,7 +49,6 @@ const copy = {
   zh: {
     contact: "聯絡",
     heroEyebrow: "視覺藝術家與剪輯師 // 台灣",
-    intro: "創作橫跨剪輯、動態設計、繪畫、平面與 3D。只要點子需要不同的媒材呈現，我都樂於嘗試。",
     exploreWorks: "探索作品",
     showreelTitle: "這一年剪了什麼",
     showreelView: "觀看 Showreel",
@@ -113,6 +111,7 @@ const toolkits = [
 
 const practiceHistory = [
   {
+    symbol: <circle cx="12" cy="12" r="7" />,
     year: { en: "2020", zh: "2020" },
     href: null,
     phase: { en: "Foundation", zh: "起點" },
@@ -124,6 +123,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path d="M5 2 22 12 5 22Z" />,
     year: { en: "2023", zh: "2023" },
     href: "https://youtu.be/ByVA3G0X1IU?si=8x4yM1sRhwDJtD0b",
     phase: { en: "Personal project", zh: "個人專案" },
@@ -135,6 +135,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path d="M2 4h9v16H2zM14 4h8v16h-8z" />,
     year: { en: "2024", zh: "2024" },
     href: "https://youtube.com/@dfh-r6869?si=Ck2eNc0wMIyhQmBU",
     phase: { en: "Collaboration", zh: "合作專案" },
@@ -146,6 +147,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path fillRule="evenodd" d="M8 5a7 7 0 1 1 0 14A7 7 0 1 1 8 5m8 0a7 7 0 1 1 0 14 7 7 0 1 1 0-14" />,
     year: { en: "2025", zh: "2025" },
     href: null,
     phase: { en: "Milestone", zh: "里程碑" },
@@ -157,6 +159,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path d="M2 14h5v7H2zM10 9h4v12h-4zM17 3h5v18h-5z" />,
     year: { en: "2025—2026", zh: "2025—2026" },
     href: null,
     phase: { en: "Milestone", zh: "里程碑" },
@@ -168,6 +171,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0" />,
     year: { en: "2026", zh: "2026" },
     href: "https://x.com/ValorantEsports/status/2102684410382287046?s=20",
     phase: { en: "Official project", zh: "官方專案" },
@@ -179,6 +183,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <path d="m12 1 10 11-10 11L2 12Z" />,
     year: { en: "LATE 2026", zh: "2026 年底" },
     href: null,
     phase: { en: "Milestone", zh: "里程碑" },
@@ -193,6 +198,7 @@ const practiceHistory = [
     },
   },
   {
+    symbol: <><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="12" cy="12" r="4" /></>,
     year: { en: "ONGOING", zh: "持續" },
     href: null,
     phase: { en: "Current practice", zh: "現在" },
@@ -362,7 +368,6 @@ export default function Home() {
         <div className="editorial-practice" data-reveal>
           <section aria-labelledby="capabilities-title">
             <h3 id="capabilities-title"><span data-reveal-text>{t.services}</span></h3>
-            <p className="editorial-practice-intro">{t.intro}</p>
             <ul className="editorial-capabilities">
               {capabilities.map(item => (
                 <li key={item}>
@@ -398,12 +403,13 @@ export default function Home() {
           {practiceHistory.map(item => (
             <li className="editorial-timeline-row" key={item.title.en}
               data-linked={item.href ? "" : undefined} data-official={item.phase.en === "Official project" ? "" : undefined}>
+              <svg className="milestone-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">{item.symbol}</svg>
               <div className="editorial-event" data-reveal>
                 <div className="editorial-time">
                   <strong data-reveal-text>{item.year[language]}</strong>
                 </div>
                 <div className="editorial-event-meta mono-label">
-                  <span className="editorial-phase">{item.phase[language]}</span>
+                  <span className="sr-only">{item.phase[language]} </span>
                   <span>{item.partner[language]}</span>
                 </div>
                 <h3>

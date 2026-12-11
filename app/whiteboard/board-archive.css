@@ -164,7 +164,6 @@
   background: var(--background);
   color: var(--spring-ink);
 }
-.board-archive-dialog button:enabled:hover { border-color: var(--spring-ink); background: var(--spring-soft); }
 .board-archive-dialog button:disabled { opacity: .43; }
 .board-archive-dialog svg { width: 18px; height: 18px; flex-shrink: 0; }
 .board-archive-tools {
@@ -240,7 +239,6 @@
   transition: background 180ms ease, color 180ms ease;
 }
 .board-request-button svg { width: 17px; height: 17px; flex-shrink: 0; }
-.board-request-button:enabled:hover { background: var(--foreground); border-color: var(--foreground); }
 .board-request-button:disabled { background: var(--background); color: var(--spring-ink); }
 .board-request-panel[data-state="sent"] .board-request-button { background: var(--spring-soft); }
 .board-request-panel[data-state="sending"] .board-request-button svg { animation: board-request-spin .85s linear infinite; }

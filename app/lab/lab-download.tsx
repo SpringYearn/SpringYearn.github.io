@@ -12,22 +12,22 @@ import { CursorMark } from "../site-cursor";
 
 const copy = {
   en: {
-    download: "DOWNLOAD CURRENT BUILD", title: "Authorized testing",
-    notice: "These experimental builds are available for authorized testing only. To request a download, please contact SpringYearn directly for access.",
+    download: "Download", title: "Authorized testing",
+    notice: "For authorized testers only. Contact SpringYearn for access.",
     archive: "Enter your access password once to download the original ZIP. No password is needed to extract the downloaded file.",
     contact: "Contact SpringYearn", close: "Close", password: "Access password",
     verify: "Verify & download", confirm: "Confirm", busy: "Verifying…", denied: "Unable to authorize this download. Please check your access or contact SpringYearn.",
-    unavailable: "No downloadable build",
+    unavailable: "No download",
     failed: "The download could not be completed. Please try again or contact SpringYearn.",
     success: "Download started. You can extract the ZIP without entering a password.",
   },
   zh: {
-    download: "下載目前版本 / DOWNLOAD CURRENT BUILD", title: "授權測試",
-    notice: "此實驗版本僅提供授權測試。若需要下載，請直接聯絡 SpringYearn 取得存取權限。",
+    download: "下載", title: "授權測試",
+    notice: "僅限授權測試。需要下載請聯絡 SpringYearn。",
     archive: "輸入一次存取密碼即可下載原始 ZIP，下載後解壓縮不需再輸入密碼。",
     contact: "聯絡 SpringYearn", close: "關閉", password: "存取密碼",
     verify: "驗證並下載", confirm: "確認下載", busy: "驗證中⋯⋯", denied: "無法授權此下載，請確認存取權限或聯絡 SpringYearn。",
-    unavailable: "未提供下載版本",
+    unavailable: "未開放下載",
     failed: "下載未能完成，請重試或聯絡 SpringYearn。",
     success: "已開始下載，ZIP 可直接解壓縮，不需再輸入密碼。",
   },
@@ -123,7 +123,7 @@ export function LabDownload({ project, language, recordDownload }: {
       <button ref={trigger} className="lab-download-button" type="button"
         aria-haspopup="dialog" aria-label={project.title + " — " + t.download}
         onClick={() => { setMessage(null); dialog.current?.showModal(); }}>
-        <LockKeyhole aria-hidden="true" /><span>{t.download}</span><ArrowUpRight aria-hidden="true" />
+        <LockKeyhole aria-hidden="true" /><span>{t.download}</span>
       </button>
       <dialog ref={dialog} className="lab-download-dialog" aria-labelledby={project.id + "-download-title"}
         aria-describedby={project.id + "-download-notice"} onClose={cleanup}>

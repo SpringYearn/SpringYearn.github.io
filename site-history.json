@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added a featured work carousel and refreshed headings, Chinese typography and the cursor."
+      "Updated featured work previews, milestones, LAB cards and buttons."
     ],
     "zh": [
-      "首頁加入精選作品輪播，統一標題動效，更新中文字體與游標。"
+      "更新精選作品預覽、里程碑、LAB 卡片與按鈕。"
     ]
   },
   "releases": [
+    {
+      "version": "V.136",
+      "date": "2026-12-12",
+      "en": ["Updated featured work previews, milestones, LAB cards and buttons."],
+      "zh": ["更新精選作品預覽、里程碑、LAB 卡片與按鈕。"]
+    },
     {
       "version": "V.135",
       "date": "2026-12-12",

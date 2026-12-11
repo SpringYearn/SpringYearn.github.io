@@ -1,0 +1,106 @@
+{
+  "LAB-01": {
+    "en": "Simulate 2D collisions and gravity in Fusion.",
+    "zh": "在 Fusion 裡模擬 2D 碰撞與重力。",
+    "ja": "Fusion で 2D の衝突や重力をシミュレート。",
+    "ko": "Fusion에서 2D 충돌과 중력을 시뮬레이션합니다.",
+    "ru": "Симуляция столкновений и гравитации в 2D для Fusion.",
+    "vi": "Mô phỏng va chạm và trọng lực 2D trong Fusion."
+  },
+  "LAB-02": {
+    "en": "Fill connected areas of similar color in Fusion.",
+    "zh": "在 Fusion 裡填滿顏色相近的相連區域。",
+    "ja": "Fusion で近い色の隣接領域を塗りつぶします。",
+    "ko": "Fusion에서 색상이 비슷한 인접 영역을 채웁니다.",
+    "ru": "Заливка смежных областей похожего цвета в Fusion.",
+    "vi": "Tô các vùng liền kề có màu gần giống nhau trong Fusion."
+  },
+  "LAB-03": {
+    "en": "Add lens dust and reflections to bright areas.",
+    "zh": "在畫面亮部疊加鏡頭灰塵與反光。",
+    "ja": "明るい部分にレンズのほこりや反射を重ねます。",
+    "ko": "밝은 영역에 렌즈 먼지와 반사 효과를 더합니다.",
+    "ru": "Пыль и блики объектива на светлых участках кадра.",
+    "vi": "Thêm bụi và phản sáng trên ống kính vào vùng sáng."
+  },
+  "LAB-04": {
+    "en": "Animate interface graphics with tracking data.",
+    "zh": "用追蹤資料帶動動態介面圖像。",
+    "ja": "トラッキングデータで UI グラフィックを動かします。",
+    "ko": "트래킹 데이터로 인터페이스 그래픽을 움직입니다.",
+    "ru": "Анимация графики интерфейса по данным трекинга.",
+    "vi": "Dùng dữ liệu theo dõi chuyển động để tạo hiệu ứng cho đồ họa giao diện."
+  },
+  "LAB-05": {
+    "en": "Exploring Gaussian splat imports in Resolve.",
+    "zh": "研究如何在 Resolve 匯入高斯潑濺模型。",
+    "ja": "Resolve への Gaussian Splatting データの読み込みを研究中。",
+    "ko": "Resolve에서 가우시안 스플랫을 불러오는 방법을 연구합니다.",
+    "ru": "Исследование импорта гауссовых сплатов в Resolve.",
+    "vi": "Thử nghiệm nhập mô hình Gaussian Splatting vào Resolve."
+  },
+  "LAB-06": {
+    "en": "Reduce noise on the CPU while preserving edges.",
+    "zh": "用 CPU 降噪，保留邊緣細節。",
+    "ja": "輪郭を保ちながら CPU でノイズを軽減。",
+    "ko": "CPU로 노이즈를 줄이면서 윤곽선을 보존합니다.",
+    "ru": "Подавление шума на CPU с сохранением контуров.",
+    "vi": "Khử nhiễu bằng CPU mà vẫn giữ nét viền."
+  },
+  "LAB-07": {
+    "en": "A Fusion prototype for glitch and jitter effects.",
+    "zh": "測試畫面錯位與抖動的 Fusion 原型。",
+    "ja": "グリッチと揺れを試す Fusion の試作ツール。",
+    "ko": "글리치와 흔들림을 실험하는 Fusion 프로토타입입니다.",
+    "ru": "Прототип эффектов глитча и дрожания в Fusion.",
+    "vi": "Bản thử nghiệm hiệu ứng glitch và rung hình trong Fusion."
+  },
+  "LAB-08": {
+    "en": "A minimal Fuse for testing how Fusion loads plug-ins.",
+    "zh": "用最精簡的 Fuse 測試 Fusion 的外掛載入流程。",
+    "ja": "Fusion のプラグイン読み込みを確認する最小構成の Fuse。",
+    "ko": "Fusion의 플러그인 로딩을 확인하는 간단한 Fuse입니다.",
+    "ru": "Минимальный Fuse для проверки загрузки плагинов в Fusion.",
+    "vi": "Fuse tối giản để kiểm tra cách Fusion tải phần bổ trợ."
+  },
+  "LAB-09": {
+    "en": "Animate Text+ stroke by stroke in its original typeface.",
+    "zh": "保留 Text+ 原字型，逐筆寫出文字動畫。",
+    "ja": "Text+ の書体を保ったまま、一画ずつ文字を描きます。",
+    "ko": "Text+의 원래 글꼴을 유지하며 한 획씩 쓰는 애니메이션을 만듭니다.",
+    "ru": "Появление текста Text+ по штрихам с сохранением шрифта.",
+    "vi": "Tạo hoạt ảnh viết từng nét mà vẫn giữ phông chữ gốc của Text+."
+  },
+  "LAB-10": {
+    "en": "Place 3D clouds and fog in a tracked Fusion scene.",
+    "zh": "在 Fusion 追蹤場景中加入 3D 雲霧。",
+    "ja": "Fusion のトラッキング済みシーンに 3D の雲や霧を配置。",
+    "ko": "Fusion에서 트래킹한 장면에 3D 구름과 안개를 배치합니다.",
+    "ru": "Трёхмерные облака и туман в сцене Fusion с трекингом камеры.",
+    "vi": "Đặt mây và sương 3D vào cảnh đã theo dõi camera trong Fusion."
+  },
+  "LAB-11": {
+    "en": "Stretch an image along a Bézier curve.",
+    "zh": "沿著貝茲曲線拉伸畫面。",
+    "ja": "ベジェ曲線に沿って映像を引き伸ばします。",
+    "ko": "베지어 곡선을 따라 이미지를 늘립니다.",
+    "ru": "Растяжение изображения вдоль кривой Безье.",
+    "vi": "Kéo giãn hình ảnh dọc theo đường cong Bézier."
+  },
+  "LAB-12": {
+    "en": "Combine image warping with color channel offsets.",
+    "zh": "結合影像扭曲與色彩通道偏移。",
+    "ja": "映像の歪みと色チャンネルのずれを組み合わせます。",
+    "ko": "이미지 왜곡과 색상 채널 이동을 결합합니다.",
+    "ru": "Искажение изображения со смещением цветовых каналов.",
+    "vi": "Kết hợp biến dạng hình ảnh và dịch chuyển các kênh màu."
+  },
+  "LAB-13": {
+    "en": "An experimental Blender renderer for reflections and volumetric shadows.",
+    "zh": "探索反射與體積陰影的 Blender 實驗渲染引擎。",
+    "ja": "反射とボリュームシャドウを試す Blender 用レンダーエンジン。",
+    "ko": "반사와 볼륨 그림자를 실험하는 Blender 렌더 엔진입니다.",
+    "ru": "Экспериментальный движок рендеринга для Blender с отражениями и объёмными тенями.",
+    "vi": "Trình kết xuất thử nghiệm cho Blender với phản xạ và bóng đổ thể tích."
+  }
+}

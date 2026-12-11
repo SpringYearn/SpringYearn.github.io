@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Localized } from "./localized";
@@ -76,7 +76,7 @@ export function FeaturedCarousel() {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    transferFocus.current = event.target instanceof HTMLAnchorElement;
+    transferFocus.current = !!stage.current?.contains(event.target as Node);
     step(event.key === "ArrowRight" ? 1 : -1);
   }
 
@@ -104,9 +104,6 @@ export function FeaturedCarousel() {
       <div className="feature-header">
         <h2 id="carousel-title"><span data-reveal-text>Selected works</span></h2>
         <div className="feature-controls">
-          <span className="feature-position" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")} <span>/ {String(slides.length).padStart(2, "0")}</span>
-          </span>
           <button type="button" aria-label="Previous featured work" onClick={() => step(-1)}><ArrowLeft /></button>
           <button type="button" aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
             {paused ? <Play className="feature-play" /> : <Pause className="feature-play" />}
@@ -115,25 +112,43 @@ export function FeaturedCarousel() {
         </div>
       </div>
       <div className="feature-stage" ref={stage}
+        style={{ gridTemplateColumns: slides.map((_, i) => i === index ? "minmax(44px, var(--feature-span, 4fr))" : "minmax(44px, 1fr)").join(" ") }}
         onPointerEnter={event => setHovered(event.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         onPointerDown={startSwipe} onPointerUp={finishSwipe} onPointerCancel={finishSwipe}
         onClickCapture={event => {
-          if (ignoreClick.current && event.detail) event.preventDefault();
+          if (ignoreClick.current && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
           ignoreClick.current = false;
         }}>
         {slides.map((project, position) => (
-          <Link key={project.id} className="editorial-feature-link" href={`/work/${project.id}/`}
-            inert={position !== index} aria-labelledby={`edit-title-${project.id} edit-action-${project.id}`}>
-            <div className="feature-art">
-              <img src={project.thumbnail} alt="" width="1280" height="720" loading="lazy" draggable={false} />
-            </div>
-            <div className="editorial-feature-copy">
-              <h3 id={`edit-title-${project.id}`} data-localize="off">{projectTitle(project, locale)}</h3>
-              <p data-localize="off">{featuredSummaries[project.id][locale] ?? featuredSummaries[project.id][language]}</p>
-              <span className="feature-details" id={`edit-action-${project.id}`}>View details<ArrowRight aria-hidden="true" /></span>
-            </div>
-          </Link>
+          <Fragment key={project.id}>
+            <Link className="editorial-feature-link" href={`/work/${project.id}/`}
+              inert={position !== index} aria-labelledby={`edit-title-${project.id} edit-action-${project.id}`}>
+              <div className="feature-art" style={{ gridColumn: position + 1 }}>
+                <img src={project.thumbnail} alt="" width="1280" height="720" loading="lazy" draggable={false} />
+              </div>
+              <div className="editorial-feature-copy">
+                <div className="feature-heading">
+                  <h3 id={`edit-title-${project.id}`} data-localize="off">{projectTitle(project, locale)}</h3>
+                  <span className="sr-only" id={`edit-action-${project.id}`}>View details</span>
+                  <ArrowRight aria-hidden="true" />
+                </div>
+                <p data-localize="off">{featuredSummaries[project.id][locale] ?? featuredSummaries[project.id][language]}</p>
+              </div>
+            </Link>
+            {position !== index && (
+              <button type="button" className="feature-preview" style={{ gridColumn: position + 1 }}
+                aria-label={`Show featured work: ${projectTitle(project, locale)}`}
+                onClick={event => {
+                  transferFocus.current = event.detail === 0;
+                  setFocused(transferFocus.current);
+                  setIndex(position);
+                }} />
+            )}
+          </Fragment>
         ))}
       </div>
       <span className="sr-only" aria-live={playing ? "off" : "polite"} aria-atomic="true" data-localize="off">

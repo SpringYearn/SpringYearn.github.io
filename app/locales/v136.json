@@ -1,0 +1,83 @@
+[
+  {
+    "id": "v136.release",
+    "en": "Updated featured work previews, milestones, LAB cards and buttons.",
+    "zh": "更新精選作品預覽、里程碑、LAB 卡片與按鈕。",
+    "ja": "注目作品のプレビュー、歩み、LAB カード、ボタンを更新しました。",
+    "ko": "추천 작품 미리보기, 주요 이력, LAB 카드와 버튼을 다듬었어요.",
+    "ru": "Обновлены превью избранных работ, вехи, карточки LAB и кнопки.",
+    "vi": "Cập nhật hình xem trước tác phẩm nổi bật, các cột mốc, thẻ LAB và nút bấm."
+  },
+  {
+    "id": "v136.preview",
+    "en": "Show featured work: {0}",
+    "zh": "顯示精選作品：{0}",
+    "ja": "注目作品「{0}」を表示",
+    "ko": "추천 작품 보기: {0}",
+    "ru": "Показать избранную работу «{0}»",
+    "vi": "Hiển thị tác phẩm nổi bật: {0}"
+  },
+  {
+    "id": "v136.access",
+    "en": "Authorized testing only. Most builds are in Traditional Chinese.",
+    "zh": "僅限授權測試，多數檔案為繁體中文。",
+    "ja": "許可を得た方のみテストできます。大半のファイルは繁体字中国語版です。",
+    "ko": "승인된 테스터만 이용할 수 있습니다. 대부분의 파일은 중국어 번체 버전입니다.",
+    "ru": "Доступ только для одобренных тестировщиков. Большинство сборок на традиционном китайском.",
+    "vi": "Chỉ dành cho người được cấp quyền thử nghiệm. Hầu hết các bản dùng tiếng Trung phồn thể."
+  },
+  {
+    "id": "v136.totals",
+    "en": "Totals include 10–50 estimated downloads per existing build.",
+    "zh": "既有版本的下載量含 10 至 50 次歷史估算。",
+    "ja": "既存の各ビルドの合計には推定 10～50 件のダウンロードを含みます。",
+    "ko": "기존 빌드의 합계에는 추정 다운로드 10~50회가 포함됩니다.",
+    "ru": "В число загрузок прежних сборок включена оценка от 10 до 50 скачиваний.",
+    "vi": "Tổng của mỗi bản có sẵn bao gồm 10–50 lượt tải ước tính."
+  },
+  {
+    "id": "v136.request",
+    "en": "Request access",
+    "zh": "申請測試",
+    "ja": "テストを申請",
+    "ko": "테스트 신청",
+    "ru": "Запросить доступ",
+    "vi": "Xin quyền truy cập"
+  },
+  {
+    "id": "v136.notes",
+    "en": "Project notes",
+    "zh": "開發紀錄",
+    "ja": "開発記録",
+    "ko": "개발 기록",
+    "ru": "Разработка",
+    "vi": "Nhật ký"
+  },
+  {
+    "id": "v136.download",
+    "en": "Download",
+    "zh": "下載",
+    "ja": "ダウンロード",
+    "ko": "다운로드",
+    "ru": "Скачать",
+    "vi": "Tải xuống"
+  },
+  {
+    "id": "v136.unavailable",
+    "en": "No download",
+    "zh": "未開放下載",
+    "ja": "配布なし",
+    "ko": "다운로드 불가",
+    "ru": "Недоступно",
+    "vi": "Chưa có bản tải"
+  },
+  {
+    "id": "v136.notice",
+    "en": "For authorized testers only. Contact SpringYearn for access.",
+    "zh": "僅限授權測試。需要下載請聯絡 SpringYearn。",
+    "ja": "テストは許可制です。ご希望の方は SpringYearn までご連絡ください。",
+    "ko": "승인된 테스터 전용입니다. 권한은 SpringYearn에게 문의해 주세요.",
+    "ru": "Только для одобренных тестировщиков. Для получения доступа свяжитесь со SpringYearn.",
+    "vi": "Chỉ dành cho người được cấp quyền thử nghiệm. Liên hệ SpringYearn để xin quyền truy cập."
+  }
+]
