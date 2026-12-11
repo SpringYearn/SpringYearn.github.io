@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Set the homepage name in two staggered lines and simplified labels and dividers throughout the site."
+      "Enlarged key headings on the homepage, work archive and resources page, with more space around them."
     ],
     "zh": [
-      "首頁大標改為上下交錯的粗體，並精簡全站的重複標示與分隔線。"
+      "放大首頁、作品集與資源區的主要標題，增加標題周圍的留白。"
     ]
   },
   "releases": [
+    {
+      "version": "V.133",
+      "date": "2026-12-12",
+      "en": ["Enlarged key headings on the homepage, work archive and resources page, with more space around them."],
+      "zh": ["放大首頁、作品集與資源區的主要標題，增加標題周圍的留白。"]
+    },
     {
       "version": "V.132",
       "date": "2026-12-12",

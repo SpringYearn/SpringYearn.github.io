@@ -1,5 +1,11 @@
 /* Shared type, navigation and surfaces for both palettes. */
-:root { --page-gutter: clamp(1rem, 3.8vw, 4.5rem); --page-width: 1520px; }
+:root {
+  --page-gutter: clamp(1rem, 3.8vw, 4.5rem);
+  --page-width: 1520px;
+  --index-title-size: clamp(3.05rem, 1.35rem + 7.6vw, 8.5rem);
+  --index-intro-space: clamp(3rem, 6.7vw, 6.75rem);
+  --index-title-gap: clamp(2rem, 4.5vw, 4.5rem);
+}
 
 h1, h2, h3 { font-family: var(--display-type); }
 :where(h1, h2) { letter-spacing: -.026em; }

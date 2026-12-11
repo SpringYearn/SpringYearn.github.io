@@ -14,7 +14,7 @@ export function FeaturedWork() {
 
   return <Localized>
     <section className="section-block featured-work" aria-labelledby="featured-work-title">
-      <h2 className="featured-work-heading mono-label" id="featured-work-title">{heading}</h2>
+      <h2 className="featured-work-heading" id="featured-work-title">{heading}</h2>
       <div className="featured-work-grid">
         {featuredWorkIds.map(id => {
           const project = projects.find(item => item.id === id)!;
