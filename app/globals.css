@@ -199,8 +199,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .art-cursor {
   --cursor-x: -40px;
   --cursor-y: -40px;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   position: fixed;
   left: 0;
   top: 0;

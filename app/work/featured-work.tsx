@@ -14,15 +14,22 @@ export function FeaturedWork() {
 
   return <Localized>
     <section className="section-block featured-work" aria-labelledby="featured-work-title">
-      <h2 className="featured-work-heading" id="featured-work-title">{heading}</h2>
+      <h2 className="featured-work-heading" id="featured-work-title">
+        <svg viewBox="0 0 80 44" fill="currentColor" aria-hidden="true">
+          <path opacity=".3" d="M0 42 20 2h16L16 42Z"/>
+          <path opacity=".6" d="M22 42 42 2h16L38 42Z"/>
+          <path d="M44 42 64 2h16L60 42Z"/>
+        </svg>
+        {heading}
+      </h2>
       <div className="featured-work-grid">
-        {featuredWorkIds.map(id => {
+        {featuredWorkIds.map((id, index) => {
           const project = projects.find(item => item.id === id)!;
           return (
             <Link className="featured-work-card" href={`/work/${id}/`} key={id} data-reveal
               aria-labelledby={`featured-title-${id} featured-action-${id}`}>
               <div className="featured-work-art">
-                <img src={project.thumbnail} alt="" loading="lazy" width={1280} height={720}
+                <img src={project.thumbnail} alt="" loading={index ? "lazy" : "eager"} fetchPriority={index ? "auto" : "high"} width={1280} height={720}
                   style={{ objectFit: project.fit ?? "cover" }} />
               </div>
               <div className="featured-card-heading">

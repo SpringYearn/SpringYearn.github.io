@@ -25,7 +25,7 @@ async function readCounts(response: Response): Promise<Counts | null> {
     Number.isSafeInteger(count) && count >= 0) ? counts : null;
 }
 
-export function useLabDownloadTotals() {
+export function useLabDownloadTotals(showCounts = true) {
   const [counts, setCounts] = useState<Counts | null>(null);
   const mergeCounts = useCallback((next: Counts) => {
     setCounts(previous => {
@@ -36,6 +36,7 @@ export function useLabDownloadTotals() {
   }, []);
 
   useEffect(() => {
+    if (!showCounts) return;
     let active: AbortController | undefined;
     const refresh = async () => {
       if (document.hidden) return;
@@ -58,7 +59,7 @@ export function useLabDownloadTotals() {
       document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("online", refresh);
     };
-  }, [mergeCounts]);
+  }, [mergeCounts, showCounts]);
 
   const recordDownload = useCallback(async (projectId: string) => {
     const body = JSON.stringify({ projectId, eventId: crypto.randomUUID() });

@@ -4,7 +4,7 @@ import { Localized } from "../localized";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, LockKeyhole, X } from "lucide-react";
-import { labExperiments } from "../lab-data";
+import type { LabExperiment } from "../lab-data";
 import builds from "./builds.json";
 import { verifyEncryptedBuild } from "./verify-encrypted-build";
 import { LabShare } from "./lab-share";
@@ -33,8 +33,9 @@ const copy = {
   },
 };
 
-export function LabDownload({ project, language, recordDownload }: {
-  project: (typeof labExperiments)[number];
+export function LabDownload({ project, language, recordDownload, showShare = true }: {
+  project: Pick<LabExperiment, "id" | "title">;
+  showShare?: boolean;
   language: "en" | "zh";
   recordDownload: (projectId: string) => Promise<void>;
 }) {
@@ -80,7 +81,7 @@ export function LabDownload({ project, language, recordDownload }: {
     const timeout = window.setTimeout(() => request.abort(), 90_000);
     try {
       // Fetch ciphertext only. The visitor's password never leaves this browser.
-      const response = await fetch("/lab-builds/" + build.filename, {
+      const response = await fetch(`/lab-builds/${build.filename}?v=${build.sha256.slice(0, 12)}`, {
         credentials: "omit", cache: "no-store", redirect: "error",
         referrerPolicy: "no-referrer", signal: request.signal,
       });
@@ -145,7 +146,7 @@ export function LabDownload({ project, language, recordDownload }: {
         </form>
         <p role="status" aria-live="polite">{message ? t[message] : ""}</p>
         <Link href="/#contact" className="text-link" onClick={() => dialog.current?.close()}>{t.contact}<ArrowUpRight aria-hidden="true" /></Link>
-        <LabShare id={project.id} title={project.title} language={language} />
+        {showShare && <LabShare id={project.id} title={project.title} language={language} onNavigate={() => dialog.current?.close()} />}
       </dialog>
     </div>
   )}</Localized>;

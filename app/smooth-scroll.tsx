@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const smoothWheelQuery = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const nativeWheelTargets = "dialog, input, select, textarea, [contenteditable], video[controls], .board-viewport";
-const damping = 105;
+const damping = 150;
 
 function usesNativeWheel(event: WheelEvent) {
   for (const target of event.composedPath()) {

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Updated featured work previews, milestones, LAB cards and buttons."
+      "Refined the portfolio and added share pages for LAB and free project files."
     ],
     "zh": [
-      "更新精選作品預覽、里程碑、LAB 卡片與按鈕。"
+      "調整作品集排版，新增 LAB 與免費專案檔分享頁。"
     ]
   },
   "releases": [
+    {
+      "version": "V.137",
+      "date": "2026-12-12",
+      "en": ["Refined the portfolio and added share pages for LAB and free project files."],
+      "zh": ["調整作品集排版，新增 LAB 與免費專案檔分享頁。"]
+    },
     {
       "version": "V.136",
       "date": "2026-12-12",

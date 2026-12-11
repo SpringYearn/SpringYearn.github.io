@@ -10,7 +10,7 @@ import { REDUCED_MOTION_QUERY } from "./swarm/availability";
 import { featuredSummaries, featuredWorkIds } from "./work/featured-data";
 
 const slides = featuredWorkIds.map(id => projects.find(project => project.id === id)!);
-const interval = 6000;
+const interval = 2000;
 
 export function FeaturedCarousel() {
   const { language, locale } = useSiteLanguage();

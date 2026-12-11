@@ -43,6 +43,7 @@ test("every preview cover is a distinct, valid 1200 by 630 PNG", () => {
     "home-cover.png",
     ...projects.map(item => `work/${item.id}/cover.png`),
     ...projectFiles.map(item => `project-files/${item.id}/cover.png`),
+    ...labExperiments.map(item => `lab/${item.id.toLowerCase()}/cover.png`),
   ];
   const hashes = new Set();
   for (const cover of covers) {
@@ -55,7 +56,48 @@ test("every preview cover is a distinct, valid 1200 by 630 PNG", () => {
   assert.equal(hashes.size, covers.length);
 });
 
-test("the three chosen works are featured remain selected after combining PAIKE into 27 archive projects", () => {
+test("resource links unfurl the selected item and preserve its original access level", () => {
+  const lab = read("lab/index.html");
+  const builds = JSON.parse(readFileSync(new URL("../app/lab/builds.json", import.meta.url), "utf8"));
+  for (const [kind, items] of [["lab", labExperiments], ["project-files", projectFiles]]) {
+    for (const item of items) {
+      const id = item.id.toLowerCase();
+      const path = `share/${kind}/${id}/`;
+      const source = kind === "lab" ? lab : read(`project-files/${id}/index.html`);
+      assert.ok(source.includes(`href="/${path}"`), path);
+      const html = read(path + "index.html");
+      const url = "https://springyearn.github.io/" + path;
+      assert.equal(meta(html, "og:url"), url);
+      assert.equal(meta(html, "og:image"), url + "cover.png");
+      assert.equal(meta(html, "twitter:image"), url + "cover.png");
+      assert.ok(meta(html, "og:title").includes(item.title));
+      assert.ok(html.includes('class="share-copy"'));
+      assert.ok(html.includes(encodeURIComponent(url)));
+      if (kind === "lab") {
+        assert.ok(html.includes(`href="/lab/#${id}-notes"`));
+        assert.equal(html.includes('type="password"'), Boolean(builds[item.id]), path);
+        assert.doesNotMatch(html, /href="[^"]*\/lab-builds\//);
+      } else {
+        assert.ok(decode(html).includes('href="' + item.downloadUrl + '"'), path);
+        assert.doesNotMatch(html, /type="password"/);
+      }
+    }
+  }
+});
+
+test("home lists five practices and the board starts without an introductory paragraph", () => {
+  const home = read("index.html");
+  const practices = [...home.matchAll(/<span class="editorial-capability-name">([^<]+)<\/span>/g)];
+  assert.deepEqual(practices.map(row => decode(row[1])), [
+    "Editorial & Finishing", "Motion & Kinetic Type", "3D & VFX", "Graphic & Illustration", "Web & Visual Systems",
+  ]);
+  assert.ok(home.includes("Minima 2.0 concept trailer"));
+  assert.ok(home.includes("1,000+ followers on each platform"));
+  const intro = read("whiteboard/index.html").match(/<section class="section-block board-intro">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(intro && !intro.includes("<p>"));
+});
+
+test("the three chosen works remain selected after combining PAIKE into 27 archive projects", () => {
   assert.deepEqual(featuredWorkIds, ["02", "01", "03"]);
   assert.equal(projects.length, 27);
   const archive = read("work/index.html");
@@ -188,7 +230,7 @@ test("LAB cards show short introductions and keep full project records in the di
     for (const lang of ["en", "zh", "ja", "ko", "ru", "vi"]) {
       assert.ok(summary[lang]?.trim(), project.id + " " + lang);
     }
-    const [front, details] = card.split('<details class="lab-checkpoint">');
+    const [front, details] = card.split(/<details class="lab-checkpoint" id="lab-\d+-notes">/);
     assert.ok(front.includes(summary.en) && !front.includes(project.body.en));
     assert.ok(front.includes('class="lab-download-total"'));
     assert.ok(details.includes(project.body.en));

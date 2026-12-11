@@ -19,13 +19,13 @@ const copy = {
     contact: "Contact",
     heroEyebrow: "VISUAL ARTIST & EDITOR // TAIWAN",
     exploreWorks: "Explore Works",
-    showreelTitle: "A year of edits",
+    showreelTitle: "Year in review",
     showreelView: "Watch showreel",
     profileTitle: "Hi, I’m\nSpringYearn.",
     profileBody:
-      "I’m a visual artist, designer and editor based in Taiwan, currently studying Visual Communication & Animation Design. I work with video, drawing, graphic design, compositing and 3D.",
+      "I’m a visual artist from Taiwan, studying visual communication design with a focus on animation. I’ve loved making things since I was a kid. In 2020 I started learning to edit video and exploring other ways to tell stories through images. My work now spans motion design, compositing, 3D, illustration and graphic design.",
     profileBody2:
-      "Editing is at the center of what I do. Trying other media gives me more ways to test an idea and see what works.",
+      "I’m always looking for new ways to express an idea visually. A piece doesn’t have to be flashy to be good. What matters to me is whether it moves someone.",
     brandTitle: "Why SpringYearn?",
     springMeaning:
       "Spring is about fresh starts, hope, and the energy to try again.",
@@ -34,7 +34,7 @@ const copy = {
     services: "What I do",
     contactTitle: "Contact me",
     contactBody:
-      "Tell me about your project, share an idea, or debate whether a hotdog is a sandwich. I’m happy to chat.",
+      "Want to work together? Or just debate whether pineapple belongs on pizza? Either way, I’d love to hear from you.",
     email: "bbal96421@gmail.com",
     emailGmail: "Gmail compose",
     emailApp: "Mail app",
@@ -50,19 +50,19 @@ const copy = {
     contact: "聯絡",
     heroEyebrow: "視覺藝術家與剪輯師 // 台灣",
     exploreWorks: "探索作品",
-    showreelTitle: "這一年剪了什麼",
+    showreelTitle: "年度總結",
     showreelView: "觀看 Showreel",
     profileTitle: "嗨，我是\nSpringYearn。",
     profileBody:
-      "我是來自台灣的視覺藝術家、設計師與剪輯師，目前主修視覺傳達與動畫設計，創作涵蓋動態影像、特效合成、3D、插畫與平面設計。",
+      "我是來自台灣的視覺藝術家，目前主修視覺傳達設計（動畫組）。從小就熱愛創作，並於 2020 年開始學習剪輯與多元的視覺表現形式，創作涵蓋動態影像、特效合成、3D、插畫、平面設計等領域。",
     profileBody2:
-      "剪輯是我的創作核心；而跨足其他媒材，讓我能從不同維度實驗想法，找出最適合的表現形式。",
+      "我一直專注於視覺的創新與表達，認為好的作品不一定要有多華麗炫目，但最重要的是能夠牽動人們的內心。",
     brandTitle: "SpringYearn 是什麼意思？",
     springMeaning: "象徵春天與新的開始，帶著希望與再次嘗試的動力。",
     yearnMeaning: "代表對新知與未知作品的渴望，期許每一次創作都能更進一步。",
     services: "我會做的事",
     contactTitle: "聯絡我",
-    contactBody: "有專案想聊、點子想分享，或想討論鳳梨到底該不該放在披薩上，都歡迎寫信給我。",
+    contactBody: "想跟我一起合作任何案子，或單純想辯論鳳梨該不該放上披薩，都歡迎聯繫我。",
     email: "bbal96421@gmail.com",
     emailGmail: "使用 Gmail 寄信",
     emailApp: "裝置郵件程式",
@@ -77,15 +77,11 @@ const copy = {
 };
 
 const capabilities = [
-  "Editorial & GMV",
-  "Motion Design",
-  "Kinetic Typography",
-  "Compositing / Fusion",
-  "3D / Blender",
-  "Drawing / Illustration",
-  "Graphic Design",
+  "Editorial & Finishing",
+  "Motion & Kinetic Type",
+  "3D & VFX",
+  "Graphic & Illustration",
   "Web & Visual Systems",
-  "Color & Finishing",
 ];
 
 const toolkits = [
@@ -126,12 +122,12 @@ const practiceHistory = [
     symbol: <path d="M5 2 22 12 5 22Z" />,
     year: { en: "2023", zh: "2023" },
     href: "https://youtu.be/ByVA3G0X1IU?si=8x4yM1sRhwDJtD0b",
-    phase: { en: "Personal project", zh: "個人專案" },
-    partner: { en: "Project / Yelodog", zh: "專案 / 黃狗" },
-    title: { en: "A fictional trailer takes shape", zh: "完成首支概念預告片" },
+    phase: { en: "Collaboration", zh: "合作專案" },
+    partner: { en: "With / Yelodog", zh: "合作 / 黃狗" },
+    title: { en: "Minima 2.0 concept trailer", zh: "Minima 2.0 概念預告片" },
     body: {
-      en: "Created a fictional trailer through Blender and DaVinci Resolve.",
-      zh: "以 Blender 與 DaVinci Resolve 完成一支虛構預告片。",
+      en: "I made the concept trailer in Blender and filmed a video with Yelodog.",
+      zh: "以 Blender 製作概念預告片，並與黃狗合作拍攝影片。",
     },
   },
   {
@@ -142,8 +138,8 @@ const practiceHistory = [
     partner: { en: "With / 江爸", zh: "合作 / 江爸" },
     title: { en: "Editing & thumbnail design", zh: "剪輯與縮圖設計" },
     body: {
-      en: "Edited and designed thumbnails across 14 published videos.",
-      zh: "參與 14 支影片的剪輯與縮圖設計。",
+      en: "I edited 14 videos and designed the thumbnail for each one.",
+      zh: "負責 14 支影片的剪輯與縮圖設計。",
     },
   },
   {
@@ -164,7 +160,7 @@ const practiceHistory = [
     href: null,
     phase: { en: "Milestone", zh: "里程碑" },
     partner: { en: "YouTube / TikTok / Bilibili", zh: "YouTube / TikTok / Bilibili" },
-    title: { en: "1,000+ followers", zh: "粉絲突破 1,000" },
+    title: { en: "1,000+ followers on each platform", zh: "各平台粉絲突破 1,000" },
     body: {
       en: "2025.08.10 — YouTube\n2026.02.11 — TikTok\n2026.04.17 — Bilibili",
       zh: "2025.08.10 — YouTube\n2026.02.11 — TikTok\n2026.04.17 — Bilibili",
@@ -380,7 +376,7 @@ export default function Home() {
             <h3 id="software-title"><span data-reveal-text>{chinese ? "使用軟體 / 工具" : "Software / Toolkit"}</span></h3>
             {toolkits.map(group => (
               <div className="editorial-tool-group" key={group.label}>
-                <h4 className="mono-label">{group.label}</h4>
+                <h4 className="mono-label"><span>{group.label}</span></h4>
                 <ul>
                   {group.tools.map(tool => (
                     <li key={tool.id}>

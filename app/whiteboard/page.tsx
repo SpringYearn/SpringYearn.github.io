@@ -210,7 +210,7 @@ export default function WhiteboardPage() {
   const statusText=status==="loading"?(zh?"連線中":"Connecting"):status==="saving"?(zh?"儲存中":"Saving"):status==="offline"?(zh?"等待重新連線":"Waiting for connection"):(zh?"已同步":"Synced");
   return <Localized>{<main id="top" className="site-shell whiteboard-page">
     <SiteHeader active="whiteboard" />
-    <section className="section-block board-intro"><div><h1>{zh?"有空嗎？畫點什麼吧。":"Got a minute? Doodle something."}</h1><p>{zh?"這是大家共用的塗鴉板。畫個塗鴉、小圖，或隨手留一條線，給下一位訪客看看。":"This board is shared with everyone who visits. Leave a doodle, a little sketch, or just a line for the next person to find."}</p></div><Leaf className="board-intro-leaf" aria-hidden="true"/></section>
+    <section className="section-block board-intro"><div><h1>{zh?"有空嗎？畫點什麼吧。":"Got a minute? Doodle something."}</h1></div><Leaf className="board-intro-leaf" aria-hidden="true"/></section>
     <section className="section-block board-workspace" aria-label={zh?"塗鴉板":"Shared doodle whiteboard"} data-reveal>
       <div className="board-toolbar"><div className="board-tool-group" aria-label={zh?"繪畫工具":"Drawing tools"}>
         <button type="button" onClick={()=>{setTool("pen");setPanning(false);}} aria-pressed={tool==="pen"&&!panning}><Pencil aria-hidden="true"/>{zh?"畫筆":"Pen"}</button><button type="button" onClick={()=>{setTool("eraser");setPanning(false);}} aria-pressed={tool==="eraser"&&!panning}><Eraser aria-hidden="true"/>{zh?"橡皮擦":"Eraser"}</button><button type="button" onClick={undo} disabled={!undoId||status!=="ready"||interacting} aria-label={zh?"返回上一步":"Undo last action"} title={zh?"復原上一步（Ctrl+Z / ⌘Z）":"Undo (Ctrl+Z / ⌘Z)"}><RotateCcw aria-hidden="true"/>{zh?"復原":"Undo"}</button>

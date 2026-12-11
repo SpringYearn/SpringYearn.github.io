@@ -53,12 +53,20 @@ const copy = {
   },
 };
 
+// Reserve each print's original proportions before its lazy image arrives.
+const archiveRatios: Record<string, string> = {
+  "06": "1 / 1", "11": "1437 / 2048", "12": "1447 / 2048", "13": "1448 / 2048",
+  "14": "1414 / 2000", "22": "1462 / 2048", "23": "2048 / 1470", "24": "1472 / 2048",
+  "25": "1447 / 2048", "26": "2048 / 1448", "27": "2 / 3",
+};
+
 function ArchiveMedia({ project }: { project: Project }) {
   const isVideo = project.mediaType === "video";
   const deferred = isVideo && project.poster !== undefined;
   const video = useVisibleVideo(deferred ? project.thumbnail : undefined);
   return (
-    <span className="archive-entry-art" aria-hidden="true" data-fit={project.fit ?? "cover"}>
+    <span className="archive-entry-art" aria-hidden="true" data-fit={project.fit ?? "cover"}
+      style={{ aspectRatio: archiveRatios[project.id] }}>
       {isVideo ? (
         <>
           <video ref={video} src={deferred ? undefined : project.thumbnail} poster={project.poster}
@@ -137,7 +145,7 @@ export default function WorkArchive() {
             const title = projectTitle(project, locale);
             return (
               <article className="archive-entry" id={`work-${project.id}`} key={project.id} data-reveal
-                data-project-id={project.id} data-frame={project.frame ?? "landscape"}>
+                data-project-id={project.id} data-category={project.category} data-frame={project.frame ?? "landscape"}>
                 <Link className="work-detail-link" href={`/work/${project.id}/`} aria-label={`${title} — ${t.view}`}>
                   <ArchiveMedia project={project} />
                   <div className="archive-entry-caption">

@@ -2,6 +2,7 @@
 import { Localized } from "./localized";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Share2 } from "lucide-react";
 import { useSiteLanguage } from "./site-language";
 
@@ -12,6 +13,13 @@ export function ItemShare({ path, title, description }: { path: string; title: s
   const [manualUrl, setManualUrl] = useState("");
   const chinese = language === "zh";
   const label = path.startsWith("/work/") ? (chinese ? "分享作品" : "Share work") : (chinese ? "分享專案檔" : "Share project file");
+  if (path.startsWith("/project-files/")) {
+    return <Localized><div className="item-share">
+      <Link className="item-share-button" href={`/share${path}`} aria-label={`${title} — ${label}`}>
+        <Share2 aria-hidden="true" /><span>{label}</span>
+      </Link>
+    </div></Localized>;
+  }
   const share = async () => {
     if (busy) return;
     setBusy(true); setMessage(null); setManualUrl("");

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "v137.release",
+    "en": "Refined the portfolio and added share pages for LAB and free project files.",
+    "zh": "調整作品集排版，新增 LAB 與免費專案檔分享頁。",
+    "ja": "作品一覧のレイアウトを整え、LAB と無料プロジェクトファイルに共有ページを追加しました。",
+    "ko": "포트폴리오 배치를 다듬고 LAB과 무료 프로젝트 파일에 공유 페이지를 추가했어요.",
+    "ru": "Обновлена вёрстка портфолио. Инструментами LAB и бесплатными проектами теперь можно делиться через отдельные страницы.",
+    "vi": "Chỉnh lại bố cục tác phẩm và thêm trang chia sẻ cho LAB cùng các tệp dự án miễn phí."
+  },
+  {
+    "id": "v137.year",
+    "en": "Year in review",
+    "zh": "年度總結",
+    "ja": "一年の振り返り",
+    "ko": "한 해 돌아보기",
+    "ru": "Итоги года",
+    "vi": "Nhìn lại một năm"
+  },
+  {
+    "id": "v137.profile",
+    "en": "I’m a visual artist from Taiwan, studying visual communication design with a focus on animation. I’ve loved making things since I was a kid. In 2020 I started learning to edit video and exploring other ways to tell stories through images. My work now spans motion design, compositing, 3D, illustration and graphic design.",
+    "zh": "我是來自台灣的視覺藝術家，目前主修視覺傳達設計（動畫組）。從小就熱愛創作，並於 2020 年開始學習剪輯與多元的視覺表現形式，創作涵蓋動態影像、特效合成、3D、插畫、平面設計等領域。",
+    "ja": "台湾出身のビジュアルアーティストです。現在は視覚伝達デザインのアニメーションコースで学んでいます。小さい頃から何かを作るのが大好きで、2020年に映像編集を学び始めたのをきっかけに、さまざまな表現を試すようになりました。今はモーショングラフィックスや映像合成、3D、イラスト、グラフィックデザインを手がけています。",
+    "ko": "대만 출신 비주얼 아티스트로, 현재 시각디자인 전공에서 애니메이션을 공부하고 있습니다. 어릴 때부터 무언가를 만드는 걸 좋아했어요. 2020년에 영상 편집을 배우기 시작하면서 다양한 시각 표현을 시도해 왔습니다. 지금은 모션 그래픽과 영상 합성, 3D, 일러스트레이션, 그래픽 디자인을 넘나들며 작업합니다.",
+    "ru": "Я визуальный художник из Тайваня. Изучаю дизайн визуальных коммуникаций по направлению «Анимация». С детства люблю что-то создавать. В 2020 году начал осваивать видеомонтаж и пробовать разные способы выражать идеи через изображение. Сейчас занимаюсь моушн-дизайном, композитингом, 3D, иллюстрацией и графическим дизайном.",
+    "vi": "Mình là nghệ sĩ thị giác đến từ Đài Loan, hiện theo học ngành Thiết kế truyền thông thị giác, chuyên ngành Hoạt hình. Từ nhỏ mình đã thích sáng tạo. Năm 2020, mình bắt đầu học dựng phim và thử nhiều cách kể chuyện bằng hình ảnh. Giờ đây, mình làm cả đồ họa chuyển động, compositing, 3D, minh họa và thiết kế đồ họa."
+  },
+  {
+    "id": "v137.approach",
+    "en": "I’m always looking for new ways to express an idea visually. A piece doesn’t have to be flashy to be good. What matters to me is whether it moves someone.",
+    "zh": "我一直專注於視覺的創新與表達，認為好的作品不一定要有多華麗炫目，但最重要的是能夠牽動人們的內心。",
+    "ja": "いつも、映像や絵で何をどう伝えられるか、新しい表現を探しています。いい作品に、必ずしも派手な演出はいらないと思うんです。何より大切なのは、観た人の心が動くことです。",
+    "ko": "늘 새로운 시각 언어로 생각을 전달할 방법을 고민합니다. 좋은 작품이 꼭 화려할 필요는 없다고 생각해요. 제게 가장 중요한 건 보는 사람의 마음을 움직이는 거예요.",
+    "ru": "Я всегда ищу новые способы передать мысль через образ. Хорошая работа не обязательно должна поражать эффектами. Для меня главное, чтобы она тронула зрителя.",
+    "vi": "Mình luôn tìm cách mới để diễn đạt ý tưởng bằng hình ảnh. Với mình, một tác phẩm hay không nhất thiết phải thật hào nhoáng. Điều quan trọng nhất là chạm đến cảm xúc của người xem."
+  },
+  {
+    "id": "v137.contact",
+    "en": "Want to work together? Or just debate whether pineapple belongs on pizza? Either way, I’d love to hear from you.",
+    "zh": "想跟我一起合作任何案子，或單純想辯論鳳梨該不該放上披薩，都歡迎聯繫我。",
+    "ja": "一緒に何か作ってみませんか？ ピザにパイナップルはアリかナシか、語り合いたい方もお気軽にご連絡ください。",
+    "ko": "같이 해 보고 싶은 작업이 있으신가요? 피자에 파인애플을 올려도 되는지 토론하고 싶으신 분도 좋아요. 편하게 연락 주세요.",
+    "ru": "Хотите поработать вместе или просто поспорить, место ли ананасу на пицце? Пишите, буду рад пообщаться.",
+    "vi": "Bạn muốn cùng mình làm một dự án, hay chỉ muốn tranh luận xem có nên cho dứa lên pizza không? Cứ nhắn cho mình nhé!"
+  },
+  {
+    "id": "v137.partner",
+    "en": "With / Yelodog",
+    "zh": "合作 / 黃狗",
+    "ja": "コラボ / Yelodog",
+    "ko": "협업 / Yelodog",
+    "ru": "Вместе с Yelodog",
+    "vi": "Hợp tác / Yelodog"
+  },
+  {
+    "id": "v137.minima",
+    "en": "Minima 2.0 concept trailer",
+    "zh": "Minima 2.0 概念預告片",
+    "ja": "Minima 2.0 コンセプトトレーラー",
+    "ko": "Minima 2.0 콘셉트 트레일러",
+    "ru": "Концепт-трейлер Minima 2.0",
+    "vi": "Trailer ý tưởng Minima 2.0"
+  },
+  {
+    "id": "v137.trailer",
+    "en": "I made the concept trailer in Blender and filmed a video with Yelodog.",
+    "zh": "以 Blender 製作概念預告片，並與黃狗合作拍攝影片。",
+    "ja": "Blenderでコンセプトトレーラーを制作し、Yelodogとコラボ動画を撮影しました。",
+    "ko": "Blender로 콘셉트 트레일러를 제작하고 Yelodog과 함께 협업 영상을 촬영했습니다.",
+    "ru": "Создал концепт-трейлер в Blender и снял совместное видео с Yelodog.",
+    "vi": "Mình thực hiện trailer ý tưởng bằng Blender và cùng Yelodog quay một video."
+  },
+  {
+    "id": "v137.editing",
+    "en": "I edited 14 videos and designed the thumbnail for each one.",
+    "zh": "負責 14 支影片的剪輯與縮圖設計。",
+    "ja": "動画14本の編集とサムネイルのデザインを担当しました。",
+    "ko": "영상 14편의 편집과 썸네일 디자인을 맡았습니다.",
+    "ru": "Смонтировал 14 видео и оформил обложку для каждого.",
+    "vi": "Mình phụ trách dựng và thiết kế ảnh bìa cho 14 video."
+  },
+  {
+    "id": "v137.followers",
+    "en": "1,000+ followers on each platform",
+    "zh": "各平台粉絲突破 1,000",
+    "ja": "各プラットフォームでフォロワー1,000人突破",
+    "ko": "각 플랫폼 팔로워 1,000명 돌파",
+    "ru": "Более 1 000 подписчиков на каждой платформе",
+    "vi": "Hơn 1.000 người theo dõi trên mỗi nền tảng"
+  },
+  {
+    "id": "v137.edit",
+    "en": "Editorial & Finishing",
+    "zh": "剪輯與後期製作",
+    "ja": "映像編集・仕上げ",
+    "ko": "영상 편집 및 마무리",
+    "ru": "Монтаж и финишинг",
+    "vi": "Dựng phim và hoàn thiện hậu kỳ"
+  },
+  {
+    "id": "v137.motion",
+    "en": "Motion & Kinetic Type",
+    "zh": "動態設計與文字動畫",
+    "ja": "モーションデザイン・文字アニメーション",
+    "ko": "모션 디자인 및 키네틱 타이포그래피",
+    "ru": "Моушн-дизайн и кинетическая типографика",
+    "vi": "Đồ họa chuyển động và chữ động"
+  },
+  {
+    "id": "v137.vfx",
+    "en": "3D & VFX",
+    "zh": "3D 與視覺特效",
+    "ja": "3D・VFX",
+    "ko": "3D 및 시각 효과",
+    "ru": "3D и визуальные эффекты",
+    "vi": "3D và kỹ xảo hình ảnh"
+  },
+  {
+    "id": "v137.graphic",
+    "en": "Graphic & Illustration",
+    "zh": "平面設計與插畫",
+    "ja": "グラフィックデザイン・イラスト",
+    "ko": "그래픽 디자인 및 일러스트레이션",
+    "ru": "Графический дизайн и иллюстрация",
+    "vi": "Thiết kế đồ họa và minh họa"
+  },
+  {
+    "id": "v137.web",
+    "en": "Web & Visual Systems",
+    "zh": "網頁與視覺系統",
+    "ja": "Webデザイン・ビジュアルシステム",
+    "ko": "웹 및 비주얼 시스템",
+    "ru": "Веб-дизайн и визуальные системы",
+    "vi": "Thiết kế web và hệ thống nhận diện"
+  },
+  {
+    "id": "v137.estimated",
+    "en": "Estimated downloads",
+    "zh": "估計下載量",
+    "ja": "推定ダウンロード数",
+    "ko": "예상 다운로드 수",
+    "ru": "Примерное число скачиваний",
+    "vi": "Lượt tải ước tính"
+  },
+  {
+    "id": "v137.shareResource",
+    "en": "Share this resource",
+    "zh": "分享這項資源",
+    "ja": "この素材を共有",
+    "ko": "이 자료 공유",
+    "ru": "Поделиться ресурсом",
+    "vi": "Chia sẻ tài nguyên này"
+  },
+  {
+    "id": "v137.copy",
+    "en": "Copy link",
+    "zh": "複製連結",
+    "ja": "リンクをコピー",
+    "ko": "링크 복사",
+    "ru": "Скопировать ссылку",
+    "vi": "Sao chép liên kết"
+  },
+  {
+    "id": "v137.copied",
+    "en": "Link copied",
+    "zh": "連結已複製",
+    "ja": "コピーしました",
+    "ko": "링크를 복사했어요",
+    "ru": "Ссылка скопирована",
+    "vi": "Đã sao chép liên kết"
+  },
+  {
+    "id": "v137.manual",
+    "en": "Copy this link",
+    "zh": "請複製下方連結",
+    "ja": "このリンクをコピーしてください",
+    "ko": "아래 링크를 복사해 주세요",
+    "ru": "Скопируйте эту ссылку",
+    "vi": "Sao chép liên kết bên dưới"
+  },
+  {
+    "id": "v137.email",
+    "en": "Send by email",
+    "zh": "用電子郵件分享",
+    "ja": "メールで送る",
+    "ko": "이메일로 보내기",
+    "ru": "По почте",
+    "vi": "Gửi qua email"
+  },
+  {
+    "id": "v137.share",
+    "en": "Share",
+    "zh": "分享",
+    "ja": "共有",
+    "ko": "공유",
+    "ru": "Поделиться",
+    "vi": "Chia sẻ"
+  },
+  {
+    "id": "v137.shareProject",
+    "en": "Share this project",
+    "zh": "分享此專案",
+    "ja": "このプロジェクトを共有",
+    "ko": "이 프로젝트 공유",
+    "ru": "Поделиться проектом",
+    "vi": "Chia sẻ dự án này"
+  },
+  {
+    "id": "v137.shareFile",
+    "en": "Share project file",
+    "zh": "分享專案檔",
+    "ja": "プロジェクトファイルを共有",
+    "ko": "프로젝트 파일 공유",
+    "ru": "Поделиться файлом проекта",
+    "vi": "Chia sẻ tệp dự án"
+  },
+  {
+    "id": "v137.files",
+    "en": "Project files",
+    "zh": "專案檔",
+    "ja": "プロジェクトファイル",
+    "ko": "프로젝트 파일",
+    "ru": "Файлы проектов",
+    "vi": "Tệp dự án"
+  },
+  {
+    "id": "v137.video",
+    "en": "Watch on YouTube",
+    "zh": "在 YouTube 觀看",
+    "ja": "YouTube で見る",
+    "ko": "YouTube에서 보기",
+    "ru": "Смотреть на YouTube",
+    "vi": "Xem trên YouTube"
+  },
+  {
+    "id": "v137.free",
+    "en": "Free download",
+    "zh": "免費下載",
+    "ja": "無料ダウンロード",
+    "ko": "무료 다운로드",
+    "ru": "Скачать бесплатно",
+    "vi": "Tải miễn phí"
+  },
+  {
+    "id": "v137.view",
+    "en": "View details",
+    "zh": "查看詳情",
+    "ja": "詳細を見る",
+    "ko": "자세히 보기",
+    "ru": "Подробнее",
+    "vi": "Xem chi tiết"
+  }
+]

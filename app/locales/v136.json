@@ -27,15 +27,6 @@
     "vi": "Chỉ dành cho người được cấp quyền thử nghiệm. Hầu hết các bản dùng tiếng Trung phồn thể."
   },
   {
-    "id": "v136.totals",
-    "en": "Totals include 10–50 estimated downloads per existing build.",
-    "zh": "既有版本的下載量含 10 至 50 次歷史估算。",
-    "ja": "既存の各ビルドの合計には推定 10～50 件のダウンロードを含みます。",
-    "ko": "기존 빌드의 합계에는 추정 다운로드 10~50회가 포함됩니다.",
-    "ru": "В число загрузок прежних сборок включена оценка от 10 до 50 скачиваний.",
-    "vi": "Tổng của mỗi bản có sẵn bao gồm 10–50 lượt tải ước tính."
-  },
-  {
     "id": "v136.request",
     "en": "Request access",
     "zh": "申請測試",

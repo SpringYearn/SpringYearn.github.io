@@ -9,7 +9,7 @@
   background: var(--accent);
   color: var(--action-ink);
 }
-:is(button, summary, [role="button"], [role="option"], [role="menuitemradio"], .text-link, .item-details-cta,
+:is(button, summary, [role="button"], [role="option"], [role="menuitemradio"], .text-link, .item-share-button, .item-details-cta,
     .pf-download-link, .resource-choice, .resource-section-links a, .editorial-mail-links a, .editorial-socials a,
     .desktop-nav a, .header-extra-tools > a, .mobile-nav-links a, .site-footer a):not(:disabled, [aria-disabled="true"]) {
   --control-line: 0%;
@@ -77,7 +77,7 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
 }
 [data-reveal-text] { display: inline-block; max-width: 100%; }
 
-/* Keep heading motion independent of layout and the text reveal on scroll. */
+/* Keep the hover target and text baselines fixed during scroll reveals. */
 @media (hover: hover) and (pointer: fine) {
   .site-shell :is(h1, h2, h3, h4, .editorial-brand-copy dt):not(.sr-only):hover,
   .site-shell a:is(:hover, :focus-visible) :is(h2, h3) {
@@ -86,13 +86,7 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .site-shell :is(h1, h2, h3, h4, .editorial-brand-copy dt):not(.sr-only) {
-    transform-origin: left center;
-    transition: color 260ms ease, translate 420ms cubic-bezier(.2,.75,.25,1), scale 420ms cubic-bezier(.2,.75,.25,1);
-  }
-  .site-shell :is(h1, h2, h3, h4, .editorial-brand-copy dt):not(.sr-only):hover,
-  .site-shell a:is(:hover, :focus-visible) :is(h2, h3) {
-    translate: 0 -.045em;
-    scale: 1 1.035;
+    transition: color 260ms ease;
   }
 }
 

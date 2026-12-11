@@ -2,50 +2,50 @@
   "LAB-01": {
     "filename": "FusionDynamics2D_v0.5.0-authoring_zh-TW_AES256.zip",
     "originalFilename": "FusionDynamics2D_v0.5.0-authoring_zh-TW.zip",
-    "bytes": 846002,
+    "bytes": 845984,
     "originalBytes": 845734,
-    "sha256": "798247d4f9dc3af0b31c76d26d054a326330f41ec49bc1811e3f0d815a896ae9"
+    "sha256": "399fed55208b625afa3a234bf363c9e16141985d379860b1270074d4954ec1b2"
   },
   "LAB-02": {
     "filename": "PaintBucket_Fusion_v0.1.4_zh-TW_AES256.zip",
     "originalFilename": "PaintBucket_Fusion_v0.1.4_zh-TW.zip",
-    "bytes": 5168,
+    "bytes": 5184,
     "originalBytes": 4950,
-    "sha256": "16f42aa35042829bfd34b00960466d2a16dbf79704dcb14fefa40b70d66c5f11"
+    "sha256": "9ef26d584c185c4e4e3f40eef01d4e9d8d40abf55cf7d0659d73662578d40551"
   },
   "LAB-03": {
     "filename": "SY_Lens_Dirt_v0.93_FullBlend_AES256.zip",
     "originalFilename": "SY_Lens_Dirt_v0.93_FullBlend.zip",
-    "bytes": 7382153,
+    "bytes": 7382169,
     "originalBytes": 7381941,
-    "sha256": "0c93975f05ab6aa55c83a713f4573ec16a4cd6701911934c8d99355e6eff7b08"
+    "sha256": "e4442213e231090fe515571392b0ab9ecc3f3ea4bad4a1eaa9b2d04c86247f57"
   },
   "LAB-04": {
     "filename": "TraceGraphOFX_v0.2.7_Win11_x64_GPU_EXPERIMENTAL_AES256.zip",
     "originalFilename": "TraceGraphOFX_v0.2.7_Win11_x64_GPU_EXPERIMENTAL.zip",
-    "bytes": 7457607,
+    "bytes": 7457623,
     "originalBytes": 7457357,
-    "sha256": "2250d1b5f63caac332c42ecfb2a9000e7125793ad0cd80cfd8f021e949a20b6b"
+    "sha256": "5ae7373c05ef9ad78e2e95588f3254c82e8b58097d36fa85fb173d9150b6442d"
   },
   "LAB-06": {
     "filename": "Resolve-Neural-Compat-x64-v1.0.0_AES256.zip",
     "originalFilename": "Resolve-Neural-Compat-x64-v1.0.0.zip",
-    "bytes": 212705,
+    "bytes": 212721,
     "originalBytes": 212485,
-    "sha256": "4dd1230419f0723ee613395659e02188e0073e45acb34df3a848ef47f2ffe76f"
+    "sha256": "1ef7e74d9b0799ee4779e91750bd9f3db4275bf9668d0829df6838b87c841122"
   },
   "LAB-09": {
     "filename": "SY_Handwriter_0.5.0_AES256.zip",
     "originalFilename": "SY_Handwriter_0.5.0.zip",
-    "bytes": 6033237,
+    "bytes": 6033219,
     "originalBytes": 6033009,
-    "sha256": "281346e85997ead08a7059b72f1c74f4af8ad49b8daafe9b6b5d23b868987581"
+    "sha256": "4aecf66f3f6a9a3b936c246bb54db8f7af1437c1821d7f24fccb15b6df935ca1"
   },
   "LAB-10": {
     "filename": "NebulosityResolve-0.5.0-zh-TW-Win64_AES256.zip",
     "originalFilename": "NebulosityResolve-0.5.0-zh-TW-Win64.zip",
-    "bytes": 6845852,
+    "bytes": 6845834,
     "originalBytes": 6845592,
-    "sha256": "cda43dc2fff98c4a7f5dc5bc2baa68dc0f427e1833d445ae813ae4a93f18560c"
+    "sha256": "8e15da2f12948ef798a163176dbe02fed0eb5e39ed2b53fe8899ae4a4f91c7cb"
   }
 }

@@ -31,3 +31,16 @@ test('Traditional Chinese uses context-specific labels and formats older text',(
  assert.equal(t('剪輯　／ 動態圖形','zh'),'剪輯 / 動態設計');
  assert.equal(t('テスト／公開','ja'),'テスト／公開');
 });
+
+
+test("each new profile, milestone and resource label resolves in all six languages", () => {
+  const rows = JSON.parse(readFileSync(new URL("../app/locales/v137.json", import.meta.url), "utf8"));
+  const {localizeText} = exports;
+  for (const row of rows) {
+    for (const locale of locales) {
+      assert.ok(row[locale]?.trim(), row.id + " " + locale);
+      assert.equal(localizeText(row.en, locale), row[locale], row.id + " " + locale);
+      assert.equal(localizeText(row.zh, locale), row[locale], row.id + " " + locale);
+    }
+  }
+});
