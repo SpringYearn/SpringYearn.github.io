@@ -76,9 +76,10 @@ export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
   return <Localized><header className="site-header">
     <Link className="wordmark" href="/#top" aria-label="SpringYearn home" onNavigate={event => {
       const { pathname, search, hash } = window.location;
-      if (pathname !== "/" || search || hash !== "#top") return;
-      // The router does not scroll when the destination fragment is already in the URL.
+      if (pathname !== "/" || (!search && hash !== "#top")) return;
+      // The router can keep the scroll position on shared URLs and repeated #top clicks.
       event.preventDefault();
+      if (search) window.history.pushState(null, "", "/#top");
       window.scrollTo({ top: 0 });
     }}>
       <img src="/logo.png" alt="" width="30" height="32" />
