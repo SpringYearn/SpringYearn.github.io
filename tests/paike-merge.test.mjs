@@ -8,6 +8,11 @@ test('PAIKE preserves both images and every unrelated work record',()=>{
  for (const item of before.filter(p => p.id !== '14' && p.id !== '15')) {
    const expected = { ...item };
    if (item.id === '28') expected.title = 'NEED 2';
+   if (item.id === '07' || item.id === '19') {
+     expected.poster = item.thumbnail.replace(/\.mp4$/, '.webp');
+     if (item.id === '07') expected.fit = 'contain';
+     assert.ok(existsSync(new URL('../public' + expected.poster, import.meta.url)));
+   }
    if (item.id === '21') {
      expected.title = 'Cartoon Bear Modeling Study';
      expected.localizedTitle = {

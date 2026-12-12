@@ -2,7 +2,7 @@
 import { Localized } from "./localized";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "./page-motion";
 import { useTheme } from "next-themes";
 import { Dialog, DropdownMenu } from "radix-ui";
 import { ArrowUpRight, Check, ChevronDown, Globe2, Menu, Moon, Sun, X } from "lucide-react";

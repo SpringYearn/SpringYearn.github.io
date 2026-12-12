@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import Link from "next/link";
+import Link from "./page-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Localized } from "./localized";
 import { projects, projectTitle } from "./portfolio-data";

@@ -119,7 +119,7 @@
   width: fit-content;
   flex-wrap: wrap;
 }
-.archive-filter-row .filter-button { min-height: 40px; padding-inline: clamp(.55rem, 1.2vw, 1rem); }
+.archive-filter-row .filter-button { min-height: 44px; padding-inline: clamp(.55rem, 1.1vw, 1rem); }
 .work-archive-gallery .work-sort-controls { justify-content: flex-start; margin-top: 1.05rem; padding: 1rem 0; }
 
 /* Leave a full column open between works. Alternate the wider side in DOM order. */
@@ -165,7 +165,10 @@
   aspect-ratio: 1;
   background: var(--accent);
   color: var(--action-ink);
-  border-radius: 50%;
+  transition: scale 200ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-detail-link:is(:hover, :focus-visible) .archive-entry-play { scale: 1.08; }
 }
 .archive-entry-play svg { width: 48%; height: 48%; fill: currentColor; }
 .archive-entry-caption {
@@ -227,4 +230,11 @@
   .featured-work-card:nth-child(2), .archive-entry:nth-child(3n+2) { margin-inline-start: clamp(1rem, 6vw, 2.75rem); }
   .featured-work-card:nth-child(3), .archive-entry:nth-child(3n) { margin-inline-end: clamp(1rem, 6vw, 2.75rem); }
   .archive-entry[data-frame="portrait"] { max-width: 29rem; width: auto; }
+}
+
+@media (max-width: 500px) {
+  .archive-controls .archive-filter-row { width: 100%; gap: .3rem; }
+  .archive-filter-row .filter-button { flex: 1 1 18%; min-width: 0; padding-inline: .3rem; overflow-wrap: anywhere; }
+  .archive-filter-row .filter-button:nth-child(2) { flex-basis: 49%; }
+  .archive-filter-row .filter-button:nth-last-child(-n + 2) { flex-basis: 44%; }
 }

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Refined the portfolio and added share pages for LAB and free project files."
+      "Unified the design across the site and added smoother page transitions."
     ],
     "zh": [
-      "調整作品集排版，新增 LAB 與免費專案檔分享頁。"
+      "統一全站視覺風格，加入頁面轉場動畫。"
     ]
   },
   "releases": [
+    {
+      "version": "V.138",
+      "date": "2026-12-12",
+      "en": ["Unified the design across the site and added smoother page transitions."],
+      "zh": ["統一全站視覺風格，加入頁面轉場動畫。"]
+    },
     {
       "version": "V.137",
       "date": "2026-12-12",

@@ -2,7 +2,7 @@
 import { Localized } from "./localized";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "./page-motion";
 import { Share2 } from "lucide-react";
 import { useSiteLanguage } from "./site-language";
 

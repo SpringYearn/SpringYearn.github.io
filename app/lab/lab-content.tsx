@@ -1,8 +1,8 @@
 "use client";
 import { Localized } from "../localized";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useEffect, useMemo } from "react";
+import Link, { useListingOption } from "../page-motion";
 import { ArrowDown, ArrowUp, ArrowUpRight, Download, Plus } from "lucide-react";
 import { useSiteLanguage, type Locale } from "../site-language";
 import { labExperiments } from "../lab-data";
@@ -41,8 +41,8 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
   const { language, locale } = useSiteLanguage();
   const { counts, recordDownload } = useLabDownloadTotals();
   const numberFormat = new Intl.NumberFormat(locale);
-  const [sortKey, setSortKey] = useState<LabSortKey>("updated");
-  const [sortDirection, setSortDirection] = useState<LabSortDirection>("desc");
+  const [sortKey, setSortKey] = useListingOption<LabSortKey>("labSort", "updated");
+  const [sortDirection, setSortDirection] = useListingOption<LabSortDirection>("labDirection", "desc");
   const projects = useMemo(() => sortLabProjects(labExperiments, sortKey, sortDirection), [sortKey, sortDirection]);
   const t = copy[language];
 
@@ -61,8 +61,8 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
 
   return <Localized>
     <>
+      {showResourceSections && <ResourceSections active="lab" />}
       <section className="section-block lab-hero" aria-labelledby="lab-title">
-        {showResourceSections && <ResourceSections active="lab" language={language} />}
         <h1 id="lab-title">{t.title}</h1>
       </section>
       <section className="section-block lab-records" aria-label="DaVinci Resolve / Fusion · Blender">

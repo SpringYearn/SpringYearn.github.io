@@ -1,0 +1,65 @@
+[
+  {
+    "id": "v138.release",
+    "en": "Unified the design across the site and added smoother page transitions.",
+    "zh": "統一全站視覺風格，加入頁面轉場動畫。",
+    "ja": "サイト全体のデザインを統一し、ページの切り替えをなめらかにしました。",
+    "ko": "사이트 전체의 디자인을 통일하고 페이지가 부드럽게 전환되도록 다듬었어요.",
+    "ru": "Привёл страницы сайта к единому стилю и добавил плавные переходы между ними.",
+    "vi": "Mình đã đồng bộ giao diện toàn trang và thêm hiệu ứng chuyển trang mượt hơn."
+  },
+  {
+    "id": "v138.archive",
+    "en": "Work archive",
+    "zh": "作品集",
+    "ja": "作品アーカイブ",
+    "ko": "작품 아카이브",
+    "ru": "Архив работ",
+    "vi": "Kho tác phẩm"
+  },
+  {
+    "id": "v138.selected",
+    "en": "Selected works",
+    "zh": "精選作品",
+    "ja": "ピックアップ作品",
+    "ko": "대표 작품",
+    "ru": "Избранные работы",
+    "vi": "Tác phẩm chọn lọc"
+  },
+  {
+    "id": "v138.ae",
+    "en": "After Effects",
+    "zh": "After Effects",
+    "ja": "After Effects",
+    "ko": "After Effects",
+    "ru": "After Effects",
+    "vi": "After Effects"
+  },
+  {
+    "id": "v138.resolve",
+    "en": "DaVinci Resolve",
+    "zh": "DaVinci Resolve",
+    "ja": "DaVinci Resolve",
+    "ko": "DaVinci Resolve",
+    "ru": "DaVinci Resolve",
+    "vi": "DaVinci Resolve"
+  },
+  {
+    "id": "v138.file",
+    "en": "Free project file",
+    "zh": "免費專案檔",
+    "ja": "無料プロジェクトファイル",
+    "ko": "무료 프로젝트 파일",
+    "ru": "Бесплатный файл проекта",
+    "vi": "Tệp dự án miễn phí"
+  },
+  {
+    "id": "v138.notFound",
+    "en": "Page not found",
+    "zh": "找不到這個頁面",
+    "ja": "ページが見つかりません",
+    "ko": "페이지를 찾을 수 없습니다",
+    "ru": "Страница не найдена",
+    "vi": "Không tìm thấy trang"
+  }
+]

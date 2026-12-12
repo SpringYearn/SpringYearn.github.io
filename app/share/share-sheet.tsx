@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../page-motion";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Check, Copy, Download, Mail, Play, Share2 } from "lucide-react";
 import { Localized } from "../localized";

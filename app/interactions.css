@@ -10,7 +10,7 @@
   color: var(--action-ink);
 }
 :is(button, summary, [role="button"], [role="option"], [role="menuitemradio"], .text-link, .item-share-button, .item-details-cta,
-    .pf-download-link, .resource-choice, .resource-section-links a, .editorial-mail-links a, .editorial-socials a,
+    .pf-download-link, .resource-choice, .resource-tab, .legacy-index-panel a, .editorial-mail-links a, .editorial-socials a,
     .desktop-nav a, .header-extra-tools > a, .mobile-nav-links a, .site-footer a):not(:disabled, [aria-disabled="true"]) {
   --control-line: 0%;
   border-radius: 0;
@@ -50,7 +50,7 @@
 }
 /* Keep photos, brush swatches and unboxed navigation clear of the control fill. */
 body :is(.feature-preview, .resource-choice, .desktop-nav a, .header-extra-tools > a,
-  .editorial-mail-links a, .site-footer a, .text-link, .for-never-trigger, .site-status > button) {
+  .editorial-mail-links a, .site-footer a, .text-link, .item-details-cta, .legacy-index-panel a, .for-never-trigger, .site-status > button) {
   --control-surface: transparent;
 }
 body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true"]) {
@@ -60,20 +60,15 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
 :is(.resource-choice, .work-detail-link):is(:hover, :focus-visible) {
   color: var(--accent-text);
 }
-.resource-choice[aria-current="page"] .resource-choice-arrow,
-.resource-choice:is(:hover, :focus-visible) .resource-choice-arrow {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--action-ink);
-}
 .language-chevron { transition: transform 180ms ease; }
 :is(.header-language-switch, .mobile-language-switch)[data-state="open"] .language-chevron { transform: rotate(180deg); }
-.language-menu { border-top: 2px solid var(--accent); }
 .lab-download-dialog input:focus-visible { outline-color: var(--accent); }
-.item-preview-link:is(:hover, :focus-visible) .item-preview-play {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--action-ink);
+:is(.desktop-nav, .header-extra-tools) a[aria-current="page"] { color: var(--accent-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .text-link svg, .share-buttons svg, .item-share-button svg { transition: translate 220ms ease; }
+  .text-link:is(:hover, :focus-visible) .lucide-arrow-up-right { translate: 2px -2px; }
+  .text-link:is(:hover, :focus-visible) .lucide-arrow-left { translate: -3px 0; }
+  .item-share-button:is(:hover, :focus-visible) svg { translate: 0 -2px; }
 }
 [data-reveal-text] { display: inline-block; max-width: 100%; }
 

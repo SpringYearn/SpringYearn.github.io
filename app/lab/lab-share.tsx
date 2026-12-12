@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../page-motion";
 import { Share2 } from "lucide-react";
 import { Localized } from "../localized";
 

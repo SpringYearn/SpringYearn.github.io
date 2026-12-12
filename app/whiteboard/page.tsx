@@ -2,7 +2,7 @@
 import { Localized } from "../localized";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import Link from "next/link";
+import Link from "../page-motion";
 import { ArrowLeft, ArrowUpRight, Eraser, Hand, Leaf, Pencil, RefreshCw, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { SiteHeader } from "../header-controls";
 import { SiteStatus } from "../site-status";
@@ -216,9 +216,11 @@ export default function WhiteboardPage() {
         <button type="button" onClick={()=>{setTool("pen");setPanning(false);}} aria-pressed={tool==="pen"&&!panning}><Pencil aria-hidden="true"/>{zh?"畫筆":"Pen"}</button><button type="button" onClick={()=>{setTool("eraser");setPanning(false);}} aria-pressed={tool==="eraser"&&!panning}><Eraser aria-hidden="true"/>{zh?"橡皮擦":"Eraser"}</button><button type="button" onClick={undo} disabled={!undoId||status!=="ready"||interacting} aria-label={zh?"返回上一步":"Undo last action"} title={zh?"復原上一步（Ctrl+Z / ⌘Z）":"Undo (Ctrl+Z / ⌘Z)"}><RotateCcw aria-hidden="true"/>{zh?"復原":"Undo"}</button>
       </div><div className="board-colors" aria-label={zh?"畫筆顏色":"Pen colors"}>{colors.map(c=><button key={c} type="button" style={{background:c}} disabled={tool==="eraser"||panning} onClick={()=>setColor(c)} aria-label={`${zh?"顏色":"Color"} ${c}`} aria-pressed={color===c}/>)}</div><label className="board-custom-color">{zh?"自選色":"Custom"}<input type="color" value={color} disabled={tool==="eraser"||panning} onChange={e=>setColor(e.target.value)}/></label><label className="board-width">{tool==="eraser"?(zh?"擦除範圍":"Eraser size"):(zh?"筆寬":"Width")}<input type="range" disabled={panning} min="1" max={tool==="eraser"?48:6} step="1" value={tool==="eraser"?eraserWidth:width} onChange={e=>(tool==="eraser"?setEraserWidth:setWidth)(Number(e.target.value))}/><span className="mono-label">{tool==="eraser"?eraserWidth:width} px</span></label></div>
       <div className="board-frame"><span className="board-corner board-corner-tl" aria-hidden="true"/><span className="board-corner board-corner-tr" aria-hidden="true"/><span className="board-corner board-corner-bl" aria-hidden="true"/><span className="board-corner board-corner-br" aria-hidden="true"/><div className="board-frame-top mono-label"><div className="board-view-controls" aria-label={zh?"畫布檢視控制":"Canvas view controls"}>
-          <button type="button" onClick={()=>zoomTo(scaleRef.current-.25)} disabled={scale<=.5||interacting} aria-label={zh?"縮小畫布":"Zoom out"}><ZoomOut aria-hidden="true"/></button>
-          <label className="board-zoom-slider"><span className="sr-only">{zh?"畫布縮放":"Canvas zoom"}</span><input type="range" min="50" max="400" step="25" value={Math.round(scale*100)} disabled={interacting} onChange={e=>zoomTo(Number(e.target.value)/100)}/></label><output>{Math.round(scale*100)}%</output>
-          <button type="button" onClick={()=>zoomTo(scaleRef.current+.25)} disabled={scale>=4||interacting} aria-label={zh?"放大畫布":"Zoom in"}><ZoomIn aria-hidden="true"/></button>
+          <div className="board-zoom-controls">
+            <button type="button" onClick={()=>zoomTo(scaleRef.current-.25)} disabled={scale<=.5||interacting} aria-label={zh?"縮小畫布":"Zoom out"}><ZoomOut aria-hidden="true"/></button>
+            <label className="board-zoom-slider"><span className="sr-only">{zh?"畫布縮放":"Canvas zoom"}</span><input type="range" min="50" max="400" step="25" value={Math.round(scale*100)} disabled={interacting} onChange={e=>zoomTo(Number(e.target.value)/100)}/></label><output>{Math.round(scale*100)}%</output>
+            <button type="button" onClick={()=>zoomTo(scaleRef.current+.25)} disabled={scale>=4||interacting} aria-label={zh?"放大畫布":"Zoom in"}><ZoomIn aria-hidden="true"/></button>
+          </div>
           <button type="button" className="board-fit" onClick={fit} disabled={interacting}>{zh?"全覽":"Fit view"}</button>
           <button type="button" className="board-pan-toggle" onClick={()=>setPanning(v=>!v)} disabled={interacting} aria-pressed={panning} title={zh?"放大後，開啟拖曳模式移動畫布":"Zoom in, then use drag mode to move the canvas"}><Hand aria-hidden="true"/><span>{zh?"拖曳":"Drag"}</span></button>
         </div></div>

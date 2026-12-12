@@ -94,6 +94,8 @@ export const projects: Project[] = [
     art: "video",
     href: "https://www.instagram.com/reel/C9IPaARgqkf/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
     thumbnail: "/works/bullet-collision.mp4",
+    poster: "/works/bullet-collision.webp",
+    fit: "contain",
     mediaType: "video",
   },
   {
@@ -220,6 +222,7 @@ export const projects: Project[] = [
     art: "video",
     href: "/works/pudding-motion-study.mp4",
     thumbnail: "/works/pudding-motion-study.mp4",
+    poster: "/works/pudding-motion-study.webp",
     mediaType: "video",
   },
   {

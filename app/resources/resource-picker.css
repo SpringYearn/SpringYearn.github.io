@@ -25,37 +25,20 @@
 .resource-choice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.65rem, 1.5vw, 1.35rem);
-}
-.resource-picker[data-expanded="true"] .resource-choice-grid { gap: clamp(1.125rem, 2.4vw, 2.5rem); }
-.resource-picker[data-expanded="true"] .resource-choice { border: 0; background-color: transparent; }
-.resource-picker[data-expanded="true"] .resource-choice-info { padding-inline: 0; }
-.resource-picker[data-expanded="true"] .resource-choice-arrow { border-color: transparent; color: var(--accent-text); }
-.resource-picker[data-expanded="true"] .resource-choice:is(:hover,:focus-visible) .resource-choice-arrow {
-  background: transparent;
-  transform: translate(2px, 2px);
+  gap: clamp(1.125rem, 2.4vw, 2.5rem);
 }
 
 .resource-choice {
-  --choice-surface: var(--bg-surface);
-  --choice-text: var(--fg);
-  --choice-edge: var(--border);
   --choice-art: var(--bg-elevated);
   --choice-line: var(--fg-muted);
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
-  border: 1px solid var(--choice-edge);
-  background-color: var(--choice-surface);
-  color: var(--choice-text);
-}
-
-.resource-choice:is(:hover, :focus-visible, [aria-current="page"]) {
-  --choice-edge: var(--border-strong);
+  color: var(--fg);
 }
 
 .resource-choice:focus-visible {
-  outline: 2px solid var(--spring-ink);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -195,7 +178,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(.4rem, 1.4vw, 1rem);
   align-items: center;
-  padding: clamp(1.1rem, 2.7vw, 2.4rem);
+  padding-block: clamp(1.1rem, 2.7vw, 2.4rem);
 }
 
 .resource-choice-title {
@@ -212,75 +195,51 @@
 .resource-choice-description {
   font-size: clamp(.78rem, 1.2vw, 1rem);
   line-height: 1.5;
-  opacity: .86;
+  color: var(--fg-muted);
 }
-
-.resource-choice-icon { display: none; }
 
 .resource-choice-arrow {
   display: grid;
   place-items: center;
   width: clamp(2.4rem, 4.8vw, 4rem);
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, currentColor 46%, transparent);
+  color: var(--accent-text);
 }
 
 .resource-choice-arrow svg { width: 52%; height: 52%; }
 
-.resource-picker[data-expanded="false"] {
+/* The same category switcher appears on the resource hub and both direct URLs. */
+.resource-tabs {
+  display: flex;
+  gap: clamp(1.25rem, 3.5vw, 3.25rem);
   padding-block: clamp(1rem, 2.8vw, 2rem) 0;
+  overflow-anchor: none;
 }
-
-.resource-picker[data-expanded="false"] .resource-choice-art,
-.resource-picker[data-expanded="false"] .resource-choice-description {
-  grid-template-rows: 0fr;
-  opacity: 0;
+.resource-tab {
+  --control-surface: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: .62rem;
+  min-width: 0;
+  min-height: 44px;
+  padding-block: .7rem;
+  font: 560 clamp(.875rem, 1.35vw, 1.1rem)/1.3 var(--body-type);
+  color: var(--fg-muted);
 }
+.resource-tab svg { width: 1.12em; height: 1.12em; stroke-width: 1.75; }
+.resource-tab[aria-current] svg { color: var(--accent-text); }
+.resource-tab span { overflow-wrap: anywhere; text-wrap: balance; }
 
-.resource-picker[data-expanded="false"] .resource-choice-info {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  min-height: 3.4rem;
-  padding: .58rem clamp(.65rem, 1.6vw, 1.25rem);
-}
-
-.resource-picker[data-expanded="false"] .resource-choice:not([aria-current="page"]) {
-  --choice-surface: var(--surface);
-  --choice-text: var(--muted-foreground);
-  --choice-edge: var(--divider);
-}
-
-.resource-picker[data-expanded="false"] .resource-choice-title {
-  font-family: var(--body-type);
-  margin-bottom: 0;
-  font-size: clamp(.82rem, 1.6vw, 1.08rem);
-  font-weight: 560;
-  letter-spacing: -.015em;
-  line-height: 1.15;
-}
-
-.resource-picker[data-expanded="false"] .resource-choice-icon { display: block; width: 1.1rem; height: 1.1rem; }
-.resource-picker[data-expanded="false"] .resource-choice-arrow { width: 1.8rem; }
-
-.resources-page :is(.pf-hero, .lab-hero) { padding-top: clamp(2rem, 5.25vw, 4.7rem); }
-.resources-page :is(.pf-hero, .lab-hero) h1 { margin-top: 0; }
-
+.resource-tabs + :is(.pf-hero, .lab-hero) { padding-top: clamp(2rem, 5.25vw, 4.7rem); }
 @media (max-width: 620px) {
   .resource-picker { --resource-art-height: clamp(5.9rem, 26vw, 8.6rem); }
   .resource-choice-grid { grid-template-columns: 1fr; }
-  .resource-picker[data-expanded="false"] .resource-choice-info { gap: .42rem; }
-  .resource-picker[data-expanded="false"] .resource-choice-arrow { width: 1.35rem; }
-  .resource-picker[data-expanded="false"] .resource-choice-icon { width: .95rem; height: .95rem; }
+  .resource-tabs { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+  .resource-tab { gap: .45rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .resource-picker[data-animate="true"] { transition: padding 430ms var(--resource-ease); }
-  .resource-picker[data-animate="true"] :is(.resource-choice-art, .resource-choice-description) {
-    transition: grid-template-rows 430ms var(--resource-ease), opacity 240ms ease;
-  }
-  .resource-picker[data-animate="true"] .resource-choice-info { transition: padding 430ms var(--resource-ease); }
-  .resource-picker[data-animate="true"] .resource-choice-title { transition: font-size 430ms var(--resource-ease), margin 430ms var(--resource-ease); }
-  .resource-picker[data-animate="true"] .resource-choice-arrow { transition: width 430ms var(--resource-ease), transform 240ms var(--resource-ease); }
-  .resource-choice { transition: background 240ms ease, color 240ms ease, border-color 240ms ease; }
+  .resource-choice-arrow { transition: transform 240ms var(--resource-ease); }
   .resource-edit-playhead { transition: transform 650ms var(--resource-ease); }
   .resource-node { transition: background 260ms ease, transform 400ms var(--resource-ease); }
   .resource-node-mix { transition-delay: 60ms; }
@@ -288,5 +247,5 @@
   .resource-node-branch { transition-delay: 85ms; }
   .resource-choice:is(:hover,:focus-visible) .resource-edit-playhead { transform: translateX(39%); }
   .resource-choice:is(:hover,:focus-visible) .resource-node { background: var(--bg-surface); transform: translateY(-2px); }
-  .resource-choice:not([aria-current="page"]):is(:hover,:focus-visible) .resource-choice-arrow { transform: translate(2px, 2px); }
+  .resource-choice:is(:hover,:focus-visible) .resource-choice-arrow { transform: translate(2px, 2px); }
 }

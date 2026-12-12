@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { LabContent } from "../lab/lab-content";
 import { ProjectFilesContent } from "../project-files/project-files-content";
 import { ResourceFrame } from "./resource-frame";
+import { switchSection } from "../page-motion";
+import { ResourceSections } from "./resource-sections";
 import { ResourcePicker } from "./resource-picker";
 import { resourceSectionFor, type ResourceSection } from "./resource-route";
 
 export default function ResourcesPage() {
   const [section, setSection] = useState<ResourceSection | null>(null);
-  const [animate, setAnimate] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sync = () => {
-      setAnimate(false);
       setSection(resourceSectionFor(new URL(window.location.href)));
     };
     sync();
@@ -21,14 +21,15 @@ export default function ResourcesPage() {
     return () => { window.removeEventListener("hashchange", sync); window.removeEventListener("popstate", sync); };
   }, []);
   const select = (next: ResourceSection | null) => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (next === section) return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete("project");
-    url.hash = next ?? "";
-    window.history.pushState(window.history.state, "", url);
-    setAnimate(true);
-    setSection(next);
+    if (next === section) return window.scrollTo({ top: 0 });
+    switchSection(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const url = new URL(window.location.href);
+      url.searchParams.delete("project");
+      url.hash = next ?? "";
+      window.history.pushState(window.history.state, "", url);
+      setSection(next);
+    });
   };
   useEffect(() => {
     const hash = window.location.hash.toLowerCase();
@@ -38,7 +39,7 @@ export default function ResourcesPage() {
   }, [section]);
 
   return <ResourceFrame section={section} onBrowseResources={() => select(null)}>
-    <ResourcePicker active={section} animate={animate} onSelect={select} />
+    {section ? <ResourceSections active={section} onSelect={select} /> : <ResourcePicker onSelect={select} />}
     {section === "lab" && <LabContent />}
     {section === "project-files" && <ProjectFilesContent />}
   </ResourceFrame>;

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../page-motion";
 import { ArrowUpRight, Check, LoaderCircle, MailPlus, Plus, RotateCcw } from "lucide-react";
 import { Localized } from "../localized";
 import { useSiteLanguage } from "../site-language";

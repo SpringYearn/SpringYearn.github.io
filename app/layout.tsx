@@ -3,10 +3,12 @@ import { ThemeProvider } from "next-themes";
 import { SiteLanguageProvider } from "./site-language";
 import { SiteCursor } from "./site-cursor";
 import { ScrollPanels } from "./scroll-panels";
+import { PageMotion } from "./page-motion";
 import { SmoothScroll } from "./smooth-scroll";
 import "./globals.css";
 import "./editorial.css";
 import "./interactions.css";
+import "./page-motion.css";
 
 const siteOrigin =
   process.env.GITHUB_PAGES === "1"
@@ -23,7 +25,7 @@ const shareCover = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "SpringYearn. I make images move, and sometimes stay still.",
+  alt: "SpringYearn — Visual Artist & Editor // Taiwan.",
 };
 
 export const metadata: Metadata = {
@@ -58,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -71,6 +73,7 @@ export default function RootLayout({
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}
           storageKey="springyearn:theme" themes={["dark", "light"]}>
           <SiteLanguageProvider>
+            <PageMotion />
             <SiteCursor />
             <SmoothScroll />
             <ScrollPanels />

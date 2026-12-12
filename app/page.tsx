@@ -2,7 +2,7 @@
 import { Localized } from "./localized";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "./page-motion";
 import { ArrowRight, ArrowUpRight, Copy } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SiteHeader } from "./header-controls";

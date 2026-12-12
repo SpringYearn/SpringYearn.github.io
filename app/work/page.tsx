@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link, { useListingOption } from "../page-motion";
 import { ArrowDown, ArrowUp, ArrowUpRight, ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Localized } from "../localized";
@@ -82,10 +82,10 @@ function ArchiveMedia({ project }: { project: Project }) {
 
 export default function WorkArchive() {
   const { language, locale } = useSiteLanguage();
-  const [filter, setFilter] = useState<Category>("all");
+  const [filter, setFilter] = useListingOption<Category>("category", "all");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [sortKey, setSortKey] = useState<WorkSortKey>("updated");
-  const [sortDirection, setSortDirection] = useState<WorkSortDirection>("desc");
+  const [sortKey, setSortKey] = useListingOption<WorkSortKey>("workSort", "updated");
+  const [sortDirection, setSortDirection] = useListingOption<WorkSortDirection>("workDirection", "desc");
   const t = copy[language];
   const filteredProjects = useMemo(
     () => sortWorkProjects(projects.filter(project => filter === "all" || project.category === filter), projectDates, sortKey, sortDirection),

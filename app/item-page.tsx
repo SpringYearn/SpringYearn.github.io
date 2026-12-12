@@ -2,7 +2,7 @@
 import { Localized } from "./localized";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "./page-motion";
 import { ArrowLeft, ArrowUpRight, Download, Play, Expand } from "lucide-react";
 import { SiteHeader } from "./header-controls";
 import { SiteStatus } from "./site-status";
@@ -26,8 +26,6 @@ export function ItemPage(props: Props) {
   const { project, kind } = props;
   const title = kind === "work" ? projectTitle(props.project, locale) : project.title;
   const indexPath = kind === "work" ? `/work/#work-${project.id}` : `/resources/#${project.id}`;
-  // A full navigation keeps the resource fragment intact when returning to a cached index.
-  const IndexLink = kind === "work" ? Link : "a";
   useEffect(() => {
     const root = document.documentElement;
     const scroll = () => { const max = root.scrollHeight - innerHeight; setProgress(max > 0 ? scrollY / max : 0); };
@@ -51,7 +49,7 @@ export function ItemPage(props: Props) {
     <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" /><div className="grain" aria-hidden="true" />
     <SiteHeader active={kind === "work" ? "work" : "resources"} />
     <section className="section-block item-hero">
-      <IndexLink className="text-link" href={indexPath}><ArrowLeft aria-hidden="true" />{kind === "work" ? (chinese ? "返回作品集" : "Back to work archive") : (chinese ? "返回專案檔" : "Back to project files")}</IndexLink>
+      <Link className="text-link" href={indexPath}><ArrowLeft aria-hidden="true" />{kind === "work" ? (chinese ? "返回作品集" : "Back to work archive") : (chinese ? "返回專案檔" : "Back to project files")}</Link>
       <div className="item-title-row">
         <h1>{title}</h1>
         <ItemShare path={itemPath(kind, project.id)} title={title} />

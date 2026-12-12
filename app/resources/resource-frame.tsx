@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "../page-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ForNever } from "../for-never";
 import { SiteHeader } from "../header-controls";

@@ -2,7 +2,7 @@
 import { Localized } from "../localized";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "../page-motion";
 import { ArrowUpRight, LockKeyhole, X } from "lucide-react";
 import type { LabExperiment } from "../lab-data";
 import builds from "./builds.json";

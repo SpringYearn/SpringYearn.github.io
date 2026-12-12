@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "../page-motion";
 import { ArrowRight } from "lucide-react";
 import { Localized } from "../localized";
 import { projects, projectTitle } from "../portfolio-data";

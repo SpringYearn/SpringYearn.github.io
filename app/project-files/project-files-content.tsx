@@ -1,8 +1,8 @@
 "use client";
 import { Localized } from "../localized";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
+import Link from "../page-motion";
 import { ArrowUpRight, Download, ArrowRight } from "lucide-react";
 import { useSiteLanguage } from "../site-language";
 import { projectFiles } from "./files";
@@ -54,8 +54,8 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
     setSoftware(next);
     window.history.replaceState(window.history.state, "", `#${next}`);
   };
-  useEffect(() => {
-    let scrollFrame = 0;
+  const pendingTarget = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
     const followHash = () => {
       let id: string;
       try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
@@ -64,18 +64,27 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
       if (!next) return;
       setSoftware(next);
       document.querySelectorAll<HTMLVideoElement>(".pf-preview-video").forEach(video => video.pause());
-      cancelAnimationFrame(scrollFrame);
-      scrollFrame = requestAnimationFrame(() => document.getElementById(file?.id ?? next)?.scrollIntoView({ block: "start" }));
+      const target = document.getElementById(file?.id ?? next);
+      // Wait for React to show a hidden category, then align before the new page is captured.
+      pendingTarget.current = target?.closest("[hidden]") ? target : null;
+      if (!pendingTarget.current) target?.scrollIntoView({ block: "start", behavior: "instant" });
     };
-    const initial = requestAnimationFrame(followHash);
+    followHash();
     window.addEventListener("hashchange", followHash);
-    return () => { cancelAnimationFrame(initial); cancelAnimationFrame(scrollFrame); window.removeEventListener("hashchange", followHash); };
+    return () => window.removeEventListener("hashchange", followHash);
   }, []);
+  useLayoutEffect(() => {
+    const target = pendingTarget.current;
+    if (target && !target.closest("[hidden]")) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      pendingTarget.current = null;
+    }
+  }, [software]);
 
   return <Localized>
     <>
+      {showResourceSections && <ResourceSections active="project-files" />}
       <section className="section-block pf-hero" aria-labelledby="pf-title">
-        {showResourceSections && <ResourceSections active="project-files" language={language} />}
         <div className="pf-hero-grid">
           <div><h1 id="pf-title">{t.title}</h1></div>
           <div className="pf-timeline-mark" aria-hidden="true"><div className="pf-timeline-tracks"><i /><i /><i /><i /><span /></div></div>
