@@ -1,10 +1,9 @@
 "use client";
 import { Localized } from "./localized";
 
-import { useEffect, useState } from "react";
+import { ScrollProgress } from "./scroll-progress";
 import Link from "./page-motion";
 import { ArrowLeft, ArrowUpRight, Download, Play, Expand } from "lucide-react";
-import { SiteHeader } from "./header-controls";
 import { SiteStatus } from "./site-status";
 import { ItemShare } from "./item-share";
 import { useSiteLanguage } from "./site-language";
@@ -21,17 +20,10 @@ function quietPreview(video: HTMLVideoElement | null) { if (video) video.volume 
 
 export function ItemPage(props: Props) {
   const { language, locale } = useSiteLanguage();
-  const [progress, setProgress] = useState(0);
   const chinese = language === "zh";
   const { project, kind } = props;
   const title = kind === "work" ? projectTitle(props.project, locale) : project.title;
   const indexPath = kind === "work" ? `/work/#work-${project.id}` : `/resources/#${project.id}`;
-  useEffect(() => {
-    const root = document.documentElement;
-    const scroll = () => { const max = root.scrollHeight - innerHeight; setProgress(max > 0 ? scrollY / max : 0); };
-    window.addEventListener("scroll", scroll, { passive: true }); scroll();
-    return () => window.removeEventListener("scroll", scroll);
-  }, []);
   const preview = props.kind === "work" ? props.project.thumbnail : "youtubeId" in props.project.preview ? `https://i.ytimg.com/vi/${props.project.preview.youtubeId}/hqdefault.jpg` : props.project.preview.poster;
   const video = props.kind === "work" ? props.project.mediaType === "video" ? props.project.thumbnail : null : "video" in props.project.preview ? props.project.preview.video : null;
   const poster = props.kind === "work" ? props.project.poster : preview;
@@ -46,8 +38,7 @@ export function ItemPage(props: Props) {
   const story = props.kind === "work" ? workStories[props.project.id] : undefined;
   const intro = props.kind === "work" ? featuredSummaries[props.project.id]?.[locale] ?? featuredSummaries[props.project.id]?.[language] : materialLabel(props.project, language);
   return <Localized>{<main id="top" className={`site-shell item-page item-page-${kind}`}>
-    <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" /><div className="grain" aria-hidden="true" />
-    <SiteHeader active={kind === "work" ? "work" : "resources"} />
+    <ScrollProgress /><div className="grain" aria-hidden="true" />
     <section className="section-block item-hero">
       <Link className="text-link" href={indexPath}><ArrowLeft aria-hidden="true" />{kind === "work" ? (chinese ? "返回作品集" : "Back to work archive") : (chinese ? "返回專案檔" : "Back to project files")}</Link>
       <div className="item-title-row">

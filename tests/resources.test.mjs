@@ -10,7 +10,7 @@ test("resource links keep file previews, software filters and LAB deep links in 
   for (const suffix of ["#project-files", "#ae", "#davinci", "#need-2", "#ratchet", "#%E0%A4%A", "#unknown"]) {
     assert.equal(section(suffix), "project-files", suffix);
   }
-  for (const suffix of ["#lab", "#lab-01", "#LAB-10", "#lab%2D09", "?project=lab-01#lab-01", "?project=lab-09", "?project=lab-10#project-files"]) {
+  for (const suffix of ["#lab", "#lab-01", "#lab-01-notes", "#LAB-10", "#lab%2D09", "?project=lab-01#lab-01", "?project=lab-09", "?project=lab-10#project-files"]) {
     assert.equal(section(suffix), "lab", suffix);
   }
   assert.equal(section("?project=not-a-lab#project-files"), "project-files");

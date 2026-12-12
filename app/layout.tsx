@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { SiteLanguageProvider } from "./site-language";
+import { SiteHeader } from "./header-controls";
 import { SiteCursor } from "./site-cursor";
 import { ScrollPanels } from "./scroll-panels";
 import { PageMotion } from "./page-motion";
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/syne.woff2" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.fontshare.com" />
@@ -77,6 +79,7 @@ export default function RootLayout({
             <SiteCursor />
             <SmoothScroll />
             <ScrollPanels />
+            <SiteHeader />
             {children}
           </SiteLanguageProvider>
         </ThemeProvider>

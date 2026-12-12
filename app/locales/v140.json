@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v140.release",
+    "en": "Added interactive LAB previews and refined page transitions and scrolling.",
+    "zh": "新增 LAB 互動預覽，改善換頁與捲動體驗。",
+    "ja": "LAB に操作できるプレビューを追加し、ページの切り替えとスクロールを滑らかにしました。",
+    "ko": "LAB에 직접 조작할 수 있는 미리보기를 추가하고 페이지 전환과 스크롤을 더 부드럽게 다듬었어요.",
+    "ru": "В LAB появились интерактивные примеры. Переходы и прокрутка стали плавнее.",
+    "vi": "Thêm bản xem trước tương tác vào LAB, cải thiện hiệu ứng chuyển trang và cuộn trang."
+  },
+  {
+    "id": "v140.demo",
+    "en": "Interact with preview",
+    "zh": "操作效果預覽",
+    "ja": "プレビューを操作",
+    "ko": "미리보기 조작",
+    "ru": "Управление демонстрацией",
+    "vi": "Tương tác với bản xem trước"
+  },
+  {
+    "id": "v140.help",
+    "en": "Move the pointer or use the arrow keys. Press to try a variation.",
+    "zh": "移動游標或使用方向鍵調整，點按可試試不同變化。",
+    "ja": "マウスか矢印キーで操作できます。押すと別の変化を試せます。",
+    "ko": "포인터를 움직이거나 방향키를 사용하세요. 누르면 다른 효과를 볼 수 있어요.",
+    "ru": "Используйте указатель или клавиши со стрелками. Нажмите, чтобы попробовать другой вариант.",
+    "vi": "Di chuyển con trỏ hoặc dùng phím mũi tên. Nhấn để thử một biến thể khác."
+  },
+  {
+    "id": "v140.pause",
+    "en": "Pause preview",
+    "zh": "暫停預覽",
+    "ja": "プレビューを一時停止",
+    "ko": "미리보기 일시 정지",
+    "ru": "Приостановить демонстрацию",
+    "vi": "Tạm dừng xem trước"
+  },
+  {
+    "id": "v140.play",
+    "en": "Play preview",
+    "zh": "播放預覽",
+    "ja": "プレビューを再生",
+    "ko": "미리보기 재생",
+    "ru": "Запустить демонстрацию",
+    "vi": "Phát bản xem trước"
+  }
+]

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useReducedMotion } from "./use-reduced-motion";
 
 const panelSelector = "[data-reveal]";
 const textSelector = "[data-reveal-text]";
@@ -20,9 +21,9 @@ function clearEntrance(target: Element) {
 }
 
 export function ScrollPanels() {
+  const reduced = useReducedMotion();
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced || !("IntersectionObserver" in window)) return;
 
     const seen = new WeakSet<Element>();
     const visible = new Set<Element>();
@@ -51,7 +52,7 @@ export function ScrollPanels() {
         intersection.unobserve(target);
         target.classList.remove(textPending);
         const panel = isText ? target.closest(panelSelector) : target;
-        if (!down || reduced.matches || panel?.matches(":focus-within")) continue;
+        if (!down || panel?.matches(":focus-within")) continue;
         if (isText && target instanceof HTMLElement) {
           const delay = Math.max(0, nextTextStart - now);
           // During a large scroll jump, show extra labels immediately instead of keeping them hidden.
@@ -75,6 +76,8 @@ export function ScrollPanels() {
       if (!(node instanceof Element)) return [];
       return node.matches(selector) ? [node, ...node.querySelectorAll(selector)] : [...node.querySelectorAll(selector)];
     };
+    // Batch visibility reads before hiding any pending text in a newly mounted page.
+    const pending: Element[] = [];
     const observe = (target: Element) => {
       if (seen.has(target)) return;
       const bounds = target.getBoundingClientRect();
@@ -88,12 +91,17 @@ export function ScrollPanels() {
         return;
       }
       intersection.observe(target);
-      if (isText) target.classList.add(textPending);
+      if (isText) pending.push(target);
+    };
+    const markPending = () => {
+      for (const target of pending) target.classList.add(textPending);
+      pending.length = 0;
     };
     document.querySelectorAll(selector).forEach(observe);
+    markPending();
     const mutations = new MutationObserver(records => {
       for (const { addedNodes, removedNodes } of records) {
-        for (const node of addedNodes) elementsIn(node).forEach(observe);
+        for (const node of addedNodes) if (node.isConnected) elementsIn(node).forEach(observe);
         for (const node of removedNodes) {
           for (const target of elementsIn(node)) {
             if (!target.isConnected) {
@@ -104,6 +112,7 @@ export function ScrollPanels() {
           }
         }
       }
+      markPending();
     });
     mutations.observe(document.body, { childList: true, subtree: true });
     const finish = (event: AnimationEvent) => {
@@ -123,7 +132,7 @@ export function ScrollPanels() {
       document.querySelectorAll(animationClasses.map(name => "." + name).join(", "))
         .forEach(clearEntrance);
     };
-  }, []);
+  }, [reduced]);
 
   return null;
 }

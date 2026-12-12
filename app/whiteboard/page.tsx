@@ -4,7 +4,6 @@ import { Localized } from "../localized";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Link from "../page-motion";
 import { ArrowLeft, ArrowUpRight, Eraser, Hand, Leaf, Pencil, RefreshCw, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
-import { SiteHeader } from "../header-controls";
 import { SiteStatus } from "../site-status";
 import { useSiteLanguage } from "../site-language";
 import { boardFetch, getSession, paintBoard, readStored, writeStored, type BoardData, type Point, type Session, type Stroke } from "./board-client";
@@ -209,7 +208,6 @@ export default function WhiteboardPage() {
 
   const statusText=status==="loading"?(zh?"連線中":"Connecting"):status==="saving"?(zh?"儲存中":"Saving"):status==="offline"?(zh?"等待重新連線":"Waiting for connection"):(zh?"已同步":"Synced");
   return <Localized>{<main id="top" className="site-shell whiteboard-page">
-    <SiteHeader active="whiteboard" />
     <section className="section-block board-intro"><div><h1>{zh?"有空嗎？畫點什麼吧。":"Got a minute? Doodle something."}</h1></div><Leaf className="board-intro-leaf" aria-hidden="true"/></section>
     <section className="section-block board-workspace" aria-label={zh?"塗鴉板":"Shared doodle whiteboard"} data-reveal>
       <div className="board-toolbar"><div className="board-tool-group" aria-label={zh?"繪畫工具":"Drawing tools"}>

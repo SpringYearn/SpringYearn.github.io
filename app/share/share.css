@@ -110,3 +110,46 @@
   .share-origin.text-link { margin-bottom: 1.2rem; }
   .share-actions { margin-top: 1.4rem; }
 }
+
+.lab-demo, .lab-demo > svg, .lab-demo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lab-demo { position: relative; isolation: isolate; }
+/* The original artwork remains usable without Canvas or JavaScript. */
+.lab-demo:not(:has(canvas[data-ready])) > button { visibility: hidden; }
+.lab-demo canvas { opacity: 0; }
+.lab-demo canvas[data-ready] { opacity: 1; }
+.share-art .lab-demo .lab-demo-surface:enabled,
+.share-art .lab-demo .lab-demo-playback:enabled {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  color: #e3e2dd;
+  transition: color 180ms ease;
+  scale: none;
+  translate: none;
+  border: 0;
+  outline-offset: -3px;
+}
+.share-art .lab-demo .lab-demo-surface:enabled {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.share-art .lab-demo .lab-demo-playback:enabled {
+  bottom: max(0px, 8% - 22px);
+  right: max(0px, 5% - 22px);
+  width: 44px;
+  height: 44px;
+  background-color: #202122;
+}
+.lab-demo-playback svg { width: 16px; height: 16px; fill: currentColor; }
+.share-art .lab-demo .lab-demo-playback:enabled:is(:hover, :focus-visible) { color: #c2d497; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-demo canvas { transition: opacity 220ms ease-out; }
+}

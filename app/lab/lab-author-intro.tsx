@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { localizeText } from "../localization";
 import { useSiteLanguage, type Locale } from "../site-language";
 
 const authors: Record<Locale, string> = { en: "I", zh: "我", ja: "私", ko: "제가", ru: "я", vi: "tôi" };
@@ -30,7 +29,7 @@ function HandwrittenChatGPT() {
 }
 
 export function LabAuthorIntro({ text }: { text: string }) {
-  const { locale } = useSiteLanguage();
+  const { locale, translate } = useSiteLanguage();
   const paragraph = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const root = paragraph.current;
@@ -53,7 +52,7 @@ export function LabAuthorIntro({ text }: { text: string }) {
     align();
     return () => { active = false; observer.disconnect(); };
   }, [locale, text]);
-  let intro = localizeText(text, locale);
+  let intro = translate(text);
   // These translations omit the subject; make it explicit for the same visual joke.
   if (locale === "ja") intro = "私が" + intro;
   if (locale === "ko") intro = "제가 " + intro;

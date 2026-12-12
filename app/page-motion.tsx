@@ -10,6 +10,7 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const still = () => reduced() || document.visibilityState !== "visible";
 type Scene = { path: string; commit: () => void; cancel: () => void; interrupt: () => void };
 let current: Scene | undefined;
+let requestedTop: string | undefined;
 
 type ReturnView = { url: string; top: number; options: Record<string, string> };
 let returning: ReturnView | undefined;
@@ -48,9 +49,12 @@ function restoreView() {
 // since the same work can be visible in both the selection and the full archive.
 const preview = ".item-preview-visual, .item-preview video, .share-art";
 const cardArt = ".archive-entry-art, .pf-detail-preview, .pf-preview-video";
+const reelTarget = ".featured-work-card:first-child .featured-work-art";
+const labTitle = ".lab-card-link > span";
 
 function artwork(link?: HTMLAnchorElement) {
   if (!link) return null;
+  if (link.matches(".editorial-work-card")) return link.querySelector<HTMLElement>(".editorial-work-film");
   if (link.closest(".item-hero") && (link.hash || link.pathname.startsWith("/share/"))) {
     return document.querySelector<HTMLElement>(preview);
   }
@@ -59,6 +63,23 @@ function artwork(link?: HTMLAnchorElement) {
   }
   return link.querySelector<HTMLElement>(".featured-work-art, .archive-entry-art, .feature-art")
     ?? link.closest(".pf-card")?.querySelector<HTMLElement>(cardArt);
+}
+
+function mediaDestination(link: HTMLAnchorElement) {
+  if (link.matches(".editorial-work-card")) return document.querySelector<HTMLElement>(reelTarget);
+  if (link.hash) return document.getElementById(link.hash.slice(1))?.querySelector<HTMLElement>(cardArt);
+  return document.querySelector<HTMLElement>(preview);
+}
+
+function titlePair(link?: HTMLAnchorElement) {
+  if (link?.matches(".lab-card-link")) return {
+    from: link.querySelector<HTMLElement>("span"),
+    to: () => document.getElementById("resource-name"),
+  };
+  if (link?.matches(".share-origin") && link.hash.startsWith("#lab-")) return {
+    from: document.getElementById("resource-name"),
+    to: () => document.getElementById(link.hash.slice(1))?.querySelector<HTMLElement>(labTitle),
+  };
 }
 
 function visible(element?: HTMLElement | null): element is HTMLElement {
@@ -84,14 +105,17 @@ function transition(path: string, update: () => void, link?: HTMLAnchorElement) 
   const root = document.documentElement;
   const source = artwork(link);
   const match = visible(source);
+  const title = titlePair(link);
   if (match) source.dataset.routeMedia = "";
+  if (visible(title?.from)) title.from.dataset.routeTitle = "";
   const pointer = document.querySelector<HTMLElement>(".art-cursor.is-visible");
   if (pointer) {
     root.style.setProperty("--pointer-x", pointer.style.getPropertyValue("--cursor-x"));
     root.style.setProperty("--pointer-y", pointer.style.getPropertyValue("--cursor-y"));
   }
-  root.dataset.routeMotion = "";
+  root.dataset.routeMotion = link?.matches(".editorial-work-card") ? "reel" : "page";
   let target: HTMLElement | null | undefined;
+  let nextTitle: HTMLElement | null | undefined;
   let release: () => void;
   const painted = new Promise<void>(resolve => { release = resolve; });
   let timeout = 0;
@@ -102,6 +126,8 @@ function transition(path: string, update: () => void, link?: HTMLAnchorElement) 
     if (current !== scene) return;
     source?.removeAttribute("data-route-media");
     target?.removeAttribute("data-route-media");
+    title?.from?.removeAttribute("data-route-title");
+    nextTitle?.removeAttribute("data-route-title");
     root.removeAttribute("data-route-motion");
     root.style.removeProperty("--pointer-x");
     root.style.removeProperty("--pointer-y");
@@ -114,11 +140,18 @@ function transition(path: string, update: () => void, link?: HTMLAnchorElement) 
       clearTimeout(timeout);
       // Let the destination restore its hash and filters before measuring the return card.
       queueMicrotask(() => {
-        if (match && current === scene) {
-          target = link?.hash
-            ? document.getElementById(link.hash.slice(1))?.querySelector<HTMLElement>(cardArt)
-            : document.querySelector<HTMLElement>(preview);
+        if (current !== scene) return;
+        if (returning?.url === location.href) {
+          window.scrollTo({ top: returning.top, behavior: "instant" });
+          returning = undefined;
+        }
+        if (match && link) {
+          target = mediaDestination(link);
           if (visible(target)) target.dataset.routeMedia = "";
+        }
+        if (title?.from?.hasAttribute("data-route-title")) {
+          nextTitle = title.to();
+          if (visible(nextTitle)) nextTitle.dataset.routeTitle = "";
         }
         release();
       });
@@ -153,6 +186,12 @@ export function PageMotion() {
   useLayoutEffect(() => {
     if (previous.current === path) return;
     previous.current = path;
+    // With a shared header, Next can leave a new page slightly scrolled if its
+    // first element starts inside the old viewport. Preserve anchors and Back.
+    if (requestedTop === path && !location.hash && scrollY) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    requestedTop = undefined;
     if (current?.path === path) current.commit();
     else { current?.cancel(); restoreView(); }
   }, [path]);
@@ -165,13 +204,16 @@ export function PageMotion() {
     window.addEventListener("pagehide", stop, options);
     window.addEventListener("popstate", event => {
       stop();
+      requestedTop = undefined;
       const view = event.state?.portfolioView;
       returning = view?.url === location.href ? view : undefined;
-      if (route(location.pathname) === previous.current) {
-        if (previous.current === "/resources") restoreView();
-        else returning = undefined;
-      }
-    }, options);
+      const next = route(location.pathname);
+      if (next !== previous.current) {
+        // The router owns history navigation. Capture the outgoing page before it commits.
+        transition(next, () => {});
+      } else if (previous.current === "/resources") restoreView();
+      else returning = undefined;
+    }, { ...options, capture: true });
     for (const event of ["wheel", "touchmove"]) window.addEventListener(event, interrupt, options);
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", interrupt, options);
     return () => { listeners.abort(); stop(); };
@@ -191,21 +233,39 @@ export function switchSection(update: () => void) {
   }
 }
 
-export default function Link({ onNavigate, ...props }: ComponentPropsWithoutRef<typeof NextLink>) {
+export default function Link({ onNavigate, onPointerEnter, onFocus, ...props }: ComponentPropsWithoutRef<typeof NextLink>) {
   const ref = useRef<HTMLAnchorElement>(null);
   const router = useRouter();
-  return <NextLink {...props} ref={ref} onNavigate={event => {
-    // Next handles modified clicks, new tabs, external links and downloads first.
-    let cancelled = false;
-    onNavigate?.({ preventDefault() { cancelled = true; event.preventDefault(); } });
-    const link = ref.current;
-    if (cancelled || !link || link.origin !== location.origin || route(link.pathname) === route(location.pathname)) return;
-    if (!props.replace) rememberView();
-    const url = link.pathname + link.search + link.hash;
-    const navigate = () => {
-      if (props.replace) router.replace(url, { scroll: props.scroll });
-      else router.push(url, { scroll: props.scroll });
-    };
-    if (transition(route(link.pathname), navigate, link)) event.preventDefault();
-  }} />;
+  // Long lists only warm up the item under the pointer or keyboard focus.
+  const warm = (anchor: HTMLAnchorElement) => {
+    if (props.prefetch !== false || anchor.origin !== location.origin) return;
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    router.prefetch(anchor.pathname + anchor.search);
+  };
+  return <NextLink {...props} ref={ref}
+    onPointerEnter={event => {
+      onPointerEnter?.(event);
+      if (props.prefetch !== false || event.pointerType !== "mouse") return;
+      // Don't fetch each project that passes under a stationary cursor while scrolling.
+      const anchor = event.currentTarget;
+      window.setTimeout(() => {
+        if (anchor.isConnected && anchor.matches(":hover")) warm(anchor);
+      }, 85);
+    }}
+    onFocus={event => { onFocus?.(event); warm(event.currentTarget); }}
+    onNavigate={event => {
+      // Next handles modified clicks, new tabs, external links and downloads first.
+      let cancelled = false;
+      onNavigate?.({ preventDefault() { cancelled = true; event.preventDefault(); } });
+      const link = ref.current;
+      if (cancelled || !link || link.origin !== location.origin || route(link.pathname) === route(location.pathname)) return;
+      if (!props.replace) rememberView();
+      requestedTop = link.hash || props.scroll === false ? undefined : route(link.pathname);
+      const url = link.pathname + link.search + link.hash;
+      const navigate = () => {
+        if (props.replace) router.replace(url, { scroll: props.scroll });
+        else router.push(url, { scroll: props.scroll });
+      };
+      if (transition(route(link.pathname), navigate, link)) event.preventDefault();
+    }} />;
 }

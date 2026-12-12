@@ -2,31 +2,31 @@
 import { Localized } from "./localized";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "./page-motion";
+import { selectResource } from "./resources/select-resource";
 import { useTheme } from "next-themes";
 import { Dialog, DropdownMenu } from "radix-ui";
 import { ArrowUpRight, Check, ChevronDown, Globe2, Menu, Moon, Sun, X } from "lucide-react";
 import { localeNames, locales, useSiteLanguage, type Locale } from "./site-language";
 
-type SiteHeaderProps = {
-  active?: "work" | "resources" | "whiteboard";
-  onBrowseResources?: () => void;
-};
-
 const pages = [
-  { id: "work", href: "/work", en: "Work archive", zh: "作品集" },
-  { id: "resources", href: "/resources", en: "Resources", zh: "資源區" },
+  { id: "work", href: "/work/", en: "Work archive", zh: "作品集" },
+  { id: "resources", href: "/resources/", en: "Resources", zh: "資源區" },
   { id: "profile", href: "/#profile", en: "Profile", zh: "關於我" },
   { id: "contact", href: "/#contact", en: "Contact", zh: "聯絡" },
 ] as const;
 
-const whiteboard = { id: "whiteboard", href: "/whiteboard", en: "Whiteboard", zh: "塗鴉板" } as const;
+const whiteboard = { id: "whiteboard", href: "/whiteboard/", en: "Whiteboard", zh: "塗鴉板" } as const;
 const mobilePages = [{ id: "home", href: "/#top", en: "Home", zh: "首頁" } as const, ...pages, whiteboard];
 
-export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
+export function SiteHeader() {
+  const route = usePathname()?.split("/")[1] ?? "";
+  const active = ["lab", "project-files", "share"].includes(route) ? "resources" : route;
   const { language, locale, setLanguage } = useSiteLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const chinese = language === "zh";
   const languageLabel = chinese ? "選擇顯示語言" : "Choose display language";
   const themeLabel = chinese ? "淺色主題" : "Light theme";
@@ -39,7 +39,8 @@ export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
     </button>
   );
   const picker = (mobile = false) => (
-    <DropdownMenu.Root modal={false}>
+    <DropdownMenu.Root modal={false} open={mobile ? undefined : languageOpen}
+      onOpenChange={mobile ? undefined : setLanguageOpen}>
       <DropdownMenu.Trigger className={mobile ? "mobile-language-switch" : "language-switch header-language-switch"}
         aria-label={languageLabel} title={languageLabel}>
         <Globe2 aria-hidden="true" />
@@ -61,16 +62,21 @@ export function SiteHeader({ active, onBrowseResources }: SiteHeaderProps) {
     </DropdownMenu.Root>
   );
   const navLabel = chinese ? "主要導覽" : "Main navigation";
-  const browseResources = onBrowseResources ? (event: { preventDefault: () => void }) => {
+  const browseResources = route === "resources" ? (event: { preventDefault: () => void }) => {
     event.preventDefault();
-    onBrowseResources();
+    selectResource(null);
   } : undefined;
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 900px)");
-    const closeOnDesktop = () => { if (!mobile.matches) setOpen(false); };
-    mobile.addEventListener("change", closeOnDesktop);
-    return () => mobile.removeEventListener("change", closeOnDesktop);
+    // The header survives navigation, but menus belong to the page that opened them.
+    const closeMenus = () => { setOpen(false); setLanguageOpen(false); };
+    mobile.addEventListener("change", closeMenus);
+    window.addEventListener("popstate", closeMenus);
+    return () => {
+      mobile.removeEventListener("change", closeMenus);
+      window.removeEventListener("popstate", closeMenus);
+    };
   }, []);
 
   return <Localized><header className="site-header">

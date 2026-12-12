@@ -221,9 +221,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-radius: 50%;
 }
 .art-cursor.is-active .cursor-core { border-radius: 12%; transform: rotate(45deg) scale(1.18); }
+.art-cursor.is-reel .cursor-core { transform: rotate(45deg) scale(2.05); }
+.cursor-core::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  transform: rotate(-45deg);
+  clip-path: polygon(24% 47%, 64% 47%, 48% 31%, 52% 27%, 75% 50%, 52% 73%, 48% 69%, 64% 53%, 24% 53%);
+  opacity: 0;
+}
+.art-cursor.is-reel .cursor-core::after { opacity: 1; }
 .art-cursor.is-pressed .cursor-core { border-radius: 8%; transform: scale(.65); }
+.art-cursor.is-reel.is-pressed .cursor-core { transform: rotate(45deg) scale(1.55); }
+@keyframes reel-breathe {
+  0%, 100% { scale: 1; }
+  44% { scale: 1.14; }
+  68% { scale: .97; }
+  84% { scale: 1.025; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .cursor-core { transition: transform 200ms cubic-bezier(.2,.8,.25,1), border-radius 180ms ease; }
+  .cursor-core::after { transition: opacity 180ms ease; }
+  .art-cursor.is-reel:not(.is-pressed) .cursor-core {
+    transition: transform 590ms cubic-bezier(.18,1.58,.36,1), border-radius 250ms ease;
+    animation: reel-breathe 2.65s 450ms ease-in-out infinite;
+  }
   .art-cursor.is-pressed .cursor-core { transition-duration: 85ms; }
 }
 
@@ -1461,7 +1485,6 @@ html.has-art-cursor .spring-logo.is-rendered { cursor: none; }
 .pf-download-link svg { width: 16px; height: 16px; }
 .pf-download-link:focus-visible, .pf-preview-link:focus-visible, .pf-category-index button:focus-visible, .pf-gateway-link:focus-visible { outline: 2px solid var(--spring-ink); outline-offset: 4px; }
 html.has-art-cursor .pf-preview-video { cursor: auto; }
-html:has(.pf-preview-video:hover) .art-cursor { visibility: hidden; }
 @media (max-width: 800px) {
   .pf-hero-grid { grid-template-columns: 1fr; gap: 0; }
   .pf-timeline-mark { display: none; }

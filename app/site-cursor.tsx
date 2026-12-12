@@ -32,7 +32,7 @@ export function SiteCursor() {
     let dialogMark: HTMLElement | null = null;
     let point: { x: number; y: number } | null = null;
     let pressed = false;
-    const resetMark = (element: HTMLElement) => element.classList.remove("is-visible", "is-active", "is-pressed");
+    const resetMark = (element: HTMLElement) => element.classList.remove("is-visible", "is-active", "is-pressed", "is-reel");
     const release = () => {
       pressed = false;
       activeMark.classList.remove("is-pressed");
@@ -56,11 +56,11 @@ export function SiteCursor() {
       }
       activeMark.style.setProperty("--cursor-x", `${point.x}px`);
       activeMark.style.setProperty("--cursor-y", `${point.y}px`);
-      if (!activeMark.classList.contains("is-visible")) {
-        activeMark.classList.add("is-visible");
-        root.classList.add("has-art-cursor");
-      }
+      // Avoid a document-wide :has(:hover) check on every pointer crossing.
+      if (!root.classList.contains("has-art-cursor")) root.classList.add("has-art-cursor");
+      activeMark.classList.toggle("is-visible", !target?.closest(".pf-preview-video"));
       activeMark.classList.toggle("is-active", !!target?.closest(interactive));
+      activeMark.classList.toggle("is-reel", !!target?.closest(".editorial-work-card"));
       activeMark.classList.toggle("is-pressed", pressed);
     };
     const move = (event: PointerEvent) => {

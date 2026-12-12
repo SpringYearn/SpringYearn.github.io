@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import type { Language } from "./portfolio-data";
+import { localizeText } from "./localization";
 
 const storageKey = "springyearn:language";
 export const locales = ["en", "zh", "ja", "ko", "ru", "vi"] as const;
@@ -33,13 +34,15 @@ const setLanguage = (next: Locale | ((previous: Language) => Locale)) => {
   try { window.localStorage.setItem(storageKey, current); } catch { /* Navigation still retains the current preference. */ }
   publish();
 };
-const LanguageContext = createContext<{ language: Language; locale:Locale; setLanguage: typeof setLanguage } | null>(null);
+const LanguageContext = createContext<{ language: Language; locale: Locale; setLanguage: typeof setLanguage; translate: (text: string) => string } | null>(null);
 
 export function SiteLanguageProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribe, snapshot, () => "en" as const);
   const language:Language=locale==="zh"?"zh":"en";
   useEffect(() => { document.documentElement.lang = locale === "zh" ? "zh-Hant" : locale; }, [locale]);
-  return <LanguageContext.Provider value={{ language, locale, setLanguage }}>{children}</LanguageContext.Provider>;
+  // Keep the catalogue in the shared layout instead of downloading a copy for each route.
+  const value = useMemo(() => ({ language, locale, setLanguage, translate: (text: string) => localizeText(text, locale) }), [language, locale]);
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useSiteLanguage() {

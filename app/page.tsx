@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "./page-motion";
 import { ArrowRight, ArrowUpRight, Copy } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SiteHeader } from "./header-controls";
 import { useSiteLanguage } from "./site-language";
 import { SiteStatus } from "./site-status";
 import { ForNever } from "./for-never";
@@ -246,10 +245,35 @@ export default function Home() {
   const [copyResult, setCopyResult] = useState<"success" | "failed" | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timelineRef = useRef<HTMLOListElement>(null);
+  const wordmark = useRef<HTMLHeadingElement>(null);
   const t = copy[language];
   const chinese = language === "zh";
 
   useEffect(() => () => clearTimeout(copyTimer.current), []);
+
+  useEffect(() => {
+    const title = wordmark.current;
+    if (!title) return;
+    const motion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    const track = (event: PointerEvent) => {
+      if (!motion.matches || event.pointerType !== "mouse") return;
+      const x = event.clientX;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const lines = Array.from(title.children, word => word.getBoundingClientRect());
+        lines.forEach((line, i) => {
+          const distance = Math.min(line.width, Math.max(0, x - line.left));
+          (title.children[i] as HTMLElement).style.setProperty("--cut", `${distance}px`);
+        });
+      });
+    };
+    title.addEventListener("pointermove", track, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      title.removeEventListener("pointermove", track);
+    };
+  }, []);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -300,11 +324,10 @@ export default function Home() {
 
   return <Localized>
     <main id="top" className="site-shell home-page">
-      <SiteHeader />
 
       <section className="editorial-hero" aria-labelledby="hero-title">
         <p className="editorial-hero-overline mono-label">{t.heroEyebrow}</p>
-        <h1 id="hero-title" className="editorial-statement" lang="en" translate="no" data-localize="off">
+        <h1 id="hero-title" ref={wordmark} className="editorial-statement" lang="en" translate="no" data-localize="off">
           <span>SPRING</span>{" "}<span>YEARN</span>
         </h1>
       </section>

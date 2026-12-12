@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { ScrollProgress } from "../scroll-progress";
 import Link, { useListingOption } from "../page-motion";
 import { ArrowDown, ArrowUp, ArrowUpRight, ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Localized } from "../localized";
-import { SiteHeader } from "../header-controls";
 import { useSiteLanguage } from "../site-language";
 import { projects, projectTitle, type Category, type Project } from "../portfolio-data";
 import { SiteStatus } from "../site-status";
@@ -83,7 +83,6 @@ function ArchiveMedia({ project }: { project: Project }) {
 export default function WorkArchive() {
   const { language, locale } = useSiteLanguage();
   const [filter, setFilter] = useListingOption<Category>("category", "all");
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [sortKey, setSortKey] = useListingOption<WorkSortKey>("workSort", "updated");
   const [sortDirection, setSortDirection] = useListingOption<WorkSortDirection>("workDirection", "desc");
   const t = copy[language];
@@ -92,21 +91,9 @@ export default function WorkArchive() {
     [filter, sortKey, sortDirection],
   );
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const update = () => {
-      const maximum = root.scrollHeight - innerHeight;
-      setScrollProgress(maximum > 0 ? scrollY / maximum : 0);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
   return <Localized>
     <main id="top" className="site-shell work-page">
-      <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
-      <SiteHeader active="work" />
+      <ScrollProgress />
 
       <div className="section-block work-archive-heading">
         <h1 id="archive-title">{t.title}</h1>
@@ -146,7 +133,7 @@ export default function WorkArchive() {
             return (
               <article className="archive-entry" id={`work-${project.id}`} key={project.id} data-reveal
                 data-project-id={project.id} data-category={project.category} data-frame={project.frame ?? "landscape"}>
-                <Link className="work-detail-link" href={`/work/${project.id}/`} aria-label={`${title} — ${t.view}`}>
+                <Link className="work-detail-link" prefetch={false} href={`/work/${project.id}/`} aria-label={`${title} — ${t.view}`}>
                   <ArchiveMedia project={project} />
                   <div className="archive-entry-caption">
                     <div>

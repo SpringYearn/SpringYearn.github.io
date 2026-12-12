@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "radix-ui";
+import { DropdownMenu } from "radix-ui";
 import { Check, ChevronDown } from "lucide-react";
 import { Localized } from "./localized";
 
@@ -14,23 +14,23 @@ export function SortSelect<T extends string>({ id, label, description, value, op
 }) {
   return <Localized>{<div className="lab-sort-field">
     <label htmlFor={id}>{label}</label>
-    <Select.Root value={value} onValueChange={key => onChange(key as T)}>
-      <Select.Trigger className="sort-select-trigger" id={id} data-sort-key={value} title={description} aria-description={description}>
-        <Select.Value />
-        <Select.Icon><ChevronDown aria-hidden="true" /></Select.Icon>
-      </Select.Trigger>
-      <Select.Portal>
-        <Select.Content className="language-menu sort-select-menu" position="popper" sideOffset={7} align="start">
-          <Select.Viewport>
+    <DropdownMenu.Root modal={false}>
+      <DropdownMenu.Trigger className="sort-select-trigger" id={id} data-sort-key={value} title={description} aria-description={description}>
+        <span>{options[value]}</span>
+        <ChevronDown aria-hidden="true" />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content className="language-menu sort-select-menu" collisionPadding={12} loop sideOffset={7} align="start">
+          <DropdownMenu.RadioGroup value={value} onValueChange={key => onChange(key as T)}>
             {(Object.keys(options) as T[]).map(key => (
-              <Select.Item className="language-menu-option" key={key} value={key}>
-                <Select.ItemText>{options[key]}</Select.ItemText>
-                <Select.ItemIndicator><Check aria-hidden="true" /></Select.ItemIndicator>
-              </Select.Item>
+              <DropdownMenu.RadioItem className="language-menu-option" key={key} value={key}>
+                <span>{options[key]}</span>
+                <DropdownMenu.ItemIndicator><Check aria-hidden="true" /></DropdownMenu.ItemIndicator>
+              </DropdownMenu.RadioItem>
             ))}
-          </Select.Viewport>
-        </Select.Content>
-      </Select.Portal>
-    </Select.Root>
+          </DropdownMenu.RadioGroup>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   </div>}</Localized>;
 }

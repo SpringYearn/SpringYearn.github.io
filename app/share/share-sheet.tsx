@@ -82,7 +82,7 @@ export function ShareSheet({ resource, url, children }: { resource: SharedResour
   const path = lab ? "/lab/#" + resource.id + "-notes" : "/project-files/" + resource.id + "/";
   return <Localized>
     <section className="section-block resource-sheet" aria-labelledby="resource-name">
-      <Link className="text-link share-origin" href={lab ? "/lab/" : "/project-files/"}>
+      <Link className="text-link share-origin" href={lab ? `/lab/#${resource.id}` : "/project-files/"}>
         <ArrowLeft aria-hidden="true"/>{lab ? "LAB" : "Project files"}
       </Link>
       <div className="share-layout">

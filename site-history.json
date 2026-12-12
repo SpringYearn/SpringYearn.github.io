@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "The homepage reel now plays on a loop without hovering."
+      "Added interactive LAB previews and refined page transitions and scrolling."
     ],
     "zh": [
-      "首頁作品影片改為自動循環播放。"
+      "新增 LAB 互動預覽，改善換頁與捲動體驗。"
     ]
   },
   "releases": [
+    {
+      "version": "V.140",
+      "date": "2026-12-13",
+      "en": ["Added interactive LAB previews and refined page transitions and scrolling."],
+      "zh": ["新增 LAB 互動預覽，改善換頁與捲動體驗。"]
+    },
     {
       "version": "V.139",
       "date": "2026-12-12",

@@ -16,11 +16,56 @@
 .editorial-statement {
   display: grid;
   justify-items: start;
+  row-gap: .09em;
   margin: 0;
   font: 800 12.6cqi/.86 var(--display-type);
   letter-spacing: -.045em;
 }
 .editorial-statement > span:last-child { justify-self: end; }
+/* An angled edit across the two lines, in the same rhythm as the archive mark. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .editorial-statement > span {
+    --cut: 50%;
+    --shift: .09em;
+    position: relative;
+    transform-origin: left center;
+    transition: transform 450ms cubic-bezier(.2,.78,.2,1), color 220ms ease;
+  }
+  .editorial-statement > span:last-child { --shift: -.09em; transform-origin: right center; }
+  .editorial-statement:hover > span { transform: translateX(var(--shift)) scaleX(.982); }
+  .editorial-statement > span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + .2em);
+    width: .48em;
+    height: .26em;
+    background: linear-gradient(90deg, currentColor 25%, transparent 25% 37.5%, currentColor 37.5% 62.5%,
+      transparent 62.5% 75%, currentColor 75%);
+    color: var(--accent-text);
+    opacity: 0;
+    transform: translateY(-50%) skewX(-24deg) scaleX(0);
+    transition: opacity 180ms ease, transform 380ms cubic-bezier(.2,.75,.24,1);
+    transform-origin: center;
+    pointer-events: none;
+  }
+  .editorial-statement > span:last-child::after { right: calc(100% + .2em); left: auto; }
+  .editorial-statement:hover > span::after { opacity: 1; transform: translateY(-50%) skewX(-24deg) scaleX(1); }
+  @supports (background-clip: text) {
+    .editorial-statement:hover > span {
+      background-image: linear-gradient(114deg, var(--fg) calc(50% - .81em),
+        var(--accent-text) calc(50% - .81em) calc(50% - .69em), var(--fg) calc(50% - .69em) calc(50% - .60em),
+        var(--accent-text) calc(50% - .60em) calc(50% - .37em), var(--fg) calc(50% - .37em) calc(50% - .28em),
+        var(--accent-text) calc(50% - .28em) calc(50% + .65em), var(--fg) calc(50% + .65em));
+      background-size: 200% 100%;
+      background-position: calc(100% + var(--cut)) center;
+      background-repeat: no-repeat;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+@media (forced-colors: active) { .editorial-statement:hover > span { color: CanvasText; } }
 .editorial-band { margin-top: var(--section-space); scroll-margin-top: 90px; }
 .editorial-works { margin-top: 0; }
 .editorial-work-card { display: block; }

@@ -41,3 +41,52 @@ test("direct and hub resource links have consistent destinations", () => {
   assert.match(read("404.html"), /id="missing-title"/);
   assert.match(read("404.html"), /href="\/"/);
 });
+
+test("one shared header follows every page, including direct LAB and project links", () => {
+  for (const [path, section] of [
+    ["", null], ["work/", "work"], ["work/02/", "work"], ["whiteboard/", "whiteboard"],
+    ["resources/", "resources"], ["lab/", "resources"], ["project-files/", "resources"],
+    ["project-files/need-2/", "resources"], ["share/lab/lab-01/", "resources"],
+  ]) {
+    const html = read(path + "index.html");
+    assert.equal((html.match(/<header class="site-header"/g) ?? []).length, 1, path);
+    const nav = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(nav, path);
+    const active = [...nav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
+    if (section) {
+      assert.equal(active.length, 1, path);
+      assert.ok(active[0][0].includes('href="/' + section + '/"'), path);
+    } else assert.equal(active.length, 0, path);
+  }
+});
+
+test("each LAB card has a direct detail link and separate note and download controls", () => {
+  const cards = [...read("lab/index.html").matchAll(/<article class="lab-card"[^>]*>[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length, labExperiments.length);
+  for (const project of labExperiments) {
+    const id = project.id.toLowerCase();
+    const card = cards.find(([html]) => html.includes('id="' + id + '"'))?.[0];
+    assert.ok(card);
+    const link = card.match(/<a\b[^>]*class="lab-card-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(link?.includes('href="/share/lab/' + id + '/"'), id);
+    assert.doesNotMatch(link, /<(?:details|summary|button|dialog)\b/);
+    const page = read("share/lab/" + id + "/index.html");
+    assert.ok(page.includes('data-demo="' + project.id + '"'));
+    assert.match(page, /class="lab-demo-surface"[^>]*><canvas/);
+    assert.match(page, /class="lab-demo-playback"/);
+    assert.ok(page.includes('href="/lab/#' + id + '"'));
+    assert.ok(page.includes('href="/lab/#' + id + '-notes"'));
+  }
+  assert.doesNotMatch(read("share/project-files/500lbs/index.html"), /class="lab-demo"/);
+});
+
+test("sorting never captures the document's scroll container", () => {
+  const source = readFileSync(new URL("../app/sort-select.tsx", import.meta.url), "utf8");
+  assert.match(source, /DropdownMenu\.Root modal=\{false\}/);
+  for (const id of ["lab", "work"]) {
+    const html = read(id + "/index.html");
+    const trigger = html.match(/<button\b[^>]*class="sort-select-trigger"[^>]*>/)?.[0];
+    assert.ok(trigger?.includes('aria-haspopup="menu"'), id);
+    assert.ok(trigger.includes('data-sort-key="updated"'), id);
+  }
+});

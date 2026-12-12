@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { siteOrigin } from "../../../share-data";
 import { ResourceFrame } from "../../../resources/resource-frame";
 import { resourceParams, sharedResource } from "../../resources";
+import { LabDemo } from "../../lab-demo";
 import { LabArtwork } from "../../lab-artwork";
 import { ShareSheet } from "../../share-sheet";
 import "../../share.css";
@@ -37,7 +38,7 @@ export default async function SharedResourcePage({ params }: Props) {
   const { resource, url } = await resolveResource(params);
   return <ResourceFrame section={resource.kind}>
     <ShareSheet resource={resource} url={url}>
-      {resource.kind === "lab" && <LabArtwork id={resource.code} />}
+      {resource.kind === "lab" && <LabDemo id={resource.code}><LabArtwork id={resource.code} /></LabDemo>}
     </ShareSheet>
   </ResourceFrame>;
 }

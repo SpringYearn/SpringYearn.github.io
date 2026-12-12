@@ -96,7 +96,13 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
                   </span>
                 </div>
                 <div className="lab-card-main">
-                  <h2>{experiment.title}</h2>
+                  <h2>
+                    <Link className="lab-card-link" href={`/share/lab/${experiment.id.toLowerCase()}/`}
+                      prefetch={false} aria-label={`${experiment.title} — View details`}>
+                      <span data-localize="off">{experiment.title}</span>
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </h2>
                   <p data-localize="off">{shortDescriptions[experiment.id]?.[locale] ?? experiment.type}</p>
                 </div>
                 <details className="lab-checkpoint" id={experiment.id.toLowerCase() + "-notes"}>
