@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { flushSync } from "react-dom";
+import { glide, type DelayedMatch } from "./late-transition";
 
 const route = (path: string) => path.replace(/\/+$/, "") || "/";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,6 +12,14 @@ const still = () => reduced() || document.visibilityState !== "visible";
 type Scene = { path: string; commit: () => void; cancel: () => void; interrupt: () => void };
 let current: Scene | undefined;
 let requestedTop: string | undefined;
+let delayed: DelayedMatch | undefined;
+let cancelGlide: (() => void) | undefined;
+
+function clearGlide() {
+  delayed = undefined;
+  cancelGlide?.();
+  cancelGlide = undefined;
+}
 
 type ReturnView = { url: string; top: number; options: Record<string, string> };
 let returning: ReturnView | undefined;
@@ -36,11 +45,16 @@ function rememberView() {
 
 function restoreView() {
   const view = returning;
+  const match = delayed;
   // A deep list can be taller than the outgoing page. Restore only after it mounts.
   requestAnimationFrame(() => {
     if (current || returning !== view) return;
     if (view?.url === location.href) window.scrollTo({ top: view.top, behavior: "instant" });
     returning = undefined;
+    if (match && match === delayed && match.path === route(location.pathname) && !still()) {
+      cancelGlide = glide(match);
+    }
+    delayed = undefined;
     enter();
   });
 }
@@ -100,12 +114,22 @@ function enter() {
 
 function transition(path: string, update: () => void, link?: HTMLAnchorElement) {
   current?.cancel();
-  if (still() || typeof document.startViewTransition !== "function") return false;
+  clearGlide();
+  if (still()) return false;
 
   const root = document.documentElement;
   const source = artwork(link);
   const match = visible(source);
   const title = titlePair(link);
+  const defer = () => {
+    if (match && link && source.isConnected) {
+      delayed = { path, from: source.getBoundingClientRect(), target: () => mediaDestination(link),
+        film: link.matches(".editorial-work-card") ? source : undefined };
+    } else if (visible(title?.from)) {
+      delayed = { path, from: title.from.getBoundingClientRect(), target: title.to };
+    }
+  };
+  if (typeof document.startViewTransition !== "function") { defer(); return false; }
   if (match) source.dataset.routeMedia = "";
   if (visible(title?.from)) title.from.dataset.routeTitle = "";
   const pointer = document.querySelector<HTMLElement>(".art-cursor.is-visible");
@@ -166,7 +190,10 @@ function transition(path: string, update: () => void, link?: HTMLAnchorElement) 
       if (current !== scene) return;
       started = true;
       // Never hold a frozen frame while waiting on a slow connection.
-      timeout = window.setTimeout(scene.cancel, 450);
+      timeout = window.setTimeout(() => {
+        defer();
+        scene.cancel();
+      }, 210);
       update();
       return painted;
     });
@@ -197,10 +224,10 @@ export function PageMotion() {
   }, [path]);
 
   useLayoutEffect(() => {
-    const stop = () => current?.cancel();
+    const stop = () => { clearGlide(); current?.cancel(); };
     const listeners = new AbortController();
     const options = { signal: listeners.signal, passive: true };
-    const interrupt = () => current?.interrupt();
+    const interrupt = () => { clearGlide(); current?.interrupt(); };
     window.addEventListener("pagehide", stop, options);
     window.addEventListener("popstate", event => {
       stop();

@@ -3,6 +3,7 @@ import { Localized } from "./localized";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "./page-motion";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Copy } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useSiteLanguage } from "./site-language";
@@ -248,6 +249,15 @@ export default function Home() {
   const wordmark = useRef<HTMLHeadingElement>(null);
   const t = copy[language];
   const chinese = language === "zh";
+  const router = useRouter();
+
+  useEffect(() => {
+    // The mobile header has no visible archive link to start Next's normal prefetch.
+    if (matchMedia("(max-width: 900px)").matches &&
+        !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+      router.prefetch("/work/");
+    }
+  }, [router]);
 
   useEffect(() => () => clearTimeout(copyTimer.current), []);
 
