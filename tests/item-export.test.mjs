@@ -182,11 +182,11 @@ test("homepage sections are named by their headings and the showreel leads to th
   assert.match(card, /<h2 id="work-title"><span data-reveal-text="true">Explore Works<\/span><\/h2>/);
   const video = card.match(/<video\b[^>]*>/)?.[0];
   assert.ok(video);
-  for (const attr of ["muted", "loop", "playsinline"]) {
+  for (const attr of ["autoplay", "muted", "loop", "playsinline"]) {
     assert.match(video, new RegExp(`\\b${attr}=""`, "i"));
   }
   assert.match(video, /poster="\/works\/home-reel-poster\.webp/);
-  assert.doesNotMatch(video, /\b(?:src|autoplay)=/i, "The reel remains a still until the visitor interacts");
+  assert.doesNotMatch(video, /\bsrc=/i, "Defer the MP4 until visibility, motion and data-saving preferences are checked");
   assert.doesNotMatch(homeWorks, /href="\/work\/\d+\//);
   const resourcesLink = homeWorks.match(/<a\b[^>]*id="lab"[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.match(resourcesLink, /href="\/resources\/"/);

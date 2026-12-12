@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Unified the design across the site and added smoother page transitions."
+      "The homepage reel now plays on a loop without hovering."
     ],
     "zh": [
-      "統一全站視覺風格，加入頁面轉場動畫。"
+      "首頁作品影片改為自動循環播放。"
     ]
   },
   "releases": [
+    {
+      "version": "V.139",
+      "date": "2026-12-12",
+      "en": ["The homepage reel now plays on a loop without hovering."],
+      "zh": ["首頁作品影片改為自動循環播放。"]
+    },
     {
       "version": "V.138",
       "date": "2026-12-12",

@@ -46,10 +46,10 @@ test("all eight original records and the full checkpoint survive the new LAB pro
   assert.equal(records[12].platform, "blender");
 });
 
-test("V.138 extends V.137 without changing existing releases or date automation", () => {
-  const before = JSON.parse(execFileSync("git", ["show", "f75e4fd3f8817d373305691c7294774ca1ab8688:site-history.json"], { encoding: "utf8" }));
+test("V.139 extends V.138 without changing existing releases or date automation", () => {
+  const before = JSON.parse(execFileSync("git", ["show", "8b7baed17a4e70a287cb868c8acd6414e6fb3ef5:site-history.json"], { encoding: "utf8" }));
   const after = JSON.parse(read("site-history.json"));
-  assert.equal(after.releases[0].version, "V.138");
+  assert.equal(after.releases[0].version, "V.139");
   assert.deepEqual(after.releases.slice(1), before.releases);
   for (const key of ["initialLastUpdated", "previousReleaseCommit", "timeZone"]) {
     assert.equal(after[key], before[key]);
