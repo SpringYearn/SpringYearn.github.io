@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Letters in the homepage title stretch on hover. Page transitions are smoother and softer at the edges."
+      "Smoother page changes, especially when switching between LAB and free project files."
     ],
     "zh": [
-      "首頁標題新增逐字伸展效果，換頁更流暢，轉場邊緣也更柔和。"
+      "改善換頁與資源區頁籤切換時的卡頓。"
     ]
   },
   "releases": [
+    {
+      "version": "V.143",
+      "date": "2026-12-13",
+      "en": ["Smoother page changes, especially when switching between LAB and free project files."],
+      "zh": ["改善換頁與資源區頁籤切換時的卡頓。"]
+    },
     {
       "version": "V.142",
       "date": "2026-12-13",

@@ -14,7 +14,9 @@
     .desktop-nav a, .header-extra-tools > a, .mobile-nav-links a, .site-footer a):not(:disabled, [aria-disabled="true"]) {
   --control-line: 0%;
   border-radius: 0;
-  background-image: linear-gradient(var(--accent), var(--accent));
+  /* Form controls can already use both pseudo-elements. Reuse one solid
+     vector per palette rather than compiling a gradient on their first paint. */
+  background-image: var(--accent-rule);
   background-position: left bottom;
   background-repeat: no-repeat;
   background-size: var(--control-line) 2px;
@@ -46,6 +48,27 @@
     transition: background-size 260ms cubic-bezier(.2,.75,.25,1), background-color 180ms ease,
       border-color 180ms ease, color 180ms ease, scale 160ms ease, translate 160ms ease;
     &:active { scale: .975; translate: 0 1px; transition-duration: 80ms; }
+  }
+}
+/* The active link changes while the first frame of a new route is drawn.
+   Scale a solid rule instead of rasterizing an expanding gradient. */
+:is(.desktop-nav a, .header-extra-tools > a, .mobile-nav-links a, .resource-choice, .text-link,
+    .item-details-cta, .item-share-button, .pf-download-link):not(:disabled, [aria-disabled="true"]) {
+  position: relative;
+  background-image: none;
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+    scale: var(--control-line) 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after { transition: scale 260ms cubic-bezier(.2,.75,.25,1); }
+    &:active::after { transition-duration: 80ms; }
   }
 }
 /* Keep photos, brush swatches and unboxed navigation clear of the control fill. */

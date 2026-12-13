@@ -71,12 +71,16 @@
   gap: clamp(.2rem, .5vw, .4rem);
 }
 
+/* These marks also travel into the compact tabs. Use solid strokes so
+   the first frame doesn't have to rasterize multiple gradient patterns. */
 .resource-edit-ruler {
+  display: flex;
+  align-items: flex-end;
   height: .6rem;
   border-bottom: 1px solid currentColor;
-  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 16px) bottom / 100% 55% no-repeat;
   opacity: .7;
 }
+.resource-edit-ruler svg { display: block; overflow: hidden; }
 
 .resource-edit-track {
   display: flex;
@@ -103,8 +107,15 @@
   position: absolute;
   inset: 19% auto 13% 0;
   width: 100%;
-  background: linear-gradient(var(--accent-text), var(--accent-text)) 31% 0 / 1px 100% no-repeat;
   transform: translateX(0);
+}
+
+.resource-edit-playhead::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(31% - .31px);
+  width: 1px;
+  background: var(--accent-text);
 }
 
 .resource-edit-playhead::before {
@@ -152,9 +163,9 @@
   content: "";
   position: absolute;
   inset: 27% 14%;
-  background:
-    linear-gradient(currentColor, currentColor) top left / 62% 1px no-repeat,
-    linear-gradient(currentColor, currentColor) bottom left / 38% 1px no-repeat;
+  background: currentColor;
+  clip-path: polygon(0 0, 62% 0, 62% 1px, 0 1px,
+    0 calc(100% - 1px), 38% calc(100% - 1px), 38% 100%, 0 100%);
   opacity: .7;
 }
 

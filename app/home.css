@@ -481,7 +481,25 @@
     translate: 0 .55rem;
     transition: opacity .16s ease-out, visibility 0s .16s, translate .16s ease-in;
   }
-  .editorial-work-film video[data-playing] { animation: soft-scan 340ms cubic-bezier(.24,.72,.2,1); }
+  /* Keep the film at native size while the feather travels across it.
+     The mask drops out when the entrance finishes, leaving live playback. */
+  .reel-scan:has(video[data-playing]) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 230%;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    animation: scan-window 340ms cubic-bezier(.24,.72,.2,1);
+  }
+  .editorial-work-film .reel-scan video[data-playing] {
+    width: calc(100% / 2.3);
+    animation: scan-film 340ms cubic-bezier(.24,.72,.2,1);
+  }
+  @keyframes scan-window {
+    from { transform: translateX(calc(-130% / 2.3)); mask-image: var(--feather-across); }
+    to { transform: none; mask-image: var(--feather-across); }
+  }
+  @keyframes scan-film { from { transform: translateX(130%); } to { transform: none; } }
   .milestone-symbol { transition: color .2s ease, scale .3s ease; }
   .editorial-timeline-row:is(:hover, :focus-within) .milestone-symbol { scale: 1.18; }
   .editorial-timeline-arrow svg { transition: transform 180ms ease-out; }

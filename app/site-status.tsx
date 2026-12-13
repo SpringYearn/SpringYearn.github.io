@@ -1,7 +1,7 @@
 "use client";
 import { Localized } from "./localized";
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import history from "../site-history.json";
 import { groupReleasesByDate } from "./site-history";
@@ -40,21 +40,19 @@ const copy = {
   },
 };
 
-function RollingDigits({ value, replay, className }: { value: string; replay: number; className: string }) {
-  return <Localized>{(
+const RollingDigits = memo(function RollingDigits({ value, replay, className }: { value: string; replay: number; className: string }) {
+  return (
     <span className={`${className}${replay ? " is-decoding" : ""}`} key={replay} aria-hidden="true">
       {Array.from(value, (digit, index) => /\d/.test(digit) ? (
         <span className="status-digit" key={index} style={{ "--digit-delay": `${index * 32}ms` } as CSSProperties}>
-          <span className="status-digit-reel">
-            {[7, 3, 1, 0].map((offset) => <span key={offset}>{(Number(digit) + offset) % 10}</span>)}
-          </span>
+          {replay ? <span className="status-digit-reel">{[7, 3, 1, 0].map(offset => (Number(digit) + offset) % 10).join("\n")}</span> : digit}
         </span>
       ) : <span className="status-date-separator" key={index}>{digit}</span>)}
     </span>
-  )}</Localized>;
-}
+  );
+});
 
-export function SiteStatus({ language }: { language: "en" | "zh" }) {
+export const SiteStatus = memo(function SiteStatus({ language }: { language: "en" | "zh" }) {
   const t = copy[language];
   const root = useRef<HTMLDivElement>(null);
   const summaryTitleId = useId();
@@ -265,4 +263,4 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
       </div>
     </div>
   )}</Localized>;
-}
+});

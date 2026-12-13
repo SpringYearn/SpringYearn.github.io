@@ -3,10 +3,9 @@
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
-import { flushSync } from "react-dom";
 import { glide, type DelayedMatch } from "./late-transition";
 import { resourceMotion } from "./resources/resource-motion";
-import { MotionTrack, springIn } from "./motion-track";
+import { MotionTrack, primeFeathers, springIn } from "./motion-track";
 
 const route = (path: string) => path.replace(/\/+$/, "") || "/";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -132,21 +131,22 @@ function enter(track: MotionTrack, match?: DelayedMatch) {
 
 // Commit before the first paint, after any nested layout effects (anchors,
 // filters and resource tabs). An interrupted transition never blocks navigation.
-function arrive(path: string) {
+function arrive(path: string, top = false) {
   const trip = pending;
   const view = returning;
   cancelAnimationFrame(arrival);
   arrival = requestAnimationFrame(() => {
     if (trip !== pending || path !== route(location.pathname)) return;
     if (view?.url === location.href) window.scrollTo({ top: view.top, behavior: "instant" });
+    else if (top && !location.hash && scrollY) window.scrollTo({ top: 0, behavior: "instant" });
     returning = undefined;
     pending = undefined;
     if (!trip || trip.path !== path || still()) return;
     const track = new MotionTrack();
     active = track;
-    document.documentElement.dataset.routeMotion = trip.resource?.move ?? (trip.match?.film ? "reel" : "page");
     if (trip.resource) trip.resource.play(track);
     else enter(track, trip.match);
+    document.documentElement.dataset.routeMotion = trip.resource?.move ?? (trip.match?.film ? "reel" : "page");
     track.finish(() => { if (active === track) stop(); });
   });
 }
@@ -157,20 +157,15 @@ export function PageMotion() {
   useLayoutEffect(() => {
     if (previous.current === path) return;
     previous.current = path;
-    if (requestedTop === path && !location.hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      // Next can move keyboard focus to main after layout effects.
-      requestAnimationFrame(() => {
-        if (previous.current === path && !location.hash && scrollY && !returning) {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
-      });
-    }
+    // Let Next perform its focus/anchor work first. Only correct a leftover
+    // scroll position in the same frame in which the destination is measured.
+    const top = requestedTop === path;
     requestedTop = undefined;
-    arrive(path);
+    arrive(path, top);
   }, [path]);
 
   useLayoutEffect(() => {
+    if (!reduced()) primeFeathers();
     const listeners = new AbortController();
     const options = { signal: listeners.signal, passive: true };
     window.addEventListener("pagehide", stop, options);
@@ -194,10 +189,18 @@ export function PageMotion() {
 // Resource choices change the content without changing the Next route.
 export function switchSection(url: URL, update: () => void) {
   rememberView();
-  const path = route(location.pathname);
-  prepare(path, url);
-  flushSync(update);
-  arrive(path);
+  prepare(route(location.pathname), url);
+  // Keep the explicit selection at click priority. sectionReady starts the
+  // animation after React commits, without forcing unrelated work to flush.
+  update();
+}
+
+// Only the committed tab can provide the new layout. Do not guess when
+// React will commit, even if the user reverses direction in the meantime.
+export function sectionReady(section: string | null) {
+  if (pending?.path === "/resources" && pending.resource?.next === section) {
+    arrive(pending.path);
+  }
 }
 
 export default function Link({ onNavigate, onPointerEnter, onFocus, ...props }: ComponentPropsWithoutRef<typeof NextLink>) {

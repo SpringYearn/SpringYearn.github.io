@@ -46,6 +46,7 @@
   --bg-elevated: #2B2C2C;
   --fg-muted: #B0B0AA;
   --accent: #C2D497;
+  --accent-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath fill='%23C2D497' d='M0 0H1V1H0Z'/%3E%3C/svg%3E");
   --accent-ink: var(--bg);
   --border: rgba(var(--foreground-rgb), 0.16);
   --border-strong: rgba(var(--foreground-rgb), 0.36);
@@ -63,6 +64,7 @@
   --bg-elevated: #E4E6DD;
   --fg-muted: #595D54;
   --accent: #4E633C;
+  --accent-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath fill='%234E633C' d='M0 0H1V1H0Z'/%3E%3C/svg%3E");
   --accent-ink: rgb(var(--warm-white-rgb));
   --border: rgba(var(--foreground-rgb), 0.18);
   --border-strong: rgba(var(--foreground-rgb), 0.45);
@@ -1771,9 +1773,8 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
   transform: scaleX(0);
   transform-origin: left;
 }
-.status-digit { display: block; width: .65em; height: 1.5em; overflow: hidden; }
-.status-digit-reel { display: block; transform: translateY(-75%); }
-.status-digit-reel > span { display: block; height: 1.5em; line-height: 1.5; text-align: center; }
+.status-digit { display: block; width: .65em; height: 1.5em; overflow: hidden; line-height: 1.5; text-align: center; }
+.status-digit-reel { display: block; white-space: pre; transform: translateY(-75%); }
 .status-date-separator { width: .8em; color: var(--muted-foreground); text-align: center; }
 .is-decoding .status-digit-reel {
   animation: status-digit-roll 640ms cubic-bezier(.22,1,.36,1) both;
@@ -2441,8 +2442,12 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
 .board-width input { width: 100px; }
 .board-workspace input[type="range"] {
   appearance: none;
+  /* Keep the 36px hit area with a solid 2px centre track. */
+  box-sizing: border-box;
+  border: 0;
   height: 36px;
-  background: linear-gradient(var(--border-strong), var(--border-strong)) center / 100% 2px no-repeat;
+  padding-block: 17px;
+  background: var(--border-strong) content-box;
 }
 .board-workspace input[type="range"]::-webkit-slider-thumb {
   appearance: none;
@@ -2480,7 +2485,15 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
 .board-corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
 .board-corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
 .board-viewport { width: 100%; aspect-ratio: 16 / 9; max-height: 75vh; overflow: auto; overscroll-behavior: contain; border: 1px solid rgba(var(--spring-ink-rgb),.25); scrollbar-color: var(--spring-ink) var(--background); scrollbar-width: thin; }
-.board-sheet { position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: var(--board-paper); background-image: linear-gradient(to bottom,transparent calc(100% - 1px),rgba(60,81,71,.06) 0); background-size: 100% 4%; }
+.board-sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--board-paper);
+  /* A bottom-aligned half-stroke repeats every 4% like the original ruling. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cline x2='100%25' y1='100%25' y2='100%25' stroke='%233c5147' stroke-opacity='.06' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 100% 4%;
+}
 .board-sheet canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .board-loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; background: var(--board-paper); color: #385249; font-size: .9rem; }
 .board-loading-message { animation: board-loading-breathe 1.8s ease-in-out infinite; }

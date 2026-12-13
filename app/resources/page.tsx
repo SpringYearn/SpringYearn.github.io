@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import { sectionReady } from "../page-motion";
 import { LabContent } from "../lab/lab-content";
 import { ProjectFilesContent } from "../project-files/project-files-content";
 import { ResourceFrame } from "./resource-frame";
@@ -11,6 +12,7 @@ import { resourceSectionFor, type ResourceSection } from "./resource-route";
 
 export default function ResourcesPage() {
   const [section, setSection] = useState<ResourceSection | null>(null);
+  useLayoutEffect(() => { sectionReady(section); }, [section]);
   useLayoutEffect(() => {
     const sync = () => {
       setSection(resourceSectionFor(new URL(window.location.href)));

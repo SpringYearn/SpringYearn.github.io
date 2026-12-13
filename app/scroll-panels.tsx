@@ -26,23 +26,18 @@ export function ScrollPanels() {
     if (reduced || !("IntersectionObserver" in window)) return;
 
     const seen = new WeakSet<Element>();
-    const visible = new Set<Element>();
+    const visible = new Map<Element, DOMRectReadOnly>();
     let lastY = window.scrollY;
     let nextTextStart = 0;
     let down = false;
     const revealVisible = () => {
-      const next = window.scrollY;
-      if (next !== lastY) {
-        down = next > lastY;
-        lastY = next;
-      }
       if (!visible.size) return;
 
       const limit = window.innerHeight - bottomInset;
-      const targets = [...visible].flatMap(target => {
+      const targets = [...visible].flatMap(([target, box]) => {
         const isText = target.matches(textSelector);
         if (!target.isConnected || (!down && !isText)) return [];
-        const { top, left, bottom, height } = target.getBoundingClientRect();
+        const { top, left, bottom, height } = box;
         return height > 0 && bottom > 0 && top <= limit ? [{ target, isText, top, left }] : [];
       }).sort((a, b) => a.top - b.top || a.left - b.left);
       const now = performance.now();
@@ -63,48 +58,46 @@ export function ScrollPanels() {
         target.classList.add(isText ? textEntering : entering);
       }
     };
+    // IntersectionObserver reports the first layout of each mounted target.
+    // Reading every card in the mutation callback would flush the entire new
+    // document while React is still committing it.
+    const measured = new WeakSet<Element>();
     const intersection = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (seen.has(entry.target)) continue;
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
+      for (const { target, boundingClientRect: box, isIntersecting } of entries) {
+        if (seen.has(target) || !target.isConnected) continue;
+        if (!measured.has(target)) {
+          measured.add(target);
+          const text = target.matches(textSelector);
+          // Already readable on mount (or after Back). Don't hide and replay it.
+          if (box.height > 0 && (text ? box.top < innerHeight :
+              box.top < innerHeight / 2 || box.bottom <= innerHeight)) {
+            seen.add(target);
+            intersection.unobserve(target);
+            continue;
+          }
+          if (text && !isIntersecting) target.classList.add(textPending);
+        }
+        if (isIntersecting) visible.set(target, box);
+        else visible.delete(target);
       }
       revealVisible();
     }, { rootMargin: `0px 0px -${bottomInset}px 0px` });
 
     const elementsIn = (node: Node) => {
-      if (!(node instanceof Element)) return [];
+      if (!(node instanceof Element) || node.classList.contains("motion-surface")) return [];
       return node.matches(selector) ? [node, ...node.querySelectorAll(selector)] : [...node.querySelectorAll(selector)];
     };
-    // Batch visibility reads before hiding any pending text in a newly mounted page.
-    const pending: Element[] = [];
     const observe = (target: Element) => {
-      if (seen.has(target)) return;
-      const bounds = target.getBoundingClientRect();
-      const isText = target.matches(textSelector);
-      // Keep already-readable text visible, including on a restored scroll position.
-      const alreadyVisible = isText
-        ? bounds.top < innerHeight
-        : bounds.top < innerHeight / 2 || bounds.bottom <= innerHeight;
-      if (bounds.height > 0 && alreadyVisible) {
-        seen.add(target);
-        return;
-      }
-      intersection.observe(target);
-      if (isText) pending.push(target);
-    };
-    const markPending = () => {
-      for (const target of pending) target.classList.add(textPending);
-      pending.length = 0;
+      if (!seen.has(target)) intersection.observe(target);
     };
     document.querySelectorAll(selector).forEach(observe);
-    markPending();
     const mutations = new MutationObserver(records => {
       for (const { addedNodes, removedNodes } of records) {
         for (const node of addedNodes) if (node.isConnected) elementsIn(node).forEach(observe);
         for (const node of removedNodes) {
           for (const target of elementsIn(node)) {
             if (!target.isConnected) {
+              measured.delete(target);
               visible.delete(target);
               intersection.unobserve(target);
               clearEntrance(target);
@@ -112,7 +105,6 @@ export function ScrollPanels() {
           }
         }
       }
-      markPending();
     });
     mutations.observe(document.body, { childList: true, subtree: true });
     const finish = (event: AnimationEvent) => {
@@ -120,13 +112,20 @@ export function ScrollPanels() {
       if (event.animationName === "editorial-panel-in") event.target.classList.remove(entering);
       if (event.animationName === "editorial-panel-text") clearEntrance(event.target);
     };
-    window.addEventListener("scroll", revealVisible, { passive: true });
+    const scroll = () => {
+      const next = window.scrollY;
+      if (next === lastY) return;
+      down = next > lastY;
+      lastY = next;
+      if (down) revealVisible();
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
     document.addEventListener("animationend", finish);
     document.addEventListener("animationcancel", finish);
     return () => {
       intersection.disconnect();
       mutations.disconnect();
-      window.removeEventListener("scroll", revealVisible);
+      window.removeEventListener("scroll", scroll);
       document.removeEventListener("animationend", finish);
       document.removeEventListener("animationcancel", finish);
       document.querySelectorAll(animationClasses.map(name => "." + name).join(", "))

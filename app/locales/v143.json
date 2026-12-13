@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v143.release",
+    "en": "Smoother page changes, especially when switching between LAB and free project files.",
+    "zh": "改善換頁與資源區頁籤切換時的卡頓。",
+    "ja": "ページ移動時やリソース内のタブを切り替えたときの引っかかりを軽減しました。",
+    "ko": "페이지를 이동하거나 자료실 탭을 전환할 때 끊기는 현상을 줄였어요.",
+    "ru": "Переходы между страницами и вкладками в разделе ресурсов стали плавнее.",
+    "vi": "Chuyển trang và chuyển thẻ trong mục Tài nguyên mượt hơn."
+  }
+]

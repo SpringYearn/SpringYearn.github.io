@@ -3,6 +3,34 @@
 export const settle = "cubic-bezier(.22,.76,.2,1)";
 export const travel = "cubic-bezier(.36,.02,.22,1)";
 
+// Cache tiny one-dimensional alpha ramps. This avoids compiling a gradient
+// shader during the first tab handoff. The CSS versions remain the fallback.
+export function primeFeathers() {
+  const root = document.documentElement.style;
+  if (root.getPropertyValue("--feather-up")) return;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return;
+  for (const direction of ["up", "down", "across"]) {
+    const horizontal = direction === "across";
+    const reversed = direction === "down";
+    canvas.width = horizontal ? 1024 : 2;
+    canvas.height = horizontal ? 2 : 1024;
+    const ramp = ctx.createLinearGradient(0, reversed ? 1024 : 0,
+      horizontal ? 1024 : 0, horizontal || reversed ? 0 : 1024);
+    ramp.addColorStop(.43, "#000");
+    ramp.addColorStop(.47, "#000c");
+    ramp.addColorStop(.53, "#0003");
+    ramp.addColorStop(.57, "transparent");
+    ctx.fillStyle = ramp;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    try {
+      const image = canvas.toDataURL();
+      if (image.startsWith("data:image/png")) root.setProperty("--feather-" + direction, `url("${image}")`);
+    } catch { return; } // Privacy settings can disable canvas export.
+  }
+}
+
 // A live viewport-sized radial mask stalls the GPU on the first route change
 // on some drivers. Draw the smooth envelope once per palette, independent of
 // screen resolution. Only this decorative layer is scaled, never page content.
@@ -34,6 +62,13 @@ function softEdge() {
 export class MotionTrack {
   private effects: Animation[] = [];
   private surfaces: HTMLElement[] = [];
+  private origins = new Map<HTMLElement, string>();
+
+  // A fixed pivot belongs to the layer, not to each sampled keyframe.
+  pivot(node: HTMLElement, origin: string) {
+    if (!this.origins.has(node)) this.origins.set(node, node.style.transformOrigin);
+    node.style.transformOrigin = origin;
+  }
 
   play(element: Element, id: string, frames: Keyframe[], duration: number, delay = 0, easing = settle) {
     const effect = element.animate(frames, { duration, delay, easing, fill: "both" });
@@ -74,9 +109,12 @@ export class MotionTrack {
 
   clear() {
     for (const effect of this.effects) effect.cancel();
+    for (const [node, origin] of this.origins) node.style.transformOrigin = origin;
+    this.origins.clear();
     for (const surface of this.surfaces) {
       surface.remove();
-      if (surface instanceof HTMLCanvasElement) surface.width = 0;
+      const frame = surface.querySelector<HTMLCanvasElement>("canvas.route-last-frame");
+      if (frame) frame.width = 0;
     }
     this.effects = [];
     this.surfaces = [];
@@ -86,9 +124,9 @@ export class MotionTrack {
 // A quick stretch along the direction of travel, then a smaller counter-stretch.
 // Transform only the local object so its neighbours and scroll bounds stay put.
 export function springIn(track: MotionTrack, node: HTMLElement, delay = 0, horizontal = 0) {
-  const origin = horizontal < 0 ? "100% 50%" : "0% 50%";
+  track.pivot(node, horizontal < 0 ? "100% 50%" : "0% 50%");
   const pose = (transform: string, offset: number, easing: string): Keyframe =>
-    ({ transformOrigin: origin, transform, offset, easing });
+    ({ transform, offset, easing });
   const bend = horizontal ?
     `translateX(${horizontal * 18}px) scale(.91,1.055)` : "translateY(30px) scale(1.018,.84)";
   track.play(node, "liquid-settle", [

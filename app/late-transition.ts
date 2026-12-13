@@ -33,7 +33,7 @@ export function glide(track: MotionTrack, match: DelayedMatch, target: HTMLEleme
   const dx = from.x - to.x, dy = from.y - to.y;
   const sx = from.width / to.width, sy = from.height / to.height;
   const pose = (p: number, stretch: number, offset: number, easing: string) => ({
-    transformOrigin: "0 0", offset, easing,
+    offset, easing,
     transform: `translate3d(${dx * p}px,${dy * p}px,0) scale(${(1 + (sx - 1) * p) * stretch},${(1 + (sy - 1) * p) / stretch})`,
   });
   const frames = [
@@ -58,13 +58,20 @@ export function glide(track: MotionTrack, match: DelayedMatch, target: HTMLEleme
     track.play(target, "route-title-reserve", [{ color: "transparent" }, { color: "transparent" }], duration);
     return;
   }
+  track.pivot(target, "0 0");
   track.play(target, "route-glide", frames, duration, 0, "linear");
   const still = film && lastFrame(film);
   if (!still) return;
-  track.mount(still, to);
-  track.play(still, "reel-handoff", frames, duration, 0, "linear");
-  track.play(still, "reel-edge", [
-    { maskImage: "var(--feather-up)", maskSize: "100% 230%", maskPosition: "0 0%" },
-    { maskImage: "var(--feather-up)", maskSize: "100% 230%", maskPosition: "0 100%" },
-  ], 205, duration - 205);
+  // Translate a fixed feather and counter-translate its pixels. This gives
+  // the same 230% mask sweep without repainting the full HD frame each tick.
+  const stage = document.createElement("div");
+  const curtain = document.createElement("div");
+  curtain.className = "reel-curtain";
+  curtain.append(still);
+  stage.append(curtain);
+  track.mount(stage, to);
+  track.play(stage, "reel-handoff", frames, duration, 0, "linear");
+  const sweep = (dy: number) => [{ transform: "translateY(0)" }, { transform: `translateY(${dy}%)` }];
+  track.play(curtain, "reel-edge", sweep(-130 / 2.3), 205, duration - 205);
+  track.play(still, "reel-counter", sweep(130), 205, duration - 205);
 }

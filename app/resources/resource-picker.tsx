@@ -48,7 +48,11 @@ export function ResourcePicker({ onSelect }: {
                 <span className="resource-node resource-node-output" />
                 <span className="resource-node resource-node-branch" />
               </span> : <span className="resource-edit-timeline">
-                <span className="resource-edit-ruler" />
+                <span className="resource-edit-ruler">
+                  <svg width="100%" height="55%" focusable="false">
+                    <line x2="100%" y1="50%" y2="50%" stroke="currentColor" strokeWidth="16" strokeDasharray="1 15" />
+                  </svg>
+                </span>
                 <span className="resource-edit-track"><i /><i /></span>
                 <span className="resource-edit-track"><i /><i /></span>
                 <span className="resource-edit-track"><i /><i /></span>

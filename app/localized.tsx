@@ -1,10 +1,22 @@
 "use client";
-import {Children,cloneElement,isValidElement,type ReactNode,type ReactElement} from 'react';
+import {cloneElement,isValidElement,type ReactNode,type ReactElement} from 'react';
 import {useSiteLanguage} from './site-language';
 
 function translateNode(node:ReactNode,translate:(text:string)=>string):ReactNode {
   if(typeof node==='string')return translate(node);
-  if(Array.isArray(node))return Children.map(node,child=>translateNode(child,translate));
+  if(Array.isArray(node)){
+    // Preserve child keys, array boundaries and unchanged subtrees. Children.map
+    // clones every keyed element even when no translation was needed.
+    let copy:ReactNode[] | undefined;
+    for(let i=0;i<node.length;i++){
+      const next=translateNode(node[i],translate);
+      if(next!==node[i]){
+        copy ??= node.slice() as ReactNode[];
+        copy[i]=next;
+      }
+    }
+    return copy??node;
+  }
   if(!isValidElement(node))return node;
   const element=node as ReactElement<Record<string,unknown>>;
   // Leave native language names and quoted proper names as authored.

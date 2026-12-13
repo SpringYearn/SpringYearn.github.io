@@ -51,6 +51,8 @@ export function HomeReel() {
 
   return <>
     <img src={poster} alt="" width="1600" height="900" />
-    <video ref={video} poster={poster} autoPlay muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} />
+    <span className="reel-scan">
+      <video ref={video} poster={poster} autoPlay muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} />
+    </span>
   </>;
 }

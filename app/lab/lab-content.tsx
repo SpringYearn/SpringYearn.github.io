@@ -1,7 +1,7 @@
 "use client";
 import { Localized } from "../localized";
 
-import { memo, useEffect, useMemo } from "react";
+import { createContext, memo, useContext, useEffect, useMemo } from "react";
 import Link, { useListingOption } from "../page-motion";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
@@ -40,10 +40,28 @@ const copy = {
   },
 };
 
+// A count response often arrives during the slide. Update only the digits,
+// without reconciling the grid and all its links halfway through the motion.
+type Totals = ReturnType<typeof useLabDownloadTotals>;
+const DownloadCounts = createContext<Totals["counts"]>(null);
+
+function DownloadCount({ id, estimate, format }: { id: string; estimate: number; format: Intl.NumberFormat }) {
+  const counts = useContext(DownloadCounts);
+  return <strong>{counts && estimate > 0 && <span aria-hidden="true">≈</span>}{counts ? format.format((counts[id] ?? 0) + estimate) : "—"}</strong>;
+}
+
 export function LabContent({ showResourceSections = false }: { showResourceSections?: boolean }) {
-  const { language, locale } = useSiteLanguage();
   const { counts, recordDownload } = useLabDownloadTotals();
-  const numberFormat = new Intl.NumberFormat(locale);
+  return <DownloadCounts.Provider value={counts}>
+    <LabListing showResourceSections={showResourceSections} recordDownload={recordDownload} />
+  </DownloadCounts.Provider>;
+}
+
+const LabListing = memo(function LabListing({ showResourceSections, recordDownload }: {
+  showResourceSections: boolean; recordDownload: Totals["recordDownload"];
+}) {
+  const { language, locale } = useSiteLanguage();
+  const numberFormat = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const [sortKey, setSortKey] = useListingOption<LabSortKey>("labSort", "updated");
   const [sortDirection, setSortDirection] = useListingOption<LabSortDirection>("labDirection", "desc");
   const projects = useMemo(() => sortLabProjects(labExperiments, sortKey, sortDirection), [sortKey, sortDirection]);
@@ -99,7 +117,7 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
                   </span>
                   <span className="lab-download-total" title={label}>
                     <Download aria-hidden="true" /><span className="sr-only">{label}</span>
-                    <strong>{counts && estimate > 0 && <span aria-hidden="true">≈</span>}{counts ? numberFormat.format((counts[experiment.id] ?? 0) + estimate) : "—"}</strong>
+                    <DownloadCount id={experiment.id} estimate={estimate} format={numberFormat} />
                   </span>
                 </div>
                 <div className="lab-card-main">
@@ -120,4 +138,4 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
       </section>
     </>
   </Localized>;
-}
+});

@@ -265,9 +265,10 @@ export default function Home() {
     const lastRow = timeline?.lastElementChild;
     if (!timeline || !lastRow || !("ResizeObserver" in window && "IntersectionObserver" in window)) return;
 
-    const syncEnd = () => timeline.style.setProperty("--timeline-last-height", `${lastRow.getBoundingClientRect().height}px`);
-    syncEnd();
-    const resize = new ResizeObserver(syncEnd);
+    const resize = new ResizeObserver(([entry]) => {
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? lastRow.getBoundingClientRect().height;
+      timeline.style.setProperty("--timeline-last-height", `${height}px`);
+    });
     resize.observe(lastRow, { box: "border-box" });
     const viewport = new IntersectionObserver(([entry]) =>
       timeline.classList.toggle("is-timeline-visible", entry.isIntersecting));

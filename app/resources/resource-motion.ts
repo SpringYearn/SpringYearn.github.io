@@ -32,25 +32,41 @@ export function resourceMotion(url: URL) {
   const title = document.querySelector<HTMLElement>(".lab-hero h1, .pf-hero h1");
   const outgoing = !changingSize && title ? { text: title.textContent, rect: title.getBoundingClientRect() } : null;
 
-  function play(track: MotionTrack) {
+  function measure() {
     const panels = Array.from(document.querySelectorAll<HTMLElement>(next ?
       ".resource-tabs ~ :is(.pf-hero, .lab-hero, .pf-help-note, .pf-category-index, .pf-group:not([hidden])), .lab-records > :is(.lab-access-note,.lab-sort-controls,.lab-grid)" :
       ".resource-picker-heading, .resource-choice-description, .resource-choice-arrow"));
-    const visible = panels.filter(panel => {
-      const rect = panel.getBoundingClientRect();
+    // Slide just the visible cards, with their original grid's shared timing.
+    // Promoting either full list also rasterizes off-screen watermarks/video.
+    const onScreen = (node: HTMLElement) => {
+      const rect = node.getBoundingClientRect();
       return rect.top < innerHeight && rect.bottom > 0;
+    };
+    const visible = panels.filter(onScreen);
+    const layers = changingSize ? [] : visible.map(panel => {
+      if (!panel.matches(".lab-grid, .pf-group")) return [panel];
+      return Array.from(panel.querySelectorAll<HTMLElement>(".lab-card, .pf-card")).filter(onScreen);
     });
     const row = document.querySelector(".resource-tabs")?.getBoundingClientRect();
     const line = document.querySelector<HTMLElement>(".resource-marker");
     const end = line?.getBoundingClientRect();
     const mainTitle = document.querySelector<HTMLElement>(".lab-hero h1, .pf-hero h1");
+    const endpoints = changingSize ? ids.flatMap(parts).map(node => node && ({
+      node, rect: node.getBoundingClientRect(),
+    })) : [];
+    return { visible, layers, row, line, end, mainTitle, endpoints };
+  }
+
+  function play(track: MotionTrack) {
+    const { visible, layers, row, line, end, mainTitle, endpoints } = measure();
     if (!changingSize) {
       const direction = next === "lab" ? 1 : -1;
       if (marker && line && end?.width) {
         const x = marker.x - end.x, width = marker.width / end.width;
         const stretch = 1.28 * (width + 1) / 2;
+        track.pivot(line, "left");
         const pose = (left: number, scale: number, offset: number) => ({
-          transformOrigin: "left", transform: `translateX(${left}px) scaleX(${scale})`, offset,
+          transform: `translateX(${left}px) scaleX(${scale})`, offset,
         });
         track.play(line, "tab-stretch", [
           pose(x,width,0), pose(x / 2 + (marker.width + end.width) / 4 - stretch * end.width / 2,stretch,.44),
@@ -68,9 +84,9 @@ export function resourceMotion(url: URL) {
         ], 365, 0, travel);
       }
       if (mainTitle) springIn(track, mainTitle, 0, direction);
-      visible.forEach((panel, i) => {
+      layers.forEach((group, i) => {
         const sign = direction * (i === 0 ? 100 : 62);
-        track.play(panel, "resource-" + move, [
+        for (const panel of group) track.play(panel, "resource-" + move, [
           { transform: `translate3d(${sign}vw,0,0)`, offset: 0 },
           { transform: `translate3d(${-direction * 5}px,0,0)`, offset: .86 },
           { transform: "none", offset: 1 },
@@ -79,7 +95,6 @@ export function resourceMotion(url: URL) {
       return;
     }
 
-    const endpoints = ids.flatMap(parts).map(node => node && ({ node, rect: node.getBoundingClientRect() }));
     if (row) track.reveal(244, row.bottom);
     endpoints.forEach((endpoint, i) => {
       const source = sources[i];
@@ -92,7 +107,6 @@ export function resourceMotion(url: URL) {
       const sx = small.width / large.width, sy = small.height / large.height;
       const dx = small.x - large.x, dy = small.y - large.y;
       const pose = (p: number, bow: number, stretch: number) => ({
-        transformOrigin: "0 0",
         transform: `translate3d(${dx * p}px,${dy * p + bow}px,0) scale(${(1 + (sx - 1) * p) * stretch},${(1 + (sy - 1) * p) / stretch})`,
       });
       const frames = [pose(0,0,1), pose(.56,graphic ? -25 : 5,graphic ? .92 : 1.04), pose(1,0,1)];
@@ -111,6 +125,7 @@ export function resourceMotion(url: URL) {
           { maskImage: "var(--feather-down)", maskSize: "100% 230%", maskPosition: "0 100%", transform: "none" },
         ], 96, 284, "linear");
       } else {
+        track.pivot(node, "0 0");
         track.play(node, "resource-unfold", frames.reverse(), 425, 0, travel);
       }
     });
@@ -129,5 +144,5 @@ export function resourceMotion(url: URL) {
       ], 200, 212);
     });
   }
-  return { move, play };
+  return { move, next, play };
 }
