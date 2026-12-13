@@ -18,12 +18,18 @@ function lastFrame(film: HTMLElement) {
   canvas.width = image instanceof HTMLVideoElement ? image.videoWidth : image.naturalWidth;
   canvas.height = image instanceof HTMLVideoElement ? image.videoHeight : image.naturalHeight;
   const context = canvas.getContext("2d");
-  if (!context || !canvas.width || !canvas.height) return;
-  try { context.drawImage(image, 0, 0); }
-  catch { return; }
-  canvas.className = "route-last-frame";
-  canvas.setAttribute("aria-hidden", "true");
-  return canvas;
+  if (context && canvas.width && canvas.height) {
+    try {
+      context.drawImage(image, 0, 0);
+      canvas.className = "route-last-frame";
+      return canvas;
+    } catch { /* A detached mobile video can lose its decoded frame. */ }
+  }
+  // Keep the same sweep when the browser can't draw the video to canvas.
+  if (!poster) return;
+  const still = poster.cloneNode(false) as HTMLImageElement;
+  still.className = "route-last-frame";
+  return still;
 }
 
 // The live destination is already in layout. Its transform runs in parallel
@@ -36,7 +42,27 @@ export function glide(track: MotionTrack, match: DelayedMatch, target: HTMLEleme
     offset, easing,
     transform: `translate3d(${dx * p}px,${dy * p}px,0) scale(${(1 + (sx - 1) * p) * stretch},${(1 + (sy - 1) * p) / stretch})`,
   });
-  const frames = [
+  // On a phone both 16:9 frames fill the same column, sometimes landing
+  // only a few pixels apart. Lift from the centre before settling in place.
+  const close = film && matchMedia("(max-width: 760px)").matches &&
+    Math.abs(dy) < to.height * .65 && Math.abs(sx - 1) < .1;
+  const centered = (p: number, x: number, y: number, lift: number) => {
+    const left = dx * p + to.width * (1 - x) / 2;
+    const top = dy * p + to.height * (1 - y) / 2 - lift;
+    return `translate3d(${left}px,${top}px,0) scale(${x},${y})`;
+  };
+  const frames = close ? [
+    pose(1, 1, 0, "cubic-bezier(.24,.7,.26,1)"),
+    {
+      offset: .32, easing: "cubic-bezier(.3,.04,.23,1)",
+      transform: centered(.6, .92, .89, Math.min(26, to.height * .12)),
+    },
+    {
+      offset: .74, easing: "ease-in-out",
+      transform: centered(0, 1.018, 1.03, -3),
+    },
+    pose(0, 1, 1, "linear"),
+  ] : [
     pose(1, 1, 0, travel),
     pose(.045, .97, .65, "ease-out"),
     pose(0, 1.009, .84, "ease-in-out"),

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Smoother page changes, especially when switching between LAB and free project files."
+      "Fixed the transition from Explore Works to the work archive on phones."
     ],
     "zh": [
-      "改善換頁與資源區頁籤切換時的卡頓。"
+      "修正手機點選「探索作品」時轉場偶爾中斷的問題。"
     ]
   },
   "releases": [
+    {
+      "version": "V.144",
+      "date": "2026-12-13",
+      "en": ["Fixed the transition from Explore Works to the work archive on phones."],
+      "zh": ["修正手機點選「探索作品」時轉場偶爾中斷的問題。"]
+    },
     {
       "version": "V.143",
       "date": "2026-12-13",

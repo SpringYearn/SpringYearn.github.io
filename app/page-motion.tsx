@@ -83,9 +83,12 @@ function titlePair(link?: HTMLAnchorElement) {
   };
 }
 
+function inView(box: DOMRect) {
+  return box.width > 0 && box.bottom > 68 && box.top < innerHeight;
+}
+
 function visible(element?: HTMLElement | null): element is HTMLElement {
-  const box = element?.getBoundingClientRect();
-  return !!box && box.width > 0 && box.bottom > 68 && box.top < innerHeight;
+  return !!element && inView(element.getBoundingClientRect());
 }
 
 // Capture only the selected visual's geometry. Let Next fetch and render the
@@ -98,11 +101,12 @@ function prepare(path: string, url: URL, link?: HTMLAnchorElement) {
   const source = artwork(link);
   const title = titlePair(link);
   let match: DelayedMatch | undefined;
-  if (link && visible(source)) {
-    match = {
-      from: source.getBoundingClientRect(), target: () => mediaDestination(link),
-      film: link.matches(".editorial-work-card") ? source : undefined,
-    };
+  const from = source?.getBoundingClientRect();
+  const film = link?.matches(".editorial-work-card") ? source : null;
+  // The label and arrow are part of the same link. They can still be on
+  // screen after the film itself has just scrolled under the sticky header.
+  if (link && from?.width && from.height && (inView(from) || (film && visible(link)))) {
+    match = { from, target: () => mediaDestination(link), film: film ?? undefined };
   } else if (visible(title?.from)) {
     match = { from: title.from.getBoundingClientRect(), target: title.to, title: true };
   }
@@ -111,7 +115,7 @@ function prepare(path: string, url: URL, link?: HTMLAnchorElement) {
 
 function enter(track: MotionTrack, match?: DelayedMatch) {
   const target = match?.target();
-  const box = visible(target) ? target.getBoundingClientRect() : undefined;
+  const box = target?.getBoundingClientRect();
   const heading = document.querySelector<HTMLElement>("main.site-shell h1");
   const title = visible(heading) && heading !== target ? heading : null;
   // Measure before the writes. Keep tall lists, videos and fixed controls out
@@ -119,7 +123,11 @@ function enter(track: MotionTrack, match?: DelayedMatch) {
   const accents = Array.from(document.querySelectorAll<HTMLElement>(
     "main.site-shell :is(.editorial-hero-overline,.archive-jump,.resource-choice-art,.lab-access-note,.pf-help-note,.share-kicker,.board-intro p)"
   )).filter(element => visible(element) && !element.contains(target ?? null));
-  if (match && target && box) glide(track, match, target, box);
+  // In landscape the first project may land just below the fold. The
+  // departing reel should still travel to its real position.
+  if (match && target && box?.width && box.height && (match.film || inView(box))) {
+    glide(track, match, target, box);
+  }
   track.reveal(match?.title ? 136 : 0);
   if (title) {
     if (title.id === "hero-title") {
@@ -179,7 +187,17 @@ export function PageMotion() {
         if (next === previous.current) arrive(next);
       } else { stop(); returning = undefined; }
     }, { ...options, capture: true });
-    for (const event of ["wheel", "touchmove", "resize"]) window.addEventListener(event, stop, options);
+    for (const event of ["wheel", "touchmove"]) window.addEventListener(event, stop, options);
+    let width = window.innerWidth;
+    window.addEventListener("resize", () => {
+      const sameWidth = width === window.innerWidth;
+      width = window.innerWidth;
+      // Mobile browser bars expand when the archive scrolls back to the top.
+      // That can happen before the new route commits or during the handoff.
+      const reel = pending?.match?.film || document.documentElement.dataset.routeMotion === "reel";
+      if (reel && sameWidth && matchMedia("(pointer: coarse), (max-width: 900px)").matches) return;
+      stop();
+    }, options);
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stop, options);
     return () => { listeners.abort(); stop(); };
   }, []);

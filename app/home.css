@@ -47,7 +47,7 @@
 }
 .editorial-band { margin-top: var(--section-space); scroll-margin-top: 90px; }
 .editorial-works { margin-top: 0; }
-.editorial-work-card { display: block; }
+.editorial-work-card { display: block; touch-action: manipulation; }
 .editorial-work-film {
   position: relative;
   aspect-ratio: 16 / 9;
