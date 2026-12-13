@@ -39,6 +39,7 @@ export function logoSensor(onTilt: (x: number, y: number) => void) {
   const available = window.isSecureContext && !!api && touch;
   const pose = new LogoOrientation();
   let allowed = !api?.requestPermission;
+  let checked = false;
   let requested = false;
   let active = false;
 
@@ -53,16 +54,30 @@ export function logoSensor(onTilt: (x: number, y: number) => void) {
     } else {
       window.removeEventListener("deviceorientation", read);
       pose.reset();
+      if (active && available && !checked && !requested) void resumeIfGranted();
     }
   }
-  // Permission-gated browsers require the call inside an actual user gesture.
-  async function enableOnTap() {
+  // Some browsers still require starting the stream when access is already
+  // granted. Never initiate a new permission prompt during page load.
+  async function resumeIfGranted() {
+    checked = true;
+    try {
+      const permissions = await Promise.all(["accelerometer", "gyroscope"].map(name =>
+        navigator.permissions.query({ name: name as PermissionName })));
+      if (!active) { checked = false; return; }
+      if (permissions.every(p => p.state === "granted")) await enable(true);
+    } catch { /* Browsers without these permission descriptors use the tap path. */ }
+  }
+  async function enable(resuming: boolean) {
     if (!active || !available || allowed || requested || !api?.requestPermission) return;
     requested = true;
     try {
       allowed = await api.requestPermission() === "granted";
       sync(active);
-    } catch { /* The logo can still be tapped and the automatic cycle continues. */ }
+    } catch {
+      // A browser that still requires a gesture can retry on the first tap.
+      if (resuming) requested = false;
+    }
   }
-  return { sync, enableOnTap };
+  return { sync, enableOnTap: () => enable(false) };
 }
