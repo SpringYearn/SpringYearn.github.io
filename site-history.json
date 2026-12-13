@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Fixed the transition from Explore Works to the work archive on phones."
+      "Removed the white box that appeared when dragging the 3D logo."
     ],
     "zh": [
-      "修正手機點選「探索作品」時轉場偶爾中斷的問題。"
+      "移除拖曳首頁 3D Logo 時出現的白框。"
     ]
   },
   "releases": [
+    {
+      "version": "V.145",
+      "date": "2026-12-14",
+      "en": ["Removed the white box that appeared when dragging the 3D logo."],
+      "zh": ["移除拖曳首頁 3D Logo 時出現的白框。"]
+    },
     {
       "version": "V.144",
       "date": "2026-12-13",

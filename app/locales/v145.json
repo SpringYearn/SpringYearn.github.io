@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v145.release",
+    "en": "Removed the white box that appeared when dragging the 3D logo.",
+    "zh": "移除拖曳首頁 3D Logo 時出現的白框。",
+    "ja": "トップページの3Dロゴをドラッグしたときに表示される白い枠を取り除きました。",
+    "ko": "홈 화면의 3D 로고를 드래그할 때 나타나던 흰색 테두리를 없앴습니다.",
+    "ru": "Убрана белая рамка, которая появлялась при вращении 3D-логотипа на главной странице.",
+    "vi": "Đã bỏ khung trắng xuất hiện khi kéo logo 3D trên trang chủ."
+  }
+]
