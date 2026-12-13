@@ -1,6 +1,6 @@
 import type { Box, BuildTask, Glyph, TaskKind } from "./types";
 
-const excluded = '.sr-only,script,style,noscript,dialog,[hidden],.site-header,.art-cursor,.grain,.scroll-progress,.site-status,.spring-logo,.spring-logo-controls,.language-menu,.mobile-nav-panel,.mobile-nav-overlay,.board-viewport,.board-tool-group,input,textarea,select,[contenteditable="true"],[data-swarm-ignore]';
+const excluded = '.sr-only,script,style,noscript,dialog,[hidden],.site-header,.art-cursor,.grain,.scroll-progress,.site-status,.spring-logo,.language-menu,.mobile-nav-panel,.mobile-nav-overlay,.board-viewport,.board-tool-group,input,textarea,select,[contenteditable="true"],[data-swarm-ignore]';
 const semantics = 'h1,h2,h3,h4,p,a,button,li,label,summary,time,small,strong,figcaption';
 const frames = '.work-gateway-link,.annual-reel-card,.pf-gateway,.lab-entry-link,.project-card,.overview-item,.featured-work-card,.pf-card,.lab-card,.brand-meanings article,.practice-card,.history-item,section.section-block';
 

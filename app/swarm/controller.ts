@@ -32,7 +32,7 @@ export class SwarmController {
       if(!this.prepared)return;
       const relevant=records.some(record=>{
         const element=record.target instanceof Element?record.target:record.target.parentElement;
-        return element&&!element.closest('.site-status,.art-cursor,.spring-logo,.spring-logo-controls,.language-menu,.mobile-nav-panel,dialog,[data-swarm-ignore]');
+        return element&&!element.closest('.site-status,.art-cursor,.spring-logo,.language-menu,.mobile-nav-panel,dialog,[data-swarm-ignore]');
       });
       if(relevant)this.finish('ready');
     });
@@ -81,7 +81,7 @@ export class SwarmController {
       const multiplier=SCROLL_MULTIPLIER;
       const delta=Math.min(.05,raw/1000),step=buildStep(delta,this.speed,multiplier);this.clock+=step;
       const top=scrollY,left=scrollX,height=innerHeight,width=innerWidth,scheduler=this.scheduler;
-      const dropping:Job[]=[];let passed:BuildTask[]=[];
+      const dropping:Job[]=[],passed:BuildTask[]=[];
       if(scheduler&&this.prepared){
         if(this.layoutDirty){
           this.analyzer.measure();
