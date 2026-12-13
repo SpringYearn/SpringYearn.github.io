@@ -495,8 +495,8 @@ html.archive-is-transitioning { overflow: hidden; }
   animation: archive-progress-run 1.15s cubic-bezier(.4,0,.2,1) infinite;
 }
 @keyframes archive-cover-in {
-  from { opacity: 0; clip-path: inset(0 0 100% 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  from { mask: var(--feather-up) 0 100% / 100% 230% no-repeat; }
+  to { mask: var(--feather-up) 0 0 / 100% 230% no-repeat; }
 }
 @keyframes archive-grid-shift {
   to { background-position: clamp(42px, 6vw, 88px) 0, 0 clamp(42px, 6vw, 88px); }
@@ -1668,8 +1668,8 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
 }
 .contact-mail-menu > a:hover svg { transform: translate(3px,-3px); }
 @keyframes mail-menu-in {
-  from { opacity: 0; transform: translateY(-8px); clip-path: inset(0 0 100% 0); }
-  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+  from { transform: translateY(-8px) scaleY(.9); mask: var(--feather-up) 0 100% / 100% 230% no-repeat; }
+  to { transform: none; mask: var(--feather-up) 0 0 / 100% 230% no-repeat; }
 }
 .social-grid {
   width: 100%;

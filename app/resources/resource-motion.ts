@@ -1,3 +1,4 @@
+import { MotionTrack, springIn, travel } from "../motion-track";
 import { resourceSectionFor, type ResourceSection } from "./resource-route";
 
 const ids = ["project-files", "lab"] as const;
@@ -23,46 +24,110 @@ export function resourceMotion(url: URL) {
   const move: Move = !active ? "gather" : !next ? "unfold" : next === "lab" ? "to-lab" : "to-files";
   const marker = tab?.querySelector(".resource-marker")?.getBoundingClientRect();
   const changingSize = !active || !next;
-  const positions = changingSize ? ids.flatMap(parts).map(el => el?.getBoundingClientRect()) : [];
+  const sources = changingSize ? ids.flatMap(parts).map(node => node && ({
+    node, rect: node.getBoundingClientRect(),
+  })) : [];
+  // Only the outgoing heading travels with the list. No cards, forms, IDs
+  // or playing videos are copied, and the tab row stays interactive.
+  const title = document.querySelector<HTMLElement>(".lab-hero h1, .pf-hero h1");
+  const outgoing = !changingSize && title ? { text: title.textContent, rect: title.getBoundingClientRect() } : null;
 
-  // History restores, delayed routes and browsers without View Transitions use
-  // the very same endpoints. Animate the destination nodes, never a second link.
-  const play = () => {
-    const animations: Animation[] = [];
-    const slide = (element: HTMLElement, frames: Keyframe[], duration: number, delay = 0) => {
-      const effect = element.animate(frames, { duration, delay, fill: "backwards", easing: "cubic-bezier(.22,.74,.22,1)" });
-      effect.id = "resource-" + move;
-      animations.push(effect);
-    };
-    const nodes = changingSize ? ids.flatMap(parts) : [document.querySelector<HTMLElement>(".resource-marker")];
-    const ends = nodes.map(node => node?.getBoundingClientRect());
-    const panels = document.querySelectorAll<HTMLElement>(next ?
-      ".resource-tabs ~ :is(.pf-hero, .lab-hero, .lab-records, .pf-help-note, .pf-category-index, .pf-group:not([hidden]))" :
-      ".resource-picker-heading, .resource-choice-description, .resource-choice-arrow");
-    nodes.forEach((node, i) => {
-      const from = changingSize ? positions[i] : marker;
-      const to = ends[i];
-      if (!from?.width || !to?.width || !node || !to.height || !from.height) return;
-      const x = from.x - to.x, y = from.y - to.y;
-      const sx = from.width / to.width, sy = from.height / to.height;
-      const start = { transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${sx},${sy})` };
-      const end = { transformOrigin: "0 0", transform: "none" };
-      const frames: Keyframe[] = [start];
-      if (changingSize && i % 2 === 0) {
-        frames.push({ transformOrigin: "0 0", transform: `translate(${x / 2}px,${y / 2 - 17}px) scale(${(1 + sx) / 2},${(1 + sy) / 2})` });
+  function play(track: MotionTrack) {
+    const panels = Array.from(document.querySelectorAll<HTMLElement>(next ?
+      ".resource-tabs ~ :is(.pf-hero, .lab-hero, .pf-help-note, .pf-category-index, .pf-group:not([hidden])), .lab-records > :is(.lab-access-note,.lab-sort-controls,.lab-grid)" :
+      ".resource-picker-heading, .resource-choice-description, .resource-choice-arrow"));
+    const visible = panels.filter(panel => {
+      const rect = panel.getBoundingClientRect();
+      return rect.top < innerHeight && rect.bottom > 0;
+    });
+    const row = document.querySelector(".resource-tabs")?.getBoundingClientRect();
+    const line = document.querySelector<HTMLElement>(".resource-marker");
+    const end = line?.getBoundingClientRect();
+    const mainTitle = document.querySelector<HTMLElement>(".lab-hero h1, .pf-hero h1");
+    if (!changingSize) {
+      const direction = next === "lab" ? 1 : -1;
+      if (marker && line && end?.width) {
+        const x = marker.x - end.x, width = marker.width / end.width;
+        const stretch = 1.28 * (width + 1) / 2;
+        const pose = (left: number, scale: number, offset: number) => ({
+          transformOrigin: "left", transform: `translateX(${left}px) scaleX(${scale})`, offset,
+        });
+        track.play(line, "tab-stretch", [
+          pose(x,width,0), pose(x / 2 + (marker.width + end.width) / 4 - stretch * end.width / 2,stretch,.44),
+          pose(0,.97,.84), pose(0,1,1),
+        ], 390, 0, travel);
       }
-      frames.push(end);
-      slide(node, frames, changingSize ? 490 : 390);
+      if (outgoing && outgoing.rect.bottom > 0) {
+        const ghost = document.createElement("div");
+        ghost.className = "resource-title-flight";
+        ghost.textContent = outgoing.text;
+        track.mount(ghost, outgoing.rect);
+        track.play(ghost, "previous-list", [
+          { transform: "none" },
+          { transform: `translate3d(${-direction * 100}vw,0,0) scale(.94,1.05)` },
+        ], 365, 0, travel);
+      }
+      if (mainTitle) springIn(track, mainTitle, 0, direction);
+      visible.forEach((panel, i) => {
+        const sign = direction * (i === 0 ? 100 : 62);
+        track.play(panel, "resource-" + move, [
+          { transform: `translate3d(${sign}vw,0,0)`, offset: 0 },
+          { transform: `translate3d(${-direction * 5}px,0,0)`, offset: .86 },
+          { transform: "none", offset: 1 },
+        ], 375, i * 12, travel);
+      });
+      return;
+    }
+
+    const endpoints = ids.flatMap(parts).map(node => node && ({ node, rect: node.getBoundingClientRect() }));
+    if (row) track.reveal(244, row.bottom);
+    endpoints.forEach((endpoint, i) => {
+      const source = sources[i];
+      if (!endpoint || !source || !endpoint.rect.width || !source.rect.width) return;
+      const { node, rect: to } = endpoint;
+      const from = source.rect;
+      const large = next ? from : to;
+      const small = next ? to : from;
+      const graphic = i % 2 === 0;
+      const sx = small.width / large.width, sy = small.height / large.height;
+      const dx = small.x - large.x, dy = small.y - large.y;
+      const pose = (p: number, bow: number, stretch: number) => ({
+        transformOrigin: "0 0",
+        transform: `translate3d(${dx * p}px,${dy * p + bow}px,0) scale(${(1 + (sx - 1) * p) * stretch},${(1 + (sy - 1) * p) / stretch})`,
+      });
+      const frames = [pose(0,0,1), pose(.56,graphic ? -25 : 5,graphic ? .92 : 1.04), pose(1,0,1)];
+      if (next) {
+        // Shrink the actual timeline / node diagram, never an enlarged icon.
+        const visual = source.node.cloneNode(true) as HTMLElement;
+        visual.removeAttribute("id");
+        visual.style.setProperty("--resource-art-height", from.height + "px");
+        track.mount(visual, from);
+        track.play(visual, "resource-gather", frames, 425, 0, travel);
+        track.play(visual, "diagram-handoff", [
+          { maskPosition: "0 0%" }, { maskPosition: "0 100%" },
+        ], 96, 284, "linear");
+        track.play(node, "tab-arrival", [
+          { maskImage: "var(--feather-down)", maskSize: "100% 230%", maskPosition: "0 0%", transform: "translateY(5px) scaleY(.92)" },
+          { maskImage: "var(--feather-down)", maskSize: "100% 230%", maskPosition: "0 100%", transform: "none" },
+        ], 96, 284, "linear");
+      } else {
+        track.play(node, "resource-unfold", frames.reverse(), 425, 0, travel);
+      }
     });
-    panels.forEach((panel, i) => {
-      const dx = move === "to-lab" ? "16vw" : "-16vw";
-      slide(panel, [
-        changingSize ? { translate: "0 36px", clipPath: "inset(100% 0 0 0)" } :
-          { translate: dx + " 0", clipPath: move === "to-lab" ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" },
-        { translate: "0 0", clipPath: "inset(0)" },
-      ], changingSize ? 320 : 390, (changingSize ? 180 : 0) + i * 20);
+    if (line) track.play(line, "tab-arrival", [{ transform: "scaleX(0)" }, { transform: "none" }], 185, 282);
+    if (mainTitle) springIn(track, mainTitle, 192);
+    if (!next) visible.forEach((panel, i) => {
+      if (i === 0) {
+        springIn(track, panel, 126);
+        track.play(panel, "unfold-title", [
+          { maskImage: "var(--feather-up)", maskSize: "100% 230%", maskPosition: "0 100%" },
+          { maskImage: "var(--feather-up)", maskSize: "100% 230%", maskPosition: "0 0%" },
+        ], 170, 175);
+      }
+      else track.play(panel, "resource-caption", [
+        { transform: "translateY(-16px) scaleY(0)" }, { transform: "none" },
+      ], 200, 212);
     });
-    return () => animations.forEach(animation => animation.cancel());
-  };
+  }
   return { move, play };
 }

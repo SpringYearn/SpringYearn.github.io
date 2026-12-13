@@ -105,8 +105,9 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
   }
 }
 @keyframes editorial-panel-in {
-  from { translate: 0 16px; clip-path: inset(0 0 12%); }
-  to { translate: 0 0; clip-path: inset(0); }
+  from { translate: 0 16px; scale: .993 .955; }
+  68% { translate: 0 -1px; scale: 1 1.008; }
+  to { translate: 0 0; scale: 1; }
 }
 @keyframes editorial-panel-text {
   0% {
@@ -124,4 +125,10 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
     color: inherit;
     transform: none;
   }
+}
+
+/* Remove the mask after the reveal so video and live canvas paints are cheap. */
+@keyframes soft-scan {
+  from { mask: var(--feather-across) 100% 0 / 230% 100% no-repeat; }
+  to { mask: var(--feather-across) 0 0 / 230% 100% no-repeat; }
 }

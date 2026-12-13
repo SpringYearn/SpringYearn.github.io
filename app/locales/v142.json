@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v142.release",
+    "en": "Letters in the homepage title stretch on hover. Page transitions are smoother and softer at the edges.",
+    "zh": "首頁標題新增逐字伸展效果，換頁更流暢，轉場邊緣也更柔和。",
+    "ja": "トップページの文字がカーソルに合わせて伸びるようになりました。ページの切り替えも滑らかになり、境目が柔らかくなりました。",
+    "ko": "홈 화면 제목에 마우스를 올리면 글자가 하나씩 늘어납니다. 페이지가 바뀔 때 경계가 부드럽게 이어지도록 다듬었어요.",
+    "ru": "Буквы заголовка на главной странице растягиваются при наведении. Переходы между страницами стали плавнее, а границы мягче.",
+    "vi": "Từng chữ trong tiêu đề trang chủ giãn nhẹ khi rê chuột qua. Hiệu ứng chuyển trang mượt hơn với đường viền mềm mại."
+  }
+]

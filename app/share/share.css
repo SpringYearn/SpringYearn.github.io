@@ -163,6 +163,5 @@
 .lab-demo-playback svg { width: 16px; height: 16px; fill: currentColor; }
 .share-art .lab-demo .lab-demo-playback:enabled:is(:hover, :focus-visible) { color: #c2d497; }
 @media (prefers-reduced-motion: no-preference) {
-  .lab-demo canvas { clip-path: inset(0 100% 0 0); transition: clip-path 340ms cubic-bezier(.22,.74,.22,1); }
-  .lab-demo canvas[data-ready] { clip-path: inset(0); }
+  .lab-demo canvas[data-ready] { animation: soft-scan 310ms cubic-bezier(.22,.74,.22,1); }
 }

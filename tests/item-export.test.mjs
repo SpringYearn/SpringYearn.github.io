@@ -149,7 +149,9 @@ test("homepage sections are named by their headings and the showreel leads to th
   const headline = home.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   assert.ok(headline);
   assert.equal(headline.replace(/<[^>]*>/g, ""), "SPRING YEARN");
-  assert.deepEqual([...headline.matchAll(/<span>([^<]+)<\/span>/g)].map(([, word]) => word), ["SPRING", "YEARN"]);
+  assert.match(home, /<h1 id="hero-title"[^>]*aria-label="SPRING YEARN"/);
+  const letters = [...headline.matchAll(/<span class="letter-slot"><span>([A-Z])<\/span><\/span>/g)];
+  assert.equal(letters.map(([, glyph]) => glyph).join(""), "SPRINGYEARN");
   assert.doesNotMatch(home, /editorial-hero-actions/);
   const slides = [...home.matchAll(/<a\b[^>]*class="editorial-feature-link"[^>]*>[\s\S]*?<\/a>/g)];
   const previews = [...home.matchAll(/<button\b[^>]*class="feature-preview"[^>]*>/g)];
@@ -241,6 +243,7 @@ test("LAB cards show short introductions while tool pages keep the full notes in
     if (project.checkpoint) assert.ok(details.includes(project.checkpoint.body.en));
     assert.equal(details.match(/class="lab-checkpoint-heading"/g)?.length, project.history.length);
     assert.equal(card.includes('class="lab-download-button"'), Boolean(builds[project.id]));
+    assert.doesNotMatch(card, /<dialog|type="password"/, "Mount the card form only when requested");
   }
 });
 

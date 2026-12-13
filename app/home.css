@@ -22,11 +22,28 @@
   letter-spacing: -.045em;
 }
 .editorial-statement > span:last-child { justify-self: end; }
+/* The slot stays in the typesetting grid. Only its ink stretches. */
+.editorial-statement > span { white-space: nowrap; }
+.letter-slot, .letter-slot > span { display: inline-block; }
+.letter-slot > span { pointer-events: none; transform-origin: 50% 78%; }
 @media (hover: hover) and (pointer: fine) {
-  .editorial-statement > span:hover { color: var(--accent-text); }
+  .letter-slot:hover { color: var(--accent-text); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .editorial-statement > span { transition: color 320ms ease-out; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .letter-slot { transition: color 340ms ease-out; }
+  .letter-slot > span {
+    transition: transform 520ms cubic-bezier(.22,1.55,.34,1);
+    transition-timing-function: linear(0, .32 8%, .77 19%, 1.06 32%, 1.115 41%, 1.07 51%, .987 70%, 1);
+  }
+  .letter-slot:hover { transition-duration: 130ms; }
+  .letter-slot:hover > span {
+    transform: scale(.978,1.155);
+    transition: transform 195ms cubic-bezier(.18,.82,.28,1.1);
+  }
+  .letter-slot:has(+ .letter-slot:hover) > span, .letter-slot:hover + .letter-slot > span {
+    transform: scale(.995,1.038);
+    transition: transform 240ms cubic-bezier(.22,1.16,.32,1);
+  }
 }
 .editorial-band { margin-top: var(--section-space); scroll-margin-top: 90px; }
 .editorial-works { margin-top: 0; }
@@ -464,8 +481,7 @@
     translate: 0 .55rem;
     transition: opacity .16s ease-out, visibility 0s .16s, translate .16s ease-in;
   }
-  .editorial-work-film video { clip-path: inset(0 100% 0 0); transition: clip-path 380ms cubic-bezier(.24,.72,.2,1); }
-  .editorial-work-film video[data-playing] { clip-path: inset(0); }
+  .editorial-work-film video[data-playing] { animation: soft-scan 340ms cubic-bezier(.24,.72,.2,1); }
   .milestone-symbol { transition: color .2s ease, scale .3s ease; }
   .editorial-timeline-row:is(:hover, :focus-within) .milestone-symbol { scale: 1.18; }
   .editorial-timeline-arrow svg { transition: transform 180ms ease-out; }

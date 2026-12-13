@@ -31,10 +31,10 @@ export function useListingMotion(items: readonly unknown[]) {
       const nearby = old && old.bottom > 0 && old.top < innerHeight;
       const start = nearby
         ? { transform: `translate(${old.x - box.x}px, ${old.y - box.y}px) scale(${old.width / box.width})` }
-        : { transform: "translateY(24px)", clipPath: "inset(0 0 85% 0)" };
+        : { transform: "translateY(24px) scale(.99,.94)" };
       const animation = card.animate([
         { transformOrigin: "0 0", ...start },
-        { transformOrigin: "0 0", transform: "none", clipPath: "inset(0)" },
+        { transformOrigin: "0 0", transform: "none" },
       ], { duration: 350, delay: Math.min(effects.length * 38, 114), fill: "backwards", easing: "cubic-bezier(.22,.74,.22,1)" });
       animation.id = "listing-layout";
       effects.push(animation);

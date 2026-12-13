@@ -10,9 +10,18 @@ function translateNode(node:ReactNode,translate:(text:string)=>string):ReactNode
   // Leave native language names and quoted proper names as authored.
   if(element.props['data-localize']==='off')return node;
   const props:Record<string,unknown>={};
-  for(const attr of ['title','placeholder','aria-label','aria-description','alt'])if(typeof element.props[attr]==='string')props[attr]=translate(element.props[attr] as string);
-  if(element.props.children!==undefined)props.children=translateNode(element.props.children as ReactNode,translate);
-  return cloneElement(element,props);
+  for(const attr of ['title','placeholder','aria-label','aria-description','alt']){
+    const value=element.props[attr];
+    if(typeof value!=='string')continue;
+    const translated=translate(value);
+    if(translated!==value)props[attr]=translated;
+  }
+  const children=element.props.children as ReactNode;
+  if(children!==undefined){
+    const result=translateNode(children,translate);
+    if(result!==children)props.children=result;
+  }
+  return Object.keys(props).length ? cloneElement(element,props) : element;
 }
 export function Localized({children}:{children:ReactNode}){
   const {translate}=useSiteLanguage();

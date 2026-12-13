@@ -312,8 +312,14 @@ export default function Home() {
 
       <section className="editorial-hero" aria-labelledby="hero-title">
         <p className="editorial-hero-overline mono-label">{t.heroEyebrow}</p>
-        <h1 id="hero-title" className="editorial-statement" lang="en" translate="no" data-localize="off">
-          <span>SPRING</span>{" "}<span>YEARN</span>
+        <h1 id="hero-title" className="editorial-statement" aria-label="SPRING YEARN" lang="en" translate="no" data-localize="off">
+          {["SPRING", "YEARN"].map((word, row) => (
+            <span key={word} aria-hidden="true">
+              {row > 0 && " "}{[...word].map((letter, index) => (
+                <span className="letter-slot" key={index}><span>{letter}</span></span>
+              ))}
+            </span>
+          ))}
         </h1>
       </section>
 

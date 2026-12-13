@@ -57,8 +57,9 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
     const group = document.getElementById(software);
     const forward = software === "davinci";
     const slide = group?.animate([
-      { translate: forward ? "3rem 0" : "-3rem 0", clipPath: forward ? "inset(0 0 0 92%)" : "inset(0 92% 0 0)" },
-      { translate: "0 0", clipPath: "inset(0)" },
+      { transform: `translateX(${forward ? 100 : -100}vw) scaleX(.93)` },
+      { transform: `translateX(${forward ? -4 : 4}px) scaleX(1.012)`, offset: .84 },
+      { transform: "none" },
     ], { duration: 380, easing: "cubic-bezier(.22,.74,.22,1)" });
     return () => slide?.cancel();
   }, [software]);

@@ -1,7 +1,7 @@
 "use client";
 import { Localized } from "../localized";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent } from "react";
 import Link from "../page-motion";
 import { ArrowUpRight, LockKeyhole, X } from "lucide-react";
 import type { LabExperiment } from "../lab-data";
@@ -33,13 +33,20 @@ const copy = {
   },
 };
 
-export function LabDownload({ project, language, recordDownload, showShare = true }: {
+export function LabDownload({ project, language, recordDownload, showShare = true, deferDialog = false }: {
   project: Pick<LabExperiment, "id" | "title">;
   showShare?: boolean;
+  deferDialog?: boolean;
   language: "en" | "zh";
   recordDownload: (projectId: string) => Promise<void>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // Build each list card's dialog only on its first request. Keep it mounted
+  // for repeat opens, native focus management and the existing form reset.
+  const [openCount, requestOpen] = useReducer((count: number) => count + 1, 0);
+  useLayoutEffect(() => {
+    if (openCount && !dialog.current?.open) dialog.current?.showModal();
+  }, [openCount]);
   const controller = useRef<AbortController | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
@@ -52,7 +59,7 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
     const openLinkedProject = () => {
       const requested = new URL(window.location.href).searchParams.get("project");
       if (requested === project.id.toLowerCase()) {
-        if (!dialog.current?.open) { setMessage(null); dialog.current?.showModal(); }
+        if (!dialog.current?.open) { setMessage(null); requestOpen(); }
       } else if (dialog.current?.open) dialog.current.close();
     };
     openLinkedProject();
@@ -123,10 +130,10 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
     <div className="lab-download">
       <button ref={trigger} className="lab-download-button" type="button"
         aria-haspopup="dialog" aria-label={project.title + " — " + t.download}
-        onClick={() => { setMessage(null); dialog.current?.showModal(); }}>
+        onClick={() => { setMessage(null); requestOpen(); }}>
         <LockKeyhole aria-hidden="true" /><span>{t.download}</span>
       </button>
-      <dialog ref={dialog} className="lab-download-dialog" aria-labelledby={project.id + "-download-title"}
+      {(!deferDialog || openCount > 0) && <dialog ref={dialog} className="lab-download-dialog" aria-labelledby={project.id + "-download-title"}
         aria-describedby={project.id + "-download-notice"} onClose={cleanup}>
         <CursorMark inDialog />
         <button type="button" className="lab-dialog-close" aria-label={t.close} onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button>
@@ -147,7 +154,7 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
         <p role="status" aria-live="polite">{message ? t[message] : ""}</p>
         <Link href="/#contact" className="text-link" onClick={() => dialog.current?.close()}>{t.contact}<ArrowUpRight aria-hidden="true" /></Link>
         {showShare && <LabShare id={project.id} title={project.title} language={language} onNavigate={() => dialog.current?.close()} />}
-      </dialog>
+      </dialog>}
     </div>
   )}</Localized>;
 }

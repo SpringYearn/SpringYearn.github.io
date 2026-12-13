@@ -192,7 +192,7 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
             </time>
           </button>
         </PopoverTrigger>
-        <PopoverContent
+        {summaryOpen && <PopoverContent
           className="status-update-panel"
           side="top"
           align="start"
@@ -236,7 +236,7 @@ export function SiteStatus({ language }: { language: "en" | "zh" }) {
               ))}
             </ol>
           </details>
-        </PopoverContent>
+        </PopoverContent>}
       </Popover>
       <button
         type="button"

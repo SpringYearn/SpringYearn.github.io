@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Resource cards now fold into tabs. LAB notes open on each tool’s page."
+      "Letters in the homepage title stretch on hover. Page transitions are smoother and softer at the edges."
     ],
     "zh": [
-      "資源卡片會縮成分頁，LAB 開發紀錄可直接在工具詳情頁展開。"
+      "首頁標題新增逐字伸展效果，換頁更流暢，轉場邊緣也更柔和。"
     ]
   },
   "releases": [
+    {
+      "version": "V.142",
+      "date": "2026-12-13",
+      "en": ["Letters in the homepage title stretch on hover. Page transitions are smoother and softer at the edges."],
+      "zh": ["首頁標題新增逐字伸展效果，換頁更流暢，轉場邊緣也更柔和。"]
+    },
     {
       "version": "V.141",
       "date": "2026-12-13",

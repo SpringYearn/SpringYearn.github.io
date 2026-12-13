@@ -1,7 +1,7 @@
 "use client";
 import { Localized } from "../localized";
 
-import { useEffect, useMemo } from "react";
+import { memo, useEffect, useMemo } from "react";
 import Link, { useListingOption } from "../page-motion";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
@@ -14,6 +14,9 @@ import { ResourceSections } from "../resources/resource-sections";
 import { useListingMotion } from "../use-listing-motion";
 import { SortSelect } from "../sort-select";
 import { sortLabProjects, type LabSortDirection, type LabSortKey } from "./project-sort";
+
+// A totals refresh must not rebuild every password dialog.
+const CardDownload = memo(LabDownload);
 
 const shortDescriptions: Record<string, Record<Locale, string>> = summaries;
 const copy = {
@@ -88,7 +91,7 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
             const label = estimate ? "Estimated downloads" : t.downloadTotal;
             return (
               <article className="lab-card" key={experiment.id} id={experiment.id.toLowerCase()}
-                data-lab-platform={experiment.platform ?? "resolve"} data-reveal>
+                data-lab-platform={experiment.platform ?? "resolve"}>
                 <div className="lab-card-top">
                   <span className="lab-date">
                     <time dateTime={experiment.date.created}>{experiment.date.created.replaceAll("-", ".")}</time>
@@ -103,13 +106,13 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
                   <h2>
                     <Link className="lab-card-link" href={`/share/lab/${experiment.id.toLowerCase()}/`}
                       prefetch={false} aria-label={`${experiment.title} — View details`}>
-                      <span data-localize="off">{experiment.title}</span>
+                      <span data-localize="off" data-reveal>{experiment.title}</span>
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </h2>
                   <p data-localize="off">{shortDescriptions[experiment.id]?.[locale] ?? experiment.type}</p>
                 </div>
-                <LabDownload project={experiment} language={language} recordDownload={recordDownload} />
+                <CardDownload project={experiment} language={language} recordDownload={recordDownload} deferDialog />
               </article>
             );
           })}

@@ -46,10 +46,10 @@ test("all eight original records and the full checkpoint survive the new LAB pro
   assert.equal(records[12].platform, "blender");
 });
 
-test("V.141 extends V.140 without changing existing releases or date automation", () => {
-  const before = JSON.parse(execFileSync("git", ["show", "3b17a3c322e0bfee011a6c10d074cd0ea9f801da:site-history.json"], { encoding: "utf8" }));
+test("V.142 extends V.141 without changing existing releases or date automation", () => {
+  const before = JSON.parse(execFileSync("git", ["show", "0d6beeac2bcc0e6ec20a425267fb7e8ac353a6c0:site-history.json"], { encoding: "utf8" }));
   const after = JSON.parse(read("site-history.json"));
-  assert.equal(after.releases[0].version, "V.141");
+  assert.equal(after.releases[0].version, "V.142");
   assert.deepEqual(after.releases.slice(1), before.releases);
   for (const key of ["initialLastUpdated", "previousReleaseCommit", "timeZone"]) {
     assert.equal(after[key], before[key]);
@@ -73,5 +73,6 @@ test("homepage is an entrance and all LAB navigation resolves to existing routes
   const header = read("app/header-controls.tsx");
   assert.match(header, /selectResource\(null\)/);
   for (const href of ["/#top", "/work/", "/resources/", "/whiteboard/", "/#contact"]) assert.ok(header.includes('"' + href + '"'));
-  assert.match(lab, /<LabDownload project=\{experiment\}/);
+  assert.match(lab, /const CardDownload = memo\(LabDownload\)/);
+  assert.match(lab, /<CardDownload project=\{experiment\} language=\{language\} recordDownload=\{recordDownload\}/);
 });

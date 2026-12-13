@@ -50,10 +50,6 @@ export function SiteCursor() {
         resetMark(activeMark);
         activeMark = nextMark;
       }
-      if (root.hasAttribute("data-route-motion")) {
-        root.style.setProperty("--pointer-x", `${point.x}px`);
-        root.style.setProperty("--pointer-y", `${point.y}px`);
-      }
       activeMark.style.setProperty("--cursor-x", `${point.x}px`);
       activeMark.style.setProperty("--cursor-y", `${point.y}px`);
       // Avoid a document-wide :has(:hover) check on every pointer crossing.
