@@ -42,6 +42,7 @@ export const styleFragment = /* glsl */ `
   ${styleIds}
   varying vec2 st;
   uniform sampler2D surface, letters, photo;
+  uniform vec3 wordLine;
   uniform int style;
   uniform float seconds, dark, hasPhoto;
 
@@ -100,31 +101,33 @@ export const styleFragment = /* glsl */ `
   vec4 renderStyle() {
     vec2 q = st, p = st / px, z = st - .5;
     float grain = hash(floor(p*2.)) - .5;
-    float signArea = smoothstep(.195, .254, st.y);
-    vec3 textColor = mix(ink, vec3(.94,.97,.9), dark);
+    // Use the same inks and lighting on both parts of the logo. Only the
+    // frequency and displacement need to adapt to the thin type strokes.
+    float symbol = smoothstep(-.018,.018,dot(wordLine,vec3(z,1.)));
+    float detail = mix(.46,1.,symbol);
     float tick = floor(seconds*12.);
     float torn = noise(vec2(p.y*.7,p.x*.4))-.5;
-    float cell = 3.6;
+    float cell = 3.6*detail;
     float jump = 0.;
 
     if (style == FX_fisheye) {
       float r = dot(z,z);
       q = .5 + z * (.57 + 2.95*r);
     } else if (style == FX_pixel) {
-      q = mix(st, (floor(p/cell)+.5) * cell * px, signArea);
+      q = (floor(p/cell)+.5)*cell*px;
     } else if (style == FX_glitch) {
       float line = hash(vec2(floor(p.y/5.),tick));
       float strip = hash(vec2(floor(p.y/15.),floor(tick/3.)));
-      jump = (step(.81,line)*(line-.9)*116. + step(.86,strip)*6.) * signArea;
+      jump = (step(.81,line)*(line-.9)*116. + step(.86,strip)*6.) * mix(.16,1.,symbol);
       q.x += px.x * jump;
       if (abs(jump)>4.) q = (floor(q/(px*2.5))+.5)*px*2.5;
     } else if (style == FX_vhs) {
       q.x += px.x * (.9*(hash(vec2(floor(p.y),tick))-.5)
-                   + 2.2*exp(-.42*abs(p.y-270.*fract(seconds*.28)))) * signArea;
+                   + 2.2*exp(-.42*abs(p.y-270.*fract(seconds*.28)))) * detail;
     } else if (style == FX_collage) {
-      q += (torn + grain*.66)*px*1.45*signArea;
+      q += (torn + grain*.66)*px*1.45*detail;
     } else if (style == FX_watercolor || style == FX_impasto) {
-      q += vec2(noise(p*.19),noise(p*.22+14.)) * px * 2.1*signArea - px*1.05*signArea;
+      q += vec2(noise(p*.19),noise(p*.22+14.)) * px * 2.1*detail - px*1.05*detail;
     }
 
     vec4 tex = texture2D(surface, q);
@@ -133,63 +136,67 @@ export const styleFragment = /* glsl */ `
     // Two broad studio lights give the large, planar front a tonal range.
     float light = clamp(.47 + dot(n,vec3(-.32,.45,.1)) + (q.y-.5)*.85
                       + .25*sin(q.x*9. + q.y*6. + n.x*2.) - .13*cos(q.y*16.-q.x*3.), .035, .98);
+    // Spread the lights across the name instead of leaving it in the lower shadow.
+    float typeLight = .56 + .27*sin(q.x*16. + 2.*n.x) + .16*cos(39.*q.y+8.*q.x) + .14*n.y;
+    light = mix(clamp(typeLight,.09,.96),light,symbol);
     float side = smoothstep(.36,.91,abs(n.z));
     vec3 c;
 
     if (style == FX_halftone) {
-      float dotInk = dots(rot(.49)*p, 4.35, mix(.565,.102,light));
+      float dotInk = dots(rot(.49)*p, 4.35*mix(.62,1.,symbol), mix(.565,.102,light));
+      dotInk *= 1.-.19*dark*(1.-symbol);
       c = mix(paper, vec3(.07,.125,.23), dotInk);
-      c = mix(c, ink, rim(q,1.)*.76);
+      c = mix(c, ink, rim(q,detail)*.76*detail);
     } else if (style == FX_rgb) {
-      vec2 offset = vec2(2.9,-.85)*px * (.18+.82*signArea);
+      vec2 offset = vec2(2.9,-.85)*px * detail;
       return splitInk(q,offset, vec3(.82+.18*light,.91,1.));
     } else if (style == FX_cel) {
       c = mix(vec3(.115,.37,.31),vec3(.49,.79,.6),step(.36,light));
       c = mix(c,vec3(.88,1.,.79),step(.74,light));
-      c = mix(c,ink,max(rim(q,1.45),1.-side));
+      c = mix(c,ink,max(rim(q,1.45*detail),1.-side)*detail);
     } else if (style == FX_risograph) {
-      vec2 slip = px * vec2(1.75,1.15) * signArea;
+      vec2 slip = px * vec2(1.75,1.15) * detail;
       float redPlate = cover(q-slip), cyanPlate = cover(q+slip);
       float fiber = noise(p*vec2(.095,1.9))-.5;
       float redInk = clamp(light+grain*.32+fiber*.28+.17,0.,1.);
-      float cyanInk = .38+.62*dots(rot(-.34)*p,2.85,.49-.32*light);
+      float cyanInk = .38+.62*dots(rot(-.34)*p,2.85*mix(.68,1.,symbol),.49-.32*light);
       c = paper * mix(vec3(1.),vec3(1.,.145,.29),redPlate*redInk);
       c *= mix(vec3(1.),vec3(.035,.64,.89),cyanPlate*cyanInk*(1.24-.76*light));
       c += grain*.15 + fiber*.105;
       a = max(a,max(redPlate,cyanPlate));
     } else if (style == FX_glitch) {
-      vec4 signal = splitInk(q,vec2(abs(jump)>.2?4.5:1.1,0.)*px*signArea,vec3(.68,1.,.94));
+      vec4 signal = splitInk(q,vec2(abs(jump)>.2?4.5:1.1,0.)*px*mix(.27,1.,symbol),vec3(.68,1.,.94));
       float block = hash(floor(p/vec2(14.,6.))+tick);
       if (block > .84) signal.rgb = signal.a * (block>.93?vec3(.83,.16,.88):vec3(.07,.9,.94));
-      float ghost = cover(q+vec2(jump*.8+3.,0.)*px)*.33*signArea*(1.-signal.a);
-      return mix(layer(textColor,a),signal + layer(vec3(.68,.28,.98),ghost),signArea);
+      float ghost = cover(q+vec2(jump*.8+3.,0.)*px)*.33*detail*(1.-signal.a);
+      return signal + layer(vec3(.68,.28,.98),ghost);
     } else if (style == FX_vhs) {
       float scan = .73 + .23*cos(p.y*2.45);
       float snow = hash(floor(p)+tick*43.)-.5;
-      vec4 signal = splitInk(q,vec2(1.65,.2)*px,vec3(.36,1.,.75));
+      vec4 signal = splitInk(q,vec2(1.65,.2)*px*detail,vec3(.36,1.,.75));
       signal.rgb += (1.-dark)*signal.a*vec3(.025,.31,.26);
       signal.rgb *= scan + snow*.28;
       signal.rgb += signal.a * vec3(.13,.055,.15) * smoothstep(.5,1.,light);
-      float bleed = .21*cover(q+px*vec2(3.4,0.))*(1.-signal.a);
-      return mix(layer(textColor,a),signal + layer(vec3(.39,.93,.76),bleed),signArea);
+      float bleed = .21*cover(q+px*vec2(3.4,0.)*detail)*(1.-signal.a);
+      return signal + layer(vec3(.39,.93,.76),bleed);
     } else if (style == FX_chrome) {
       vec2 r = z + .25*n.xy;
       float wave = sin(12.*r.x+cos(r.y*9.+seconds*1.6))*.84 + sin(7.*r.y-.8*seconds);
       float band = .5+.5*sin(18.*r.y + wave*2.4 + n.y*3.);
       c = mix(vec3(.035,.04,.105),vec3(.9,.94,1.),pow(band,.68));
       c = mix(c,vec3(.78,1.,.035),smoothstep(.64,.68,band)*(1.-smoothstep(.77,.86,band)));
-      c += .75*pow(max(0.,1.-abs(2.*band-.34)),12.) + .66*rim(q,1.15);
+      c += .75*pow(max(0.,1.-abs(2.*band-.34)),12.) + .66*rim(q,1.15*detail);
     } else if (style == FX_glass) {
       vec2 bevel = vec2(cover(q-px*vec2(3,0))-cover(q+px*vec2(3,0)),
                         cover(q-px*vec2(0,3))-cover(q+px*vec2(0,3)));
       vec2 refractUV = z + .06*bevel + .1*n.xy;
       float streak = refractUV.x - .62*refractUV.y + .04*n.x;
       float reflection = .7*exp(-125.*pow(abs(streak+.14),2.)) + .28*exp(-400.*pow(abs(streak-.21),2.));
-      float edge = max(rim(q,1.15),1.-side);
+      float edge = max(rim(q,1.15*detail),1.-side);
       c = mix(vec3(.095,.31,.42),vec3(.62,.88,1.),dark) + grain*.052;
       c += .17*bevel.y + reflection*.39;
       c = mix(c,mix(vec3(.12,.38,.46),vec3(.96,1.,1.),dark),edge);
-      a *= min(1.,.32 + .52*edge + .23*length(bevel) + .36*reflection + .42*(1.-signArea));
+      a *= min(1.,.32 + .52*edge + .23*length(bevel) + .36*reflection + .26*(1.-symbol));
     } else if (style == FX_grain) {
       float sun = noise(z*4.+n.x)*.38+.54+.45*sin(9.*z.y + 4.*z.x + n.x);
       c = mix(vec3(.31,.26,.98),vec3(.97,.55,.78),smoothstep(.29,.9,sun));
@@ -202,12 +209,13 @@ export const styleFragment = /* glsl */ `
       float level = floor(light*2.95 + threshold);
       c = level < .5 ? vec3(.17,.13,.42) : level < 1.5 ? vec3(.49,.32,.81) :
           level < 2.5 ? vec3(.94,.48,.65) : vec3(1.,.87,.55);
-      a = mix(a,step(.45,a),signArea);
+      a = mix(a,step(.45,a),mix(.65,1.,symbol));
     } else if (style == FX_duotone) {
-      c = mix(vec3(.115,.108,.53),vec3(1.,.55,.27),smoothstep(.22,.81,light));
+      vec3 indigo = mix(vec3(.115,.108,.53),vec3(.30,.27,.88),dark*(1.-symbol));
+      c = mix(indigo,vec3(1.,.55,.27),smoothstep(.22,.81,light));
     } else if (style == FX_collage) {
       // Three separate cut edges, a cropped still from the artist's own work and tape.
-      vec2 shift = vec2(3.,-4.) * px * signArea;
+      vec2 shift = vec2(3.,-4.) * px * mix(.32,1.,symbol);
       float sheet = cover(q-shift), shadow = cover(q-shift*1.7);
       vec2 cut = rot(-.43)*z;
       float ripped = step(.025 + torn*.026,cut.y);
@@ -233,17 +241,18 @@ export const styleFragment = /* glsl */ `
       c = mix(c,vec3(1.,.71,.235),smoothstep(.49,.96,pigment));
       c += .50*(ridge-.44) + .21*(paint-.45) + .18*max(0.,noise(stroke*vec2(.33,1.6))-.45);
     } else if (style == FX_ascii) {
-      vec2 glyphSize = vec2(5.5,7.);
+      vec2 glyphSize = vec2(5.5,7.)*detail;
       vec2 grid = p / glyphSize;
       vec2 tile = (floor(grid)+.5)*glyphSize*px;
-      float fill = mix(cover(tile),around(tile,2.),.62);
+      float fill = mix(cover(tile),around(tile,2.*detail),.62);
       float value = floor(clamp(fill*(.50+.45*light+.20*hash(floor(grid))),0.,.999)*12.);
       vec2 glyph = (vec2(value,0.)+fract(grid))/vec2(12.,1.);
       float glyphInk = texture2D(letters,glyph).a;
       c = mix(vec3(.01,.18,.11),vec3(.63,1.,.76),dark);
-      a = mix(a,min(1.,sqrt(glyphInk)*1.17) * step(.12,fill),signArea);
+      float printInk = min(1.,sqrt(glyphInk)*1.17) * step(.12,fill);
+      a = mix(a*(.34+.66*printInk),printInk,symbol);
     } else if (style == FX_thermal) {
-      c = heat(clamp(light*.78 + .22*noise(p*.047) - rim(q,2.5)*.24,0.,1.));
+      c = heat(clamp(light*.78 + .22*noise(p*.047) - rim(q,2.5*detail)*.24*detail,0.,1.));
     } else if (style == FX_bloom) {
       float halo = 0.;
       for (int i=0; i<12; i++) {
@@ -257,34 +266,34 @@ export const styleFragment = /* glsl */ `
       vec3 ember = mix(vec3(.62,.06,.07),vec3(1.,.57,.19),light);
       c = mix(coral,mix(ember,core,dark),a);
       c += vec3(1.,.45,.27) * glow * (.17 + dark*.36);
-      a = max(a, .83*glow*signArea);
+      a = max(a, .83*glow*detail);
     } else if (style == FX_isometric) {
       c = mix(vec3(.21,.46,.36),vec3(.86,.98,.71),smoothstep(.36,.77,-n.x)*.82+.18*light);
       c -= .16 * rim(q,1.);
     } else if (style == FX_engraving) {
       float line = hatch((p.y-.5*p.x+2.1*sin(p.x*.086)+torn*.45)/3.45,.42-.32*light);
       float crossLine = hatch((p.y+.8*p.x+.76*sin(p.y*.2))/3.3,max(-.1,.35-.61*light));
-      c = mix(paper,ink,max(max(line,crossLine),rim(q,.92)));
+      float engraved = max(max(line,crossLine),rim(q,.92*detail)*detail);
+      c = mix(paper,ink,engraved*(1.-.23*dark*(1.-symbol)));
     } else if (style == FX_fisheye) {
       float ring = length(z+.065*n.xy);
       c = mix(vec3(.045,.26,.56),vec3(.24,.83,1.),smoothstep(.03,.36,ring));
       c += .49*pow(1.-abs(2.*ring-.64),12.) + .27*light;
       c += .45*rim(q,1.);
       c = mix(vec3(.03,.10,.28)+c*vec3(.38,.44,.58),c,dark);
-      c = mix(textColor,c,smoothstep(.195,.254,q.y));
     } else {
       float pool = .54*noise(p*.036)+.29*noise(p*.1)+.17*noise(p*.42);
-      float diffusion = around(q+(pool-.5)*px*5.,1.6);
+      float diffusion = around(q+(pool-.5)*px*5.*detail,1.6*detail);
       float stain = max(0.,1.-abs(pool-.48)*22.);
       c = mix(vec3(.16,.45,.69),vec3(.75,.91,.72),smoothstep(.26,.74,pool));
       c = mix(c,vec3(.98,.55,.52),smoothstep(.69,1.16,light*.59+pool));
-      c -= .21*stain + .24*rim(q,1.55) - grain*.076;
-      a = mix(a,max(a*(.74+.24*pool),diffusion*(.48+pool*.4)),signArea);
+      c -= .21*stain + .24*rim(q,1.55*detail) - grain*.076;
+      a = max(a*(.74+.24*pool),diffusion*(.48+pool*.4)*detail);
     }
 
-    // Preserve the small lettering in the model when a print cell exceeds a stem.
-    if (style != FX_isometric && style != FX_fisheye)
-      c = mix(textColor,c,signArea);
+    // Contrast compensation keeps the original hues in both theme palettes.
+    c *= mix(vec3(.72),vec3(1.),max(dark,symbol));
+    c += (1.-symbol)*dark*.13*(1.-c);
     return layer(c,a);
   }
   void main() { gl_FragColor = renderStyle(); }

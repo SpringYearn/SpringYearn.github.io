@@ -236,6 +236,27 @@
   border: 0;
   border-radius: var(--radius);
 }
+html:not(.has-art-cursor) .spring-logo-switch { cursor: pointer; }
+body .editorial-logo .spring-logo .spring-logo-switch {
+  --control-surface: transparent;
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  touch-action: manipulation;
+}
+body .editorial-logo .spring-logo.is-rendered .spring-logo-switch { display: block; }
+.editorial-logo .spring-logo .spring-logo-switch:focus-visible { outline: none; }
+.editorial-logo .spring-logo-switch:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: auto 34% 2%;
+  height: 2px;
+  background: var(--accent);
+}
 .editorial-brand-copy h3, .editorial-practice h3 {
   margin: 0 0 clamp(1.25rem, 2.1vw, 2rem);
   font-size: var(--section-heading-size);

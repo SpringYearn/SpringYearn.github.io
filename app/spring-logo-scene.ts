@@ -3,7 +3,8 @@ import {
   ShaderMaterial, Texture, TextureLoader, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { blendDuration, logoFrame, logoStyles, logoTilt } from "./logo-cycle";
+import { logoSensor } from "./logo-orientation";
+import { blendDuration, LogoPlayback, logoStyles, logoTilt } from "./logo-cycle";
 import { blendFragment, modelFragment, modelVertex, screenVertex, styleFragment } from "./logo-shaders";
 
 function glyphAtlas() {
@@ -32,11 +33,14 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     style: -1, tick: -1,
   }));
   const letters = glyphAtlas();
+  const wordLine = new Vector3();
+  const baseline = new Vector3();
+  const horizontal = new Vector3();
   const paint = new ShaderMaterial({
     vertexShader: screenVertex, fragmentShader: styleFragment,
     depthTest: false, depthWrite: false, blending: NoBlending,
     uniforms: {
-      surface: { value: surface.texture }, style: { value: 0 }, seconds: { value: 0 }, dark: { value: 1 },
+      wordLine: { value: wordLine }, surface: { value: surface.texture }, style: { value: 0 }, seconds: { value: 0 }, dark: { value: 1 },
       letters: { value: letters }, photo: { value: null as Texture | null }, hasPhoto: { value: 0 },
     },
   });
@@ -100,15 +104,25 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = reduced.matches;
   let visible = false, lost = false, badShader = false;
   let frame = 0, timer = 0, needsSurface = true;
-  let elapsed = 0, started: number | null = null, last = 0;
+  let playback = new LogoPlayback();
+  let last = 0, effectTime = 0, hovering = false;
+  const sensor = logoSensor((x, y) => {
+    if (hovering || !active() || reduceMotion) return;
+    const tilt = logoTilt(x, y);
+    if (Math.abs(tilt.pitch - target.pitch) + Math.abs(tilt.yaw - target.yaw) < .002) return;
+    target = tilt;
+    requestFrame();
+  });
   let pitch = 0, yaw = 0, lastIso = -1;
   let target = logoTilt(.5, .5);
   let pointer: { x: number; y: number } | null = null;
   const active = () => !disposed && visible && !document.hidden && !lost && !badShader;
   renderer.debug.onShaderError = (gl, program, vs, fs) => {
     badShader = true;
+    sensor.sync(false);
     host.classList.remove("is-rendered");
     console.warn("Logo shader unavailable", gl.getProgramInfoLog(program), gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs));
   };
@@ -136,34 +150,54 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     invalidate();
   }
   function center() {
+    hovering = false;
     pointer = null;
     target = logoTilt(.5, .5);
     requestFrame();
   }
+  function leave(event: PointerEvent) {
+    if (event.pointerType === "mouse") center();
+  }
   function follow(event: PointerEvent) {
-    if (reduced.matches || event.pointerType !== "mouse" || event.buttons) return;
+    if (reduceMotion || event.pointerType !== "mouse" || event.buttons) return;
+    hovering = true;
     pointer = { x: event.clientX, y: event.clientY };
     requestFrame();
   }
+  function tick(now: number) {
+    const delta = last && !reduceMotion ? now - last : 0;
+    last = now;
+    effectTime += delta;
+    return playback.step(delta, reduceMotion);
+  }
+  function advance() {
+    if (!active()) return;
+    tick(performance.now());
+    playback.next(reduceMotion);
+    requestFrame();
+    void sensor.enableOnTap();
+  }
   function syncClock() {
     const now = performance.now();
-    if (started !== null) elapsed += now - started;
-    started = null;
+    if (last) tick(now);
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     clearTimeout(timer);
-    last = now;
+    sensor.sync(active() && !reduceMotion);
+    last = active() ? now : 0;
     if (active()) {
-      if (!reduced.matches) started = now;
       requestFrame();
     } else {
       center();
     }
   }
-  function preferenceChanged() {
+  function preferenceChanged(event: MediaQueryListEvent) {
+    // Change the pose, scheduler and sensor subscription together, even if a
+    // render was already queued when the browser changed its motion setting.
+    reduceMotion = event.matches;
     center();
-    pitch = yaw = elapsed = 0;
-    started = null;
+    pitch = yaw = last = effectTime = 0;
+    playback = new LogoPlayback();
     needsSurface = true;
     syncClock();
   }
@@ -192,9 +226,7 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     if (!active()) return;
     const now = performance.now();
     const delta = Math.max(0, now - last);
-    last = now;
-    const { current, next, time, blend: progress, iso, remaining } =
-      logoFrame(elapsed + (started === null ? 0 : now - started), reduced.matches);
+    const { current, next, blend: progress, iso, remaining } = tick(now);
     const name = logoStyles[current];
 
     if (pointer) {
@@ -216,12 +248,20 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     if (dirty) {
       // The orthographic camera and equal foreshortening of all three axes
       // produce a true isometric view, eased in and out on the same timeline.
+      const tilt = 1 - .42 * iso;
       model.rotation.set(
-        -.085 * (1-iso) + Math.atan(1/Math.sqrt(2)) * iso + pitch,
-        -.135 * (1-iso) - Math.PI/4 * iso + yaw,
+        -.085 * (1-iso) + Math.atan(1/Math.sqrt(2)) * iso + pitch * tilt,
+        -.135 * (1-iso) - Math.PI/4 * iso + yaw * tilt,
         -.025 * (1-iso),
       );
-      model.scale.set(1 - .075 * iso, 1 - .075 * iso, 1 + iso * 1.35);
+      model.scale.set(1 - .075 * iso, 1 - .075 * iso, 1.18 + iso * 1.17);
+      // Project the gap between symbol and lettering into the orthographic view.
+      // The smaller texture scale stays on the letters even at steep angles.
+      model.updateMatrix();
+      horizontal.setFromMatrixColumn(model.matrix, 0);
+      baseline.set(0, -1, 0).applyMatrix4(model.matrix);
+      wordLine.set(-horizontal.y, horizontal.x, 0).normalize();
+      wordLine.z = -wordLine.dot(baseline) / (camera.right - camera.left);
       renderer.setRenderTarget(surface);
       renderer.render(scene, camera);
       lastIso = iso;
@@ -235,8 +275,8 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
         invalidate();
       });
     }
-    const from = renderLayer(current, time, dirty);
-    const to = progress > 0 ? renderLayer(next, time, dirty) : from;
+    const from = renderLayer(current, effectTime, dirty);
+    const to = progress > 0 ? renderLayer(next, effectTime, dirty) : from;
     blend.uniforms.fromMap.value = from;
     blend.uniforms.toMap.value = to;
     blend.uniforms.progress.value = progress;
@@ -246,15 +286,13 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     if (badShader) return;
     // Shader compilation on first use can take a moment. Start counting
     // the first three seconds only after the first style is ready to show.
-    if (host.dataset.logoStyle === undefined && started !== null && !elapsed) {
-      started = performance.now();
-    }
+    if (host.dataset.logoStyle === undefined) last = performance.now();
     if (host.dataset.logoStyle !== name) {
       host.dataset.logoStyle = name;
       host.classList.add("is-rendered");
     }
 
-    if (reduced.matches) return;
+    if (reduceMotion) return;
     const delay = remaining - blendDuration;
     if (moving || delay < 16 || name === "chrome") {
       requestFrame();
@@ -288,10 +326,11 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
   visibility.observe(host);
   size.observe(host);
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  host.addEventListener("click", advance);
   host.addEventListener("pointermove", follow, { passive: true });
   host.addEventListener("pointerenter", follow, { passive: true });
-  host.addEventListener("pointerleave", center);
-  host.addEventListener("pointercancel", center);
+  host.addEventListener("pointerleave", leave);
+  host.addEventListener("pointercancel", leave);
   reduced.addEventListener("change", preferenceChanged);
   window.addEventListener("blur", center);
   document.addEventListener("visibilitychange", syncClock);
@@ -304,10 +343,12 @@ export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
     visibility.disconnect();
     size.disconnect();
     theme.disconnect();
+    sensor.sync(false);
+    host.removeEventListener("click", advance);
     host.removeEventListener("pointermove", follow);
     host.removeEventListener("pointerenter", follow);
-    host.removeEventListener("pointerleave", center);
-    host.removeEventListener("pointercancel", center);
+    host.removeEventListener("pointerleave", leave);
+    host.removeEventListener("pointercancel", leave);
     reduced.removeEventListener("change", preferenceChanged);
     window.removeEventListener("blur", center);
     document.removeEventListener("visibilitychange", syncClock);

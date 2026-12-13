@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "The 3D logo tilts with the cursor and cycles through 20 styles, one every three seconds."
+      "The logo and lettering now change together. Click for another style or tilt your phone to move the logo."
     ],
     "zh": [
-      "首頁 3D Logo 隨游標微微傾斜，20 種風格每 3 秒切換一次。"
+      "Logo 與字樣同步變換風格，點一下就能切換，手機也能隨傾斜角度轉動 Logo。"
     ]
   },
   "releases": [
+    {
+      "version": "V.147",
+      "date": "2026-12-14",
+      "en": ["The logo and lettering now change together. Click for another style or tilt your phone to move the logo."],
+      "zh": ["Logo 與字樣同步變換風格，點一下就能切換，手機也能隨傾斜角度轉動 Logo。"]
+    },
     {
       "version": "V.146",
       "date": "2026-12-14",

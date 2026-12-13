@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSiteLanguage } from "./site-language";
 
 export function SpringLogo() {
+  const { translate } = useSiteLanguage();
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = host.current;
@@ -24,8 +26,9 @@ export function SpringLogo() {
     return () => { disposed = true; observer.disconnect(); release?.(); };
   }, []);
   return (
-    <div ref={host} className="spring-logo" role="img" aria-label="SpringYearn">
-      <img className="spring-logo-fallback" src="/logo.png" alt="" draggable={false} />
+    <div ref={host} className="spring-logo">
+      <img className="spring-logo-fallback" src="/logo.png" alt="SpringYearn" draggable={false} />
+      <button className="spring-logo-switch" type="button" aria-label={translate("Switch SpringYearn logo style")} />
     </div>
   );
 }
