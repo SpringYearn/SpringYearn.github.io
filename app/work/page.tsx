@@ -10,6 +10,7 @@ import { useSiteLanguage } from "../site-language";
 import { projects, projectTitle, type Category, type Project } from "../portfolio-data";
 import { SiteStatus } from "../site-status";
 import { ForNever } from "../for-never";
+import { useListingMotion } from "../use-listing-motion";
 import { SortSelect } from "../sort-select";
 import { useVisibleVideo } from "../home-reel";
 import { projectDates } from "./project-dates";
@@ -91,6 +92,10 @@ export default function WorkArchive() {
     [filter, sortKey, sortDirection],
   );
 
+  const { grid, change } = useListingMotion(filteredProjects);
+  const order = change(sortDirection, setSortDirection);
+  const selectCategory = change(filter, setFilter);
+
   return <Localized>
     <main id="top" className="site-shell work-page">
       <ScrollProgress />
@@ -111,23 +116,23 @@ export default function WorkArchive() {
             {(["all", "editing", "3d", "drawing", "design"] as Category[]).map(category => (
               <Button key={category} type="button" variant="ghost" className="filter-button"
                 data-active={filter === category} aria-pressed={filter === category}
-                onClick={() => setFilter(category)}>
+                onClick={() => selectCategory(category)}>
                 {t.filters[category]}
               </Button>
             ))}
           </div>
         </div>
         <div className="lab-sort-controls work-sort-controls">
-          <SortSelect id="work-sort-key" label={t.sort} description={sortKey === "updated" ? t.dateNote : undefined} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
+          <SortSelect id="work-sort-key" label={t.sort} description={sortKey === "updated" ? t.dateNote : undefined} value={sortKey} options={t.sortKeys} onChange={change(sortKey, setSortKey)} />
           <fieldset className="lab-sort-direction">
             <legend className="sr-only">{t.direction}</legend>
-            <button type="button" aria-pressed={sortDirection === "asc"} onClick={() => setSortDirection("asc")}><ArrowUp aria-hidden="true" />{t.asc}</button>
-            <button type="button" aria-pressed={sortDirection === "desc"} onClick={() => setSortDirection("desc")}><ArrowDown aria-hidden="true" />{t.desc}</button>
+            <button type="button" aria-pressed={sortDirection === "asc"} onClick={() => order("asc")}><ArrowUp aria-hidden="true" />{t.asc}</button>
+            <button type="button" aria-pressed={sortDirection === "desc"} onClick={() => order("desc")}><ArrowDown aria-hidden="true" />{t.desc}</button>
           </fieldset>
           <span className="sr-only" role="status">{t.sorted} {t.sortKeys[sortKey]} / {sortDirection === "asc" ? t.asc : t.desc}</span>
         </div>
 
-        <div className="archive-spreads" data-length={filteredProjects.length === 1 ? "single" : "multiple"}>
+        <div ref={grid} className="archive-spreads" data-length={filteredProjects.length === 1 ? "single" : "multiple"}>
           {filteredProjects.map(project => {
             const title = projectTitle(project, locale);
             return (

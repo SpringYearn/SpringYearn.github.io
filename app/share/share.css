@@ -20,7 +20,19 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
-.share-art[data-kind="lab"] { aspect-ratio: 8 / 5; }
+.share-art[data-kind="lab"] { aspect-ratio: 8 / 5; align-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .lab-checkpoint, .lab-checkpoint-full { interpolate-size: allow-keywords; }
+    :is(.lab-checkpoint, .lab-checkpoint-full)::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 360ms cubic-bezier(.22,.78,.24,1), content-visibility 360ms allow-discrete;
+    }
+    :is(.lab-checkpoint, .lab-checkpoint-full)[open]::details-content { height: auto; }
+    .lab-checkpoint[data-bookmark]::details-content { transition: none; }
+  }
+}
 .share-art :is(img, video), .share-art > svg, .share-preview {
   display: block;
   width: 100%;
@@ -151,5 +163,6 @@
 .lab-demo-playback svg { width: 16px; height: 16px; fill: currentColor; }
 .share-art .lab-demo .lab-demo-playback:enabled:is(:hover, :focus-visible) { color: #c2d497; }
 @media (prefers-reduced-motion: no-preference) {
-  .lab-demo canvas { transition: opacity 220ms ease-out; }
+  .lab-demo canvas { clip-path: inset(0 100% 0 0); transition: clip-path 340ms cubic-bezier(.22,.74,.22,1); }
+  .lab-demo canvas[data-ready] { clip-path: inset(0); }
 }

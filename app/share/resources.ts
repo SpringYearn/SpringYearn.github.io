@@ -21,6 +21,7 @@ export function sharedResource(kind: string, id: string) {
       kind, id, title: project.title, code: project.id,
       label: project.platform === "blender" ? "Blender" : "DaVinci Resolve / Fusion",
       summary, available,
+      notes: { type: project.type, status: project.status, body: project.body, history: project.history, checkpoint: project.checkpoint },
       description: summary.en + (available ? " For authorized testers only." : " Research project. No public download."),
     } as const;
   }

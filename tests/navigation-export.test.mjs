@@ -31,6 +31,25 @@ test("static navigation can fetch every route segment without a document reload"
   }
 });
 
+test("each illustrated choice has one matching compact tab and the marker follows the active list", () => {
+  const hub = read("resources/index.html");
+  const ids = ["project-files", "lab"];
+  for (const active of ids) {
+    const page = read(active + "/index.html");
+    const tabs = [...page.matchAll(/<a\b[^>]*class="resource-tab [^"]+"[^>]*>[\s\S]*?<\/a>/g)];
+    assert.equal(tabs.length, ids.length);
+    for (const [index, id] of ids.entries()) {
+      const label = hub.match(new RegExp('<span[^>]*id="resource-label-' + id + '"[^>]*>([^<]+)</span>'))?.[1];
+      const tab = tabs[index][0];
+      assert.ok(label && tab.includes(`class="resource-tab-label">${label}</span>`));
+      assert.ok(tab.includes(`href="/resources/#${id}"`));
+      assert.ok(tab.includes('class="resource-tab-symbol"'));
+      assert.equal(tab.includes('aria-current="page"'), active === id);
+      assert.equal(tab.includes('class="resource-marker"'), active === id);
+    }
+  }
+});
+
 test("direct and hub resource links have consistent destinations", () => {
   for (const path of ["resources", "lab", "project-files"]) {
     const html = read(path + "/index.html");
@@ -60,7 +79,7 @@ test("one shared header follows every page, including direct LAB and project lin
   }
 });
 
-test("each LAB card has a direct detail link and separate note and download controls", () => {
+test("each LAB card has a direct detail link and keeps project notes inside the detail page", () => {
   const cards = [...read("lab/index.html").matchAll(/<article class="lab-card"[^>]*>[\s\S]*?<\/article>/g)];
   assert.equal(cards.length, labExperiments.length);
   for (const project of labExperiments) {
@@ -75,7 +94,9 @@ test("each LAB card has a direct detail link and separate note and download cont
     assert.match(page, /class="lab-demo-surface"[^>]*><canvas/);
     assert.match(page, /class="lab-demo-playback"/);
     assert.ok(page.includes('href="/lab/#' + id + '"'));
-    assert.ok(page.includes('href="/lab/#' + id + '-notes"'));
+    assert.doesNotMatch(card, /Project notes|lab-checkpoint/);
+    assert.match(page, /<details\b[^>]*id="project-notes"/);
+    assert.doesNotMatch(page, /href="\/lab\/#lab-\d+-notes"/);
   }
   assert.doesNotMatch(read("share/project-files/500lbs/index.html"), /class="lab-demo"/);
 });

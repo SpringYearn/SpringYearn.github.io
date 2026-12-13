@@ -74,7 +74,8 @@ test("resource links unfurl the selected item and preserve its original access l
       assert.ok(html.includes('class="share-copy"'));
       assert.ok(html.includes(encodeURIComponent(url)));
       if (kind === "lab") {
-        assert.ok(html.includes(`href="/lab/#${id}-notes"`));
+        assert.ok(html.includes('id="project-notes"'));
+        assert.ok(!html.includes(`href="/lab/#${id}-notes"`));
         assert.equal(html.includes('type="password"'), Boolean(builds[item.id]), path);
         assert.doesNotMatch(html, /href="[^"]*\/lab-builds\//);
       } else {
@@ -217,7 +218,7 @@ test("homepage sections are named by their headings and the showreel leads to th
   ]);
 });
 
-test("LAB cards show short introductions and keep full project records in the disclosure", () => {
+test("LAB cards show short introductions while tool pages keep the full notes inline", () => {
   const html = read("lab/index.html").split("</header>")[1].split("</main>")[0];
   const summaries = JSON.parse(readFileSync(new URL("../app/lab/summaries.json", import.meta.url), "utf8"));
   const builds = JSON.parse(readFileSync(new URL("../app/lab/builds.json", import.meta.url), "utf8"));
@@ -230,10 +231,14 @@ test("LAB cards show short introductions and keep full project records in the di
     for (const lang of ["en", "zh", "ja", "ko", "ru", "vi"]) {
       assert.ok(summary[lang]?.trim(), project.id + " " + lang);
     }
-    const [front, details] = card.split(/<details class="lab-checkpoint" id="lab-\d+-notes">/);
-    assert.ok(front.includes(summary.en) && !front.includes(project.body.en));
-    assert.ok(front.includes('class="lab-download-total"'));
+    assert.ok(card.includes(summary.en) && !card.includes(project.body.en));
+    assert.ok(card.includes('class="lab-download-total"'));
+    assert.doesNotMatch(card, /<details|Project notes|lab-progress/);
+    const page = decode(read(`share/lab/${project.id.toLowerCase()}/index.html`));
+    const details = page.split('<details id="project-notes"')[1].split('</main>')[0];
+    assert.match(details, /<summary>[\s\S]*?Project notes[\s\S]*?<\/summary>/);
     assert.ok(details.includes(project.body.en));
+    if (project.checkpoint) assert.ok(details.includes(project.checkpoint.body.en));
     assert.equal(details.match(/class="lab-checkpoint-heading"/g)?.length, project.history.length);
     assert.equal(card.includes('class="lab-download-button"'), Boolean(builds[project.id]));
   }

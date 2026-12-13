@@ -49,7 +49,22 @@ export function ProjectFilesContent({ showResourceSections = false }: { showReso
   const { language } = useSiteLanguage();
   const [software, setSoftware] = useState<"ae" | "davinci">("ae");
   const t = copy[language];
+  const requested = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (software !== requested.current) return;
+    requested.current = null;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const group = document.getElementById(software);
+    const forward = software === "davinci";
+    const slide = group?.animate([
+      { translate: forward ? "3rem 0" : "-3rem 0", clipPath: forward ? "inset(0 0 0 92%)" : "inset(0 92% 0 0)" },
+      { translate: "0 0", clipPath: "inset(0)" },
+    ], { duration: 380, easing: "cubic-bezier(.22,.74,.22,1)" });
+    return () => slide?.cancel();
+  }, [software]);
+
   const selectSoftware = (next: "ae" | "davinci") => {
+    if (next !== software) requested.current = next;
     document.querySelectorAll<HTMLVideoElement>(".pf-preview-video").forEach(video => video.pause());
     setSoftware(next);
     window.history.replaceState(window.history.state, "", `#${next}`);

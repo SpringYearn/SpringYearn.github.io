@@ -115,11 +115,27 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 }
 .mobile-nav-links svg { flex: none; width: 17px; height: 17px; color: var(--accent-text); }
 @media (prefers-reduced-motion: no-preference) {
-  .mobile-nav-overlay[data-state="open"] { animation: fade-in-nav 180ms ease-out; }
-  .mobile-nav-panel[data-state="open"] { animation: open-nav 260ms cubic-bezier(.2,.76,.24,1); }
+  .mobile-nav-overlay[data-state="open"] { animation: cover-nav 230ms ease-out; }
+  .mobile-nav-panel[data-state="open"] { animation: open-nav 305ms cubic-bezier(.2,.76,.24,1); }
+  .mobile-nav-overlay[data-state="closed"] { animation: uncover-nav 200ms ease-in; }
+  .mobile-nav-panel[data-state="closed"] { animation: close-nav 200ms ease-in; }
+  .language-menu { transform-origin: var(--radix-dropdown-menu-content-transform-origin); }
+  .language-menu[data-state="open"], .status-update-panel, .legacy-index-panel, .for-never-note {
+    animation: expand-menu 230ms cubic-bezier(.2,.78,.24,1);
+  }
+  .language-menu[data-state="closed"] { animation: retract-menu 125ms ease-in; }
+  /* Translate the contents, never the dialog's viewport-fixed custom cursor. */
+  .lab-download-dialog[open] > :not(.art-cursor, .lab-dialog-close) {
+    animation: raise-content 265ms cubic-bezier(.2,.78,.24,1);
+  }
 }
-@keyframes fade-in-nav { from { opacity: 0; } }
-@keyframes open-nav { from { opacity: .45; transform: translateX(22px); } }
+@keyframes cover-nav { from { clip-path: inset(0 0 0 100%); } }
+@keyframes uncover-nav { to { clip-path: inset(0 0 0 100%); } }
+@keyframes open-nav { from { transform: translateX(100%); } }
+@keyframes close-nav { to { transform: translateX(100%); } }
+@keyframes expand-menu { from { scale: .97 .88; clip-path: inset(0 0 70%); } }
+@keyframes retract-menu { to { scale: .98 .92; clip-path: inset(0 0 100%); } }
+@keyframes raise-content { from { translate: 0 12px; clip-path: inset(0 0 35%); } }
 .mobile-nav-settings {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -224,20 +240,19 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 }
 /* The title is a native link. Its hit area covers the card, below the independent controls. */
 .lab-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-top: 1px solid var(--border); }
-.lab-card-link:is(:hover, :focus-visible)::after,
-.lab-card:has(.lab-checkpoint[open]) .lab-card-link::after { border-top-color: var(--accent); }
+.lab-card-link:is(:hover, :focus-visible)::after { border-top-color: var(--accent); }
 .lab-card-link:focus-visible { outline: none; }
 .lab-card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
 .lab-card-link span { min-width: 0; }
 .lab-card-link svg { width: .8em; height: .8em; flex: none; stroke-width: 1.5; color: var(--accent-text); }
 .lab-card-link:is(:hover,:focus-visible) { color: var(--accent-text); }
-.lab-card :is(.lab-checkpoint > summary, .lab-progress, .lab-download) { position: relative; z-index: 2; }
+.lab-card .lab-download { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: no-preference) {
   .lab-card-link { transition: color .2s ease; }
   .lab-card-link svg { transition: transform .32s cubic-bezier(.2,.85,.25,1); }
   .lab-card-link:is(:hover,:focus-visible) svg { transform: translate(.08em,-.08em); }
 }
-.lab-card :is(.lab-checkpoint > summary, .lab-download-button):focus-visible { outline-offset: -2px; }
+.lab-card .lab-download-button:focus-visible { outline-offset: -2px; }
 :is(.item-hero, .lab-hero, .work-archive-heading, .pf-hero, .board-intro) h1 {
   letter-spacing: -.029em;
   line-height: .98;

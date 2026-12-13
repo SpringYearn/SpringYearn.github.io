@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { flushSync } from "react-dom";
 import { glide, type DelayedMatch } from "./late-transition";
+import { resourceMotion } from "./resources/resource-motion";
 
 const route = (path: string) => path.replace(/\/+$/, "") || "/";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,9 +14,11 @@ type Scene = { path: string; commit: () => void; cancel: () => void; interrupt: 
 let current: Scene | undefined;
 let requestedTop: string | undefined;
 let delayed: DelayedMatch | undefined;
+let deferredResource: ReturnType<typeof resourceMotion>;
 let cancelGlide: (() => void) | undefined;
 
 function clearGlide() {
+  deferredResource = undefined;
   delayed = undefined;
   cancelGlide?.();
   cancelGlide = undefined;
@@ -46,11 +49,17 @@ function rememberView() {
 function restoreView() {
   const view = returning;
   const match = delayed;
+  const resource = deferredResource;
   // A deep list can be taller than the outgoing page. Restore only after it mounts.
   requestAnimationFrame(() => {
     if (current || returning !== view) return;
     if (view?.url === location.href) window.scrollTo({ top: view.top, behavior: "instant" });
     returning = undefined;
+    if (resource && resource === deferredResource && !still()) {
+      deferredResource = undefined;
+      cancelGlide = resource.play();
+      return;
+    }
     if (match && match === delayed && match.path === route(location.pathname) && !still()) {
       cancelGlide = glide(match);
     }
@@ -104,24 +113,27 @@ function visible(element?: HTMLElement | null): element is HTMLElement {
 function enter() {
   if (still()) return;
   // A short entry also covers history restores, slow routes and older browsers.
+  let index = 0;
   for (const panel of document.querySelectorAll<HTMLElement>("main.site-shell > :is(section, .section-block, .pf-help-note, .pf-category-index, .pf-group)")) {
     const box = panel.getBoundingClientRect();
     if (box.top >= innerHeight || box.bottom <= 0) continue;
-    panel.animate?.([{ opacity: .25, translate: "0 10px" }, { opacity: 1, translate: "0 0" }],
-      { duration: 310, easing: "cubic-bezier(.2,.72,.25,1)" });
+    panel.animate?.([{ clipPath: "inset(0 0 12% 0)", translate: "0 32px" }, { clipPath: "inset(0)", translate: "0 0" }],
+      { duration: 350, delay: Math.min(90, 30 * index++), fill: "backwards", easing: "cubic-bezier(.2,.72,.25,1)" });
   }
 }
 
-function transition(path: string, update: () => void, link?: HTMLAnchorElement) {
+function transition(path: string, update: () => void, link?: HTMLAnchorElement, url = new URL(link?.href ?? location.href)) {
   current?.cancel();
   clearGlide();
   if (still()) return false;
 
   const root = document.documentElement;
+  const resource = resourceMotion(url);
   const source = artwork(link);
   const match = visible(source);
   const title = titlePair(link);
   const defer = () => {
+    deferredResource = resource;
     if (match && link && source.isConnected) {
       delayed = { path, from: source.getBoundingClientRect(), target: () => mediaDestination(link),
         film: link.matches(".editorial-work-card") ? source : undefined };
@@ -137,7 +149,7 @@ function transition(path: string, update: () => void, link?: HTMLAnchorElement) 
     root.style.setProperty("--pointer-x", pointer.style.getPropertyValue("--cursor-x"));
     root.style.setProperty("--pointer-y", pointer.style.getPropertyValue("--cursor-y"));
   }
-  root.dataset.routeMotion = link?.matches(".editorial-work-card") ? "reel" : "page";
+  root.dataset.routeMotion = resource?.move ?? (link?.matches(".editorial-work-card") ? "reel" : "page");
   let target: HTMLElement | null | undefined;
   let nextTitle: HTMLElement | null | undefined;
   let release: () => void;
@@ -213,10 +225,15 @@ export function PageMotion() {
   useLayoutEffect(() => {
     if (previous.current === path) return;
     previous.current = path;
-    // With a shared header, Next can leave a new page slightly scrolled if its
-    // first element starts inside the old viewport. Preserve anchors and Back.
-    if (requestedTop === path && !location.hash && scrollY) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+    // Align the artwork before the snapshot. Keyboard focus can move the
+    // viewport again on the first paint. Never override an interrupted trip.
+    if (requestedTop === path && !location.hash) {
+      const scene = current;
+      const align = () => window.scrollTo({ top: 0, behavior: "instant" });
+      align();
+      requestAnimationFrame(() => {
+        if (scene === current && previous.current === path && !location.hash && scrollY) align();
+      });
     }
     requestedTop = undefined;
     if (current?.path === path) current.commit();
@@ -238,8 +255,10 @@ export function PageMotion() {
       if (next !== previous.current) {
         // The router owns history navigation. Capture the outgoing page before it commits.
         transition(next, () => {});
-      } else if (previous.current === "/resources") restoreView();
-      else returning = undefined;
+      } else if (previous.current === "/resources") {
+        if (!still()) deferredResource = resourceMotion(new URL(location.href));
+        restoreView();
+      } else returning = undefined;
     }, { ...options, capture: true });
     for (const event of ["wheel", "touchmove"]) window.addEventListener(event, interrupt, options);
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", interrupt, options);
@@ -249,14 +268,14 @@ export function PageMotion() {
 }
 
 // Resource choices change the content without changing the Next route.
-export function switchSection(update: () => void) {
+export function switchSection(url: URL, update: () => void) {
   rememberView();
   if (!transition(route(location.pathname), () => {
     flushSync(update);
     current?.commit();
-  })) {
+  }, undefined, url)) {
     flushSync(update);
-    enter();
+    restoreView();
   }
 }
 

@@ -2,7 +2,7 @@
 
 import Link from "../page-motion";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight, Check, Copy, Download, Mail, Play, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Copy, Download, Mail, Play, Plus, Share2 } from "lucide-react";
 import { Localized } from "../localized";
 import { useSiteLanguage } from "../site-language";
 import { LabDownload } from "../lab/lab-download";
@@ -61,6 +61,47 @@ function LabAccess({ code, title }: { code: string; title: string }) {
   return <LabDownload project={{ id: code, title }} language={language} recordDownload={recordDownload} showShare={false}/>;
 }
 
+function ProjectNotes({ notes }: { notes: Extract<SharedResource, { kind: "lab" }>["notes"] }) {
+  const { language } = useSiteLanguage();
+  const panel = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const followBookmark = () => {
+      const notes = panel.current;
+      if (location.hash !== "#project-notes" || !notes) return;
+      // Measure the fully open record before aligning its heading below the fixed nav.
+      notes.dataset.bookmark = "";
+      notes.open = true;
+      notes.scrollIntoView({ block: "start", behavior: "instant" });
+      delete notes.dataset.bookmark;
+    };
+    followBookmark();
+    window.addEventListener("hashchange", followBookmark);
+    return () => window.removeEventListener("hashchange", followBookmark);
+  }, []);
+  return <Localized>
+    <details ref={panel} id="project-notes" className="lab-checkpoint">
+      <summary><Plus aria-hidden="true" /><span>Project notes</span></summary>
+      <div className="lab-progress">
+        <p className="lab-type">{notes.type} · {notes.status[language]}</p>
+        <p>{notes.body[language]}</p>
+        <ol className="lab-checkpoint-list">
+          {notes.history.map((checkpoint, index) => <li key={index}>
+            <div className="lab-checkpoint-heading">
+              <time dateTime={checkpoint.date}>{checkpoint.date.replaceAll("-", ".")}</time>
+              <span>{checkpoint.title[language]}</span>
+            </div>
+            <p>{checkpoint.body[language]}</p>
+          </li>)}
+        </ol>
+        {notes.checkpoint && <details className="lab-checkpoint-full">
+          <summary><Plus aria-hidden="true" />{language === "en" ? "Full 0.3.5 validation record" : "完整 0.3.5 驗證紀錄"}</summary>
+          <p>{notes.checkpoint.body[language]}</p>
+        </details>}
+      </div>
+    </details>
+  </Localized>;
+}
+
 function quietPreview(video: HTMLVideoElement | null) { if (video) video.volume = .25; }
 
 function FilePreview({ resource }: { resource: Extract<SharedResource, { kind: "project-files" }> }) {
@@ -79,7 +120,6 @@ function FilePreview({ resource }: { resource: Extract<SharedResource, { kind: "
 export function ShareSheet({ resource, url, children }: { resource: SharedResource; url: string; children: ReactNode }) {
   const { language, locale } = useSiteLanguage();
   const lab = resource.kind === "lab";
-  const path = lab ? "/lab/#" + resource.id + "-notes" : "/project-files/" + resource.id + "/";
   return <Localized>
     <section className="section-block resource-sheet" aria-labelledby="resource-name">
       <Link className="text-link share-origin" href={lab ? `/lab/#${resource.id}` : "/project-files/"}>
@@ -107,8 +147,9 @@ export function ShareSheet({ resource, url, children }: { resource: SharedResour
                 download={resource.file.downloadUrl.startsWith("/") ? resource.file.filename : undefined}>
                 <Download aria-hidden="true" />Free download
               </a>}
-            <Link className="text-link" href={path}>{lab ? "Project notes" : "View details"}<ArrowUpRight aria-hidden="true"/></Link>
+            {!lab && <Link className="text-link" href={`/project-files/${resource.id}/`}>View details<ArrowUpRight aria-hidden="true"/></Link>}
           </div>
+          {lab && <ProjectNotes key={resource.id} notes={resource.notes} />}
           <ShareActions url={url} title={resource.title}/>
         </div>
       </div>

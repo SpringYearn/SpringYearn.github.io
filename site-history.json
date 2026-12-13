@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added interactive LAB previews and refined page transitions and scrolling."
+      "Resource cards now fold into tabs. LAB notes open on each tool’s page."
     ],
     "zh": [
-      "新增 LAB 互動預覽，改善換頁與捲動體驗。"
+      "資源卡片會縮成分頁，LAB 開發紀錄可直接在工具詳情頁展開。"
     ]
   },
   "releases": [
+    {
+      "version": "V.141",
+      "date": "2026-12-13",
+      "en": ["Resource cards now fold into tabs. LAB notes open on each tool’s page."],
+      "zh": ["資源卡片會縮成分頁，LAB 開發紀錄可直接在工具詳情頁展開。"]
+    },
     {
       "version": "V.140",
       "date": "2026-12-13",

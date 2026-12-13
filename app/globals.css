@@ -222,17 +222,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .art-cursor.is-active .cursor-core { border-radius: 12%; transform: rotate(45deg) scale(1.18); }
 .art-cursor.is-reel .cursor-core { transform: rotate(45deg) scale(2.05); }
-.cursor-core::after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #111;
-  transform: rotate(-45deg);
-  clip-path: polygon(24% 47%, 64% 47%, 48% 31%, 52% 27%, 75% 50%, 52% 73%, 48% 69%, 64% 53%, 24% 53%);
-  opacity: 0;
-}
-.art-cursor.is-reel .cursor-core::after { opacity: 1; }
 .art-cursor.is-pressed .cursor-core { border-radius: 8%; transform: scale(.65); }
 .art-cursor.is-reel.is-pressed .cursor-core { transform: rotate(45deg) scale(1.55); }
 @keyframes reel-breathe {
@@ -243,7 +232,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .cursor-core { transition: transform 200ms cubic-bezier(.2,.8,.25,1), border-radius 180ms ease; }
-  .cursor-core::after { transition: opacity 180ms ease; }
   .art-cursor.is-reel:not(.is-pressed) .cursor-core {
     transition: transform 590ms cubic-bezier(.18,1.58,.36,1), border-radius 250ms ease;
     animation: reel-breathe 2.65s 450ms ease-in-out infinite;
@@ -1274,7 +1262,7 @@ html.archive-is-transitioning { overflow: hidden; }
   min-width: 0;
   overflow: hidden;
 }
-.lab-card-top, .lab-card-main, .lab-checkpoint { grid-column: 1 / -1; }
+.lab-card-top, .lab-card-main { grid-column: 1 / -1; }
 .lab-card-top {
   display: flex;
   align-items: center;
@@ -1511,7 +1499,7 @@ html.has-art-cursor .pf-preview-video { cursor: auto; }
 .lab-sort-direction svg { width: 14px; height: 14px; }
 .sort-select-trigger:focus-visible, .lab-sort-direction button:focus-visible { outline: 2px solid var(--spring-ink); outline-offset: 3px; }
 .lab-page .lab-card h2 { overflow-wrap: anywhere; }
-.lab-download, .lab-no-build { grid-area: 3 / 2; justify-self: end; max-width: 100%; position: relative; }
+.lab-download, .lab-no-build { grid-area: 3 / 1 / 4 / -1; justify-self: start; max-width: 100%; position: relative; }
 .lab-download-button, .lab-build-unavailable {
   display: inline-flex;
   align-items: center;
@@ -2194,7 +2182,7 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
   .lab-intro { margin-top: 1.4rem; }
 }
 
-.lab-checkpoint { grid-row: 3; }
+.lab-checkpoint { scroll-margin-top: 7rem; margin-top: .75rem; }
 .lab-checkpoint summary {
   display: flex;
   gap: .55rem;
@@ -2207,10 +2195,10 @@ html:has(.lab-download-dialog[open]) .cursor-trail-mark { visibility: hidden; }
   line-height: 1.35;
   list-style: none;
 }
-.lab-checkpoint > summary { max-width: 50%; }
+.lab-checkpoint > summary { padding-inline: 0; font: var(--control-type); }
 .lab-checkpoint summary::-webkit-details-marker { display: none; }
 .lab-checkpoint summary svg { flex: none; width: 16px; height: 16px; color: var(--accent-text); transition: transform 200ms ease; }
-.lab-checkpoint[open] > summary svg { transform: rotate(45deg); }
+.lab-checkpoint[open] > summary svg, .lab-checkpoint-full[open] > summary svg { transform: rotate(45deg); }
 .lab-checkpoint summary:focus-visible { outline: 2px solid var(--spring-ink); outline-offset: 3px; }
 .lab-checkpoint-list { list-style: none; padding: 0; margin: 1.6rem 0 0 .2rem; }
 .lab-checkpoint-list li { position: relative; padding: 0 0 .95rem 1.15rem; }

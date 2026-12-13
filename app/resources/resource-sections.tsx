@@ -24,7 +24,11 @@ export function ResourceSections({ active, onSelect }: {
         href={`/resources/#${id}`}
         onNavigate={onSelect ? event => { event.preventDefault(); onSelect(id); } : undefined}
         aria-current={active === id ? "page" : undefined}
-      ><Icon aria-hidden="true" /><span>{label}</span></Link>)}
+      >
+        <span className="resource-tab-symbol" aria-hidden="true"><Icon /></span>
+        <span className="resource-tab-label">{label}</span>
+        {active === id && <i className="resource-marker" aria-hidden="true" />}
+      </Link>)}
     </nav>
   </Localized>;
 }

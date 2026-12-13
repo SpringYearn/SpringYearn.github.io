@@ -74,7 +74,7 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
 
 /* Keep the hover target and text baselines fixed during scroll reveals. */
 @media (hover: hover) and (pointer: fine) {
-  .site-shell :is(h1, h2, h3, h4, .editorial-brand-copy dt):not(.sr-only):hover,
+  .site-shell :is(h1, h2, h3, h4, .editorial-brand-copy dt):not(.sr-only, .editorial-statement):hover,
   .site-shell a:is(:hover, :focus-visible) :is(h2, h3) {
     color: var(--accent-text);
   }
@@ -91,7 +91,7 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
   .site-footer a:is(:hover, :focus-visible) svg:last-child { translate: 2px -2px; }
 
   [data-reveal].is-panel-entering:not(:focus-within) {
-    animation: editorial-panel-in 440ms ease-out both;
+    animation: editorial-panel-in 440ms cubic-bezier(.2,.78,.24,1) both;
   }
   [data-reveal-text].is-reveal-text-pending { opacity: 0; }
   [data-reveal-text].is-reveal-text-entering {
@@ -105,8 +105,8 @@ body .board-colors button:enabled:is(:hover, :focus-visible, [aria-pressed="true
   }
 }
 @keyframes editorial-panel-in {
-  from { opacity: .66; }
-  to { opacity: 1; }
+  from { translate: 0 16px; clip-path: inset(0 0 12%); }
+  to { translate: 0 0; clip-path: inset(0); }
 }
 @keyframes editorial-panel-text {
   0% {

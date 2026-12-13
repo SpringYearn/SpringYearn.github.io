@@ -3,15 +3,15 @@ import { Localized } from "../localized";
 
 import { useEffect, useMemo } from "react";
 import Link, { useListingOption } from "../page-motion";
-import { ArrowDown, ArrowUp, ArrowUpRight, Download, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { useSiteLanguage, type Locale } from "../site-language";
 import { labExperiments } from "../lab-data";
 import { LabDownload } from "./lab-download";
-import { LabShare } from "./lab-share";
-import builds from "./builds.json";
 import { historicalDownloadEstimates, useLabDownloadTotals } from "./download-totals";
 import summaries from "./summaries.json";
 import { ResourceSections } from "../resources/resource-sections";
+import { useListingMotion } from "../use-listing-motion";
 import { SortSelect } from "../sort-select";
 import { sortLabProjects, type LabSortDirection, type LabSortKey } from "./project-sort";
 
@@ -46,18 +46,22 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
   const projects = useMemo(() => sortLabProjects(labExperiments, sortKey, sortDirection), [sortKey, sortDirection]);
   const t = copy[language];
 
+  // Bookmarks from before notes moved to the individual tool pages.
+  const router = useRouter();
   useEffect(() => {
-    const showNotes = () => {
-      if (!/^#lab-\d{2}-notes$/.test(location.hash)) return;
-      const notes = document.getElementById(location.hash.slice(1));
-      if (!(notes instanceof HTMLDetailsElement)) return;
-      notes.open = true;
-      notes.closest("article")?.scrollIntoView({ block: "start" });
+    const openBookmark = () => {
+      const id = location.hash.match(/^#(lab-\d{2})-notes$/i)?.[1]?.toLowerCase();
+      if (id && labExperiments.some(item => item.id.toLowerCase() === id)) {
+        router.replace(`/share/lab/${id}/#project-notes`, { scroll: false });
+      }
     };
-    showNotes();
-    window.addEventListener("hashchange", showNotes);
-    return () => window.removeEventListener("hashchange", showNotes);
-  }, []);
+    openBookmark();
+    window.addEventListener("hashchange", openBookmark);
+    return () => window.removeEventListener("hashchange", openBookmark);
+  }, [router]);
+
+  const { grid, change } = useListingMotion(projects);
+  const order = change(sortDirection, setSortDirection);
 
   return <Localized>
     <>
@@ -71,14 +75,14 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
           <Link href="/#contact" className="text-link">{t.contact}<ArrowUpRight aria-hidden="true" /></Link>
         </div>
         <div className="lab-sort-controls lab-sort-panel">
-          <SortSelect id="lab-sort-key" label={t.sort} value={sortKey} options={t.sortKeys} onChange={setSortKey} />
+          <SortSelect id="lab-sort-key" label={t.sort} value={sortKey} options={t.sortKeys} onChange={change(sortKey, setSortKey)} />
           <fieldset className="lab-sort-direction"><legend className="sr-only">{t.direction}</legend>
-            <button type="button" aria-pressed={sortDirection === "asc"} onClick={() => setSortDirection("asc")}><ArrowUp aria-hidden="true" />{t.asc}</button>
-            <button type="button" aria-pressed={sortDirection === "desc"} onClick={() => setSortDirection("desc")}><ArrowDown aria-hidden="true" />{t.desc}</button>
+            <button type="button" aria-pressed={sortDirection === "asc"} onClick={() => order("asc")}><ArrowUp aria-hidden="true" />{t.asc}</button>
+            <button type="button" aria-pressed={sortDirection === "desc"} onClick={() => order("desc")}><ArrowDown aria-hidden="true" />{t.desc}</button>
           </fieldset>
           <span className="sr-only" role="status">{t.sorted} {t.sortKeys[sortKey]} / {sortDirection === "asc" ? t.asc : t.desc}</span>
         </div>
-        <div className="lab-grid">
+        <div ref={grid} className="lab-grid">
           {projects.map(experiment => {
             const estimate = historicalDownloadEstimates[experiment.id] ?? 0;
             const label = estimate ? "Estimated downloads" : t.downloadTotal;
@@ -105,16 +109,6 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
                   </h2>
                   <p data-localize="off">{shortDescriptions[experiment.id]?.[locale] ?? experiment.type}</p>
                 </div>
-                <details className="lab-checkpoint" id={experiment.id.toLowerCase() + "-notes"}>
-                  <summary><Plus aria-hidden="true" /><span>Project notes</span></summary>
-                  <div className="lab-progress">
-                    <p className="lab-type">{experiment.type} · {experiment.status[language]}</p>
-                    <p>{experiment.body[language]}</p>
-                    <ol className="lab-checkpoint-list">{experiment.history.map((checkpoint, checkpointIndex) => <li key={checkpointIndex}><div className="lab-checkpoint-heading"><time dateTime={checkpoint.date}>{checkpoint.date.replaceAll("-", ".")}</time><span>{checkpoint.title[language]}</span></div><p>{checkpoint.body[language]}</p></li>)}</ol>
-                    {experiment.checkpoint && <details className="lab-checkpoint-full"><summary>{language === "en" ? "Full 0.3.5 validation record" : "完整 0.3.5 驗證紀錄"}</summary><p>{experiment.checkpoint.body[language]}</p></details>}
-                    {!Object.hasOwn(builds, experiment.id) && <LabShare id={experiment.id} title={experiment.title} language={language} />}
-                  </div>
-                </details>
                 <LabDownload project={experiment} language={language} recordDownload={recordDownload} />
               </article>
             );

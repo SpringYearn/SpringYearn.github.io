@@ -43,11 +43,11 @@ export function glide(match: DelayedMatch) {
     left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px",
   });
   document.body.append(still);
-  const fade = still.animate({
+  const wipe = still.animate({
     transform: [move, "none"],
-    opacity: [1, 1, .8, 0],
+    clipPath: ["inset(0)", "inset(0)", "inset(0 0 32%)", "inset(0 0 100%)"],
   }, timing);
   const remove = () => { still.remove(); still.width = 0; };
-  fade.finished.then(remove, remove);
-  return () => { animation.cancel(); fade.cancel(); remove(); };
+  wipe.finished.then(remove, remove);
+  return () => { animation.cancel(); wipe.cancel(); remove(); };
 }

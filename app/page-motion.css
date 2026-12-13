@@ -1,4 +1,4 @@
-/* Keep the page chrome in place as the two editorial layouts dissolve. */
+/* Keep the controls live while the incoming page slides over the previous sheet. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-route-motion] { scroll-behavior: auto; }
   [data-route-motion] .site-header { view-transition-name: site-nav; }
@@ -23,7 +23,8 @@
     animation-delay: 145ms;
   }
   ::view-transition-group(site-nav) { z-index: 3; animation-duration: 0s; }
-  ::view-transition-old(site-nav), ::view-transition-new(site-nav) { animation-duration: 180ms; }
+  ::view-transition-old(site-nav) { display: none; }
+  ::view-transition-new(site-nav) { animation: none; }
   ::view-transition-group(tool-title) { z-index: 2; animation-duration: 370ms; }
   ::view-transition-old(tool-title), ::view-transition-new(tool-title) {
     width: 100%;
@@ -49,6 +50,8 @@
     animation: reel-in 465ms ease both;
   }
   ::view-transition-image-pair(selected-media) { overflow: clip; }
+  ::view-transition-old(tool-title), ::view-transition-old(selected-media) { animation-name: match-out; }
+  ::view-transition-new(tool-title), ::view-transition-new(selected-media) { animation-name: match-in; }
   ::view-transition-old(selected-media), ::view-transition-new(selected-media) {
     height: 100%;
     object-fit: cover;
@@ -65,20 +68,26 @@
   ::view-transition-new(site-pointer) { animation: none; }
 }
 @keyframes route-out {
-  from { opacity: 1; transform: none; }
-  75%, to { opacity: 0; transform: translateY(-7px) scale(.995); }
+  to { transform: translateY(-6%) scale(.974); clip-path: inset(0 0 100%); }
 }
 @keyframes route-in {
-  from { opacity: 0; transform: translateY(10px) scale(1.006); }
-  to { opacity: 1; transform: none; }
+  from { clip-path: inset(100% 0 0); transform: translateY(8%); }
+  to { clip-path: inset(0); transform: none; }
+}
+@keyframes match-out {
+  to { clip-path: inset(0 100% 0 0); }
+}
+@keyframes match-in {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
 }
 @keyframes reel-out {
-  0%, 60% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 52% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 100%); }
 }
 @keyframes reel-in {
-  0%, 17% { opacity: 0; transform: scale(1.035); }
-  82%, 100% { opacity: 1; transform: none; }
+  0%, 52% { clip-path: inset(100% 0 0); transform: scale(1.035); }
+  100% { clip-path: inset(0); transform: none; }
 }
 
 .route-last-frame {
@@ -88,4 +97,102 @@
   max-width: none;
   object-fit: cover;
   transform-origin: 0 0;
+}
+
+/* Two illustrated choices become two compact tabs. Morph graphic and text
+   separately so the same labels stay legible across the mobile row change. */
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-route-motion="gather"], [data-route-motion="unfold"]) {
+    .resource-choice-project-files :is(.resource-choice-art, .resource-tab-symbol) { view-transition-name: files-symbol; }
+    .resource-choice-lab :is(.resource-choice-art, .resource-tab-symbol) { view-transition-name: lab-symbol; }
+    .resource-choice-project-files :is(.resource-choice-title, .resource-tab-label) { view-transition-name: files-label; }
+    .resource-choice-lab :is(.resource-choice-title, .resource-tab-label) { view-transition-name: lab-label; }
+    &::view-transition-group(files-symbol), &::view-transition-group(lab-symbol),
+    &::view-transition-group(files-label), &::view-transition-group(lab-label) {
+      z-index: 2;
+      animation-duration: 520ms;
+      animation-timing-function: cubic-bezier(.38,0,.12,1);
+    }
+    &::view-transition-old(files-label), &::view-transition-new(files-label),
+    &::view-transition-old(lab-label), &::view-transition-new(lab-label) {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+    &::view-transition-old(files-symbol), &::view-transition-new(files-symbol),
+    &::view-transition-old(lab-symbol), &::view-transition-new(lab-symbol) {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+    &::view-transition-image-pair(files-symbol), &::view-transition-image-pair(lab-symbol) {
+      animation: tuck-symbol 520ms ease-in-out both;
+    }
+    &::view-transition-old(root) { animation: fold-away 185ms ease-in both; }
+    &::view-transition-new(root) { animation: settle-sheet 320ms 225ms cubic-bezier(.28,.7,.24,1) both; }
+  }
+  html[data-route-motion="gather"] {
+    &::view-transition-old(files-label), &::view-transition-old(lab-label),
+    &::view-transition-old(files-symbol), &::view-transition-old(lab-symbol) { animation: fold-mark 520ms both; }
+    &::view-transition-new(files-label), &::view-transition-new(lab-label),
+    &::view-transition-new(files-symbol), &::view-transition-new(lab-symbol) { animation: open-mark 520ms both; }
+  }
+  html[data-route-motion="unfold"] {
+    &::view-transition-image-pair(files-symbol), &::view-transition-image-pair(lab-symbol) { animation-direction: reverse; }
+    &::view-transition-old(files-label), &::view-transition-old(lab-label),
+    &::view-transition-old(files-symbol), &::view-transition-old(lab-symbol) { animation: open-mark 520ms reverse both; }
+    &::view-transition-new(files-label), &::view-transition-new(lab-label),
+    &::view-transition-new(files-symbol), &::view-transition-new(lab-symbol) { animation: fold-mark 520ms reverse both; }
+  }
+
+  /* The tab row stays put. Only the active stroke stretches across the gap.
+     The next list pushes the old list towards the opposite edge. */
+  html[data-route-motion="to-files"] { --page-direction: -1; }
+  html[data-route-motion="to-lab"] { --page-direction: 1; }
+  html:is([data-route-motion="to-files"], [data-route-motion="to-lab"]) {
+    .resource-tabs { view-transition-name: category-bar; }
+    .resource-marker { view-transition-name: category-marker; }
+    &::view-transition-group(category-bar) { z-index: 1; }
+    &::view-transition-group(category-marker) { z-index: 2; animation-duration: 440ms; }
+    &::view-transition-old(category-marker), &::view-transition-old(category-bar) { display: none; }
+    &::view-transition-new(category-marker), &::view-transition-new(category-bar) { animation: none; }
+    &::view-transition-image-pair(category-marker) { animation: travel-stroke 440ms ease-in-out; }
+    &::view-transition-new(category-marker) { width: 100%; height: 100%; }
+    &::view-transition-old(root), &::view-transition-new(root) {
+      animation-duration: 440ms;
+      animation-timing-function: cubic-bezier(.32,.03,.18,1);
+    }
+    &::view-transition-old(root) { animation-name: slide-list-out; }
+    &::view-transition-new(root) { animation-name: slide-list-in; }
+  }
+}
+@keyframes fold-away {
+  to { transform: translateY(-5%); clip-path: inset(0 0 100%); }
+}
+@keyframes tuck-symbol {
+  52% { transform: translateY(-17px); }
+}
+@keyframes settle-sheet {
+  from { transform: translateY(6%); clip-path: inset(100% 0 0); }
+  to { transform: none; clip-path: inset(0); }
+}
+@keyframes fold-mark {
+  0%, 60% { clip-path: inset(0); }
+  84%, 100% { clip-path: inset(0 0 100%); }
+}
+@keyframes open-mark {
+  0%, 60% { clip-path: inset(100% 0 0); }
+  84%, 100% { clip-path: inset(0); }
+}
+@keyframes travel-stroke {
+  36% { transform: scaleX(1.38); }
+  76% { transform: scaleX(.94); }
+}
+@keyframes slide-list-out {
+  to { transform: translateX(calc(-100% * var(--page-direction))); }
+}
+@keyframes slide-list-in {
+  from { transform: translateX(calc(100% * var(--page-direction))); }
+  to { transform: none; }
 }
