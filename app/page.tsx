@@ -365,7 +365,7 @@ export default function Home() {
 
         <div className="editorial-brand" data-reveal>
           <figure className="brand-logo-panel editorial-logo">
-            <SpringLogo language={language} />
+            <SpringLogo />
           </figure>
           <div className="editorial-brand-copy">
             <h3><span data-reveal-text>{t.brandTitle}</span></h3>

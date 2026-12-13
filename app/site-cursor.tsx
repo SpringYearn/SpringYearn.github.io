@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type Ref } from "react";
 
-const interactive = "a, button, input, select, summary, [role=combobox], [role=option], [role=menuitemradio], .spring-logo.is-rendered";
+const interactive = "a, button, input, select, summary, [role=combobox], [role=option], [role=menuitemradio]";
 const labDialog = ".lab-download-dialog[open]";
 
 export function CursorMark({ markerRef, inDialog = false }: {

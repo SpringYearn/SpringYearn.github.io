@@ -236,23 +236,6 @@
   border: 0;
   border-radius: var(--radius);
 }
-.editorial-logo .spring-logo.is-rendered { cursor: grab; }
-.editorial-logo .spring-logo.is-dragging { cursor: grabbing; }
-.editorial-logo .spring-logo-controls {
-  position: static;
-  justify-content: center;
-  gap: .58rem;
-  color: var(--fg-muted);
-  font-size: .65rem;
-}
-.editorial-logo .spring-logo-controls button {
-  min-height: 40px;
-  border: 0;
-  background: transparent;
-  color: var(--fg);
-}
-.editorial-logo .spring-logo-controls button::before { margin-inline-end: .7rem; content: "/"; color: var(--fg-muted); }
-.editorial-logo .spring-logo-controls button:hover { color: var(--accent-text); }
 .editorial-brand-copy h3, .editorial-practice h3 {
   margin: 0 0 clamp(1.25rem, 2.1vw, 2rem);
   font-size: var(--section-heading-size);

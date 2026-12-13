@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Removed the white box that appeared when dragging the 3D logo."
+      "The 3D logo tilts with the cursor and cycles through 20 styles, one every three seconds."
     ],
     "zh": [
-      "移除拖曳首頁 3D Logo 時出現的白框。"
+      "首頁 3D Logo 隨游標微微傾斜，20 種風格每 3 秒切換一次。"
     ]
   },
   "releases": [
+    {
+      "version": "V.146",
+      "date": "2026-12-14",
+      "en": ["The 3D logo tilts with the cursor and cycles through 20 styles, one every three seconds."],
+      "zh": ["首頁 3D Logo 隨游標微微傾斜，20 種風格每 3 秒切換一次。"]
+    },
     {
       "version": "V.145",
       "date": "2026-12-14",

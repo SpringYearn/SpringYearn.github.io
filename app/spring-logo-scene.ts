@@ -1,162 +1,318 @@
-import { Box3, Color, DataTexture, DirectionalLight, Group, HemisphereLight, Mesh, MeshToonMaterial, NearestFilter, OrthographicCamera, RedFormat, Scene, Vector3, WebGLRenderer } from "three";
+import {
+  Box3, CanvasTexture, Group, Mesh, NoBlending, OrthographicCamera, PlaneGeometry, Scene,
+  ShaderMaterial, Texture, TextureLoader, Vector3, WebGLRenderer, WebGLRenderTarget,
+} from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { OutlineEffect } from "three/addons/effects/OutlineEffect.js";
+import { blendDuration, logoFrame, logoStyles, logoTilt } from "./logo-cycle";
+import { blendFragment, modelFragment, modelVertex, screenVertex, styleFragment } from "./logo-shaders";
+
+function glyphAtlas() {
+  const canvas = document.createElement("canvas");
+  const symbols = ".,:+oxYS0%#@";
+  canvas.width = 24 * symbols.length;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "white";
+  ctx.font = "bold 30px monospace";
+  ctx.textAlign = "center";
+  for (let i = 0; i < symbols.length; i++) ctx.fillText(symbols[i], i * 24 + 12, 26);
+  return new CanvasTexture(canvas);
+}
 
 export async function mountSpringLogo(host: HTMLElement): Promise<() => void> {
-  const theme = getComputedStyle(host);
-  const springColor = new Color(theme.getPropertyValue("--spring-leaf").trim());
-  const springInk = new Color(theme.getPropertyValue("--spring").trim());
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true });
-  const gradient = new DataTexture(new Uint8Array([75, 155, 255]), 3, 1, RedFormat);
-  gradient.minFilter = gradient.magFilter = NearestFilter;
-  gradient.generateMipmaps = false;
-  gradient.needsUpdate = true;
-  let model: Group | undefined;
-  const releaseModel = () => model?.traverse(object => {
-    if (object instanceof Mesh) {
-      object.geometry.dispose();
-      const materials = Array.isArray(object.material) ? object.material : [object.material];
-      materials.forEach(material => material.dispose());
-    }
+  const renderer = new WebGLRenderer({ alpha: true, powerPreference: "low-power" });
+  const canvas = renderer.domElement;
+  canvas.setAttribute("aria-hidden", "true");
+  renderer.setClearColor(0, 0);
+  const normalMaterial = new ShaderMaterial({ vertexShader: modelVertex, fragmentShader: modelFragment });
+  const model = new Group();
+  const surface = new WebGLRenderTarget(1, 1, { samples: Math.min(4, renderer.capabilities.maxSamples) });
+  const layers = [0, 1].map(() => ({
+    target: new WebGLRenderTarget(1, 1, { depthBuffer: false }),
+    style: -1, tick: -1,
+  }));
+  const letters = glyphAtlas();
+  const paint = new ShaderMaterial({
+    vertexShader: screenVertex, fragmentShader: styleFragment,
+    depthTest: false, depthWrite: false, blending: NoBlending,
+    uniforms: {
+      surface: { value: surface.texture }, style: { value: 0 }, seconds: { value: 0 }, dark: { value: 1 },
+      letters: { value: letters }, photo: { value: null as Texture | null }, hasPhoto: { value: 0 },
+    },
   });
+  const blend = new ShaderMaterial({
+    vertexShader: screenVertex, fragmentShader: blendFragment,
+    depthTest: false, depthWrite: false, blending: NoBlending,
+    uniforms: {
+      fromMap: { value: layers[0].target.texture }, toMap: { value: layers[1].target.texture }, progress: { value: 0 },
+    },
+  });
+  const screen = new Mesh(new PlaneGeometry(2, 2), paint);
+  screen.frustumCulled = false;
+  const scene = new Scene();
+  scene.add(model);
+  const camera = new OrthographicCamera(-1.8, 1.8, 1.8, -1.8, .1, 30);
+  camera.position.z = 8;
+
+  let disposed = false;
+  function dispose() {
+    disposed = true;
+    host.classList.remove("is-rendered");
+    delete host.dataset.logoStyle;
+    canvas.remove();
+    model.traverse(object => { if (object instanceof Mesh) object.geometry.dispose(); });
+    normalMaterial.dispose();
+    screen.geometry.dispose();
+    paint.uniforms.photo.value?.dispose();
+    letters.dispose();
+    paint.dispose();
+    blend.dispose();
+    surface.dispose();
+    for (const layer of layers) layer.target.dispose();
+    renderer.dispose();
+  }
+
   try {
-    const result = await new GLTFLoader().loadAsync("/springyearn-logo.glb");
-    model = result.scene;
-    model.rotation.x = Math.PI / 2;
-    model.updateMatrixWorld(true);
-    const bounds = new Box3().setFromObject(model);
+    const { scene: asset } = await new GLTFLoader().loadAsync("/springyearn-logo.glb");
+    if (!host.isConnected) {
+      model.add(asset);
+      dispose();
+      return () => {};
+    }
+    asset.rotation.x = Math.PI / 2;
+    asset.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(asset);
     const size = bounds.getSize(new Vector3());
-    const center = bounds.getCenter(new Vector3());
-    model.position.sub(center);
-    const scale = 2.5 / Math.max(size.x, size.y, size.z);
-    model.scale.setScalar(scale);
-    model.position.multiplyScalar(scale);
-    model.traverse(object => {
+    const scale = 2.68 / Math.max(size.x, size.y, size.z);
+    asset.position.sub(bounds.getCenter(new Vector3())).multiplyScalar(scale);
+    asset.scale.setScalar(scale);
+    asset.traverse(object => {
       if (object instanceof Mesh) {
-        const previous = Array.isArray(object.material) ? object.material : [object.material];
-        previous.forEach(material => material.dispose());
-        object.material = new MeshToonMaterial({ color: springColor, gradientMap: gradient });
+        const old = Array.isArray(object.material) ? object.material : [object.material];
+        old.forEach(material => material.dispose());
+        object.material = normalMaterial;
       }
     });
-    const scene = new Scene();
-    const turn = new Group();
-    turn.add(model);
-    turn.rotation.order = "YXZ";
-    scene.add(turn, new HemisphereLight(0xffffff, springInk, .75));
-    const key = new DirectionalLight(0xffffff, 1.7);
-    key.position.set(-3, 5, 6);
-    const rim = new DirectionalLight(springColor, .4);
-    rim.position.set(4, -1, 2);
-    scene.add(key, rim);
-    const camera = new OrthographicCamera(-2, 2, 2, -2, .1, 30);
-    camera.position.z = 8;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.setClearColor(0x000000, 0);
-    renderer.domElement.setAttribute("aria-hidden", "true");
-    host.appendChild(renderer.domElement);
-    host.classList.add("is-rendered");
-    host.tabIndex = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const outline = new OutlineEffect(renderer, { defaultThickness: .0025, defaultColor: [.006, .008, .005] });
-    let targetX = -.09, targetY = -.2, frame = 0, visible = true;
-    let drag: { id: number; x: number; y: number; pitch: number; yaw: number } | undefined;
-    turn.rotation.set(targetX, targetY, -.04);
-    const render = () => outline.render(scene, camera);
-    const animate = () => {
-      frame = 0;
-      if (!visible || document.hidden) return;
-      turn.rotation.x += (targetX - turn.rotation.x) * .12;
-      turn.rotation.y += (targetY - turn.rotation.y) * .12;
-      const unsettled = Math.abs(targetX - turn.rotation.x) + Math.abs(targetY - turn.rotation.y) > .001;
-      if (!unsettled) { turn.rotation.x = targetX; turn.rotation.y = targetY; }
-      render();
-      if (unsettled) frame = requestAnimationFrame(animate);
-    };
-    const schedule = () => {
-      if (reduced.matches) { turn.rotation.set(targetX, targetY, -.04); render(); }
-      else if (!frame && visible && !document.hidden) frame = requestAnimationFrame(animate);
-    };
-    const finish = (event?: PointerEvent) => {
-      if (!drag || (event && event.pointerId !== drag.id)) return;
-      const id = drag.id;
-      drag = undefined;
-      host.classList.remove("is-dragging");
-      if (host.hasPointerCapture(id)) host.releasePointerCapture(id);
-    };
-    const reset = () => {
-      finish();
-      targetX = -.09; targetY = -.2;
-      cancelAnimationFrame(frame); frame = 0; schedule();
-    };
-    const down = (event: PointerEvent) => {
-      if (drag || !event.isPrimary || event.button !== 0) return;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pitch: targetX, yaw: targetY };
-      host.setPointerCapture(event.pointerId);
-      host.classList.add("is-dragging");
-      host.focus({ preventScroll: true });
-      event.preventDefault();
-    };
-    const move = (event: PointerEvent) => {
-      if (!drag || event.pointerId !== drag.id) return;
-      const sensitivity = Math.PI * 2 / Math.max(host.clientWidth, 250);
-      targetY = drag.yaw + (event.clientX - drag.x) * sensitivity;
-      targetX = Math.max(-1.4, Math.min(1.4, drag.pitch + (event.clientY - drag.y) * sensitivity));
-      schedule();
-    };
-    const keyboard = (event: KeyboardEvent) => {
-      if (event.key === "Home") { event.preventDefault(); reset(); return; }
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-      event.preventDefault();
-      if (event.key === "ArrowLeft") targetY -= .16;
-      if (event.key === "ArrowRight") targetY += .16;
-      if (event.key === "ArrowUp") targetX = Math.max(-1.4, targetX - .16);
-      if (event.key === "ArrowDown") targetX = Math.min(1.4, targetX + .16);
-      schedule();
-    };
-    const resize = new ResizeObserver(() => {
-      const { width, height } = host.getBoundingClientRect();
-      if (!width || !height) return;
-      const aspect = width / height;
-      // Fit the rotated silhouette even in a narrow portrait viewer.
-      camera.left = -1.8 * Math.max(1, aspect); camera.right = -camera.left;
-      camera.top = 1.8 * Math.max(1, 1 / aspect); camera.bottom = -camera.top;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height, false);
-      render();
-    });
-    resize.observe(host);
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) schedule(); });
-    visibility.observe(host);
-    const onVisibility = () => { if (document.hidden) finish(); else schedule(); };
-    const blur = () => finish();
-    host.addEventListener("pointerdown", down);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerup", finish);
-    host.addEventListener("pointercancel", finish);
-    host.addEventListener("lostpointercapture", finish);
-    host.addEventListener("keydown", keyboard);
-    host.addEventListener("spring-logo-reset", reset);
-    reduced.addEventListener("change", schedule);
-    window.addEventListener("blur", blur);
-    document.addEventListener("visibilitychange", onVisibility);
-    const lost = (event: Event) => { event.preventDefault(); finish(); host.classList.remove("is-rendered"); host.tabIndex = -1; };
-    renderer.domElement.addEventListener("webglcontextlost", lost);
-    return () => {
-      cancelAnimationFrame(frame);
-      finish();
-      resize.disconnect(); visibility.disconnect();
-      host.removeEventListener("pointerdown", down); host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerup", finish); host.removeEventListener("pointercancel", finish);
-      host.removeEventListener("lostpointercapture", finish); host.removeEventListener("keydown", keyboard);
-      host.removeEventListener("spring-logo-reset", reset);
-      reduced.removeEventListener("change", schedule); window.removeEventListener("blur", blur);
-      document.removeEventListener("visibilitychange", onVisibility);
-      renderer.domElement.removeEventListener("webglcontextlost", lost);
-      host.classList.remove("is-rendered"); host.tabIndex = -1; renderer.domElement.remove();
-      releaseModel(); gradient.dispose(); renderer.dispose();
-    };
+    model.add(asset);
   } catch (error) {
-    releaseModel(); gradient.dispose(); renderer.dispose();
+    dispose();
     throw error;
   }
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false, lost = false, badShader = false;
+  let frame = 0, timer = 0, needsSurface = true;
+  let elapsed = 0, started: number | null = null, last = 0;
+  let pitch = 0, yaw = 0, lastIso = -1;
+  let target = logoTilt(.5, .5);
+  let pointer: { x: number; y: number } | null = null;
+  const active = () => !disposed && visible && !document.hidden && !lost && !badShader;
+  renderer.debug.onShaderError = (gl, program, vs, fs) => {
+    badShader = true;
+    host.classList.remove("is-rendered");
+    console.warn("Logo shader unavailable", gl.getProgramInfoLog(program), gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs));
+  };
+
+  function requestFrame() {
+    if (!active() || frame) return;
+    clearTimeout(timer);
+    frame = requestAnimationFrame(draw);
+  }
+  function invalidate() {
+    for (const layer of layers) layer.style = -1;
+    requestFrame();
+  }
+  function resize() {
+    const edge = Math.round(host.clientWidth * Math.min(2, Math.max(1.5, window.devicePixelRatio)));
+    if (!edge || surface.width === edge) return;
+    renderer.setSize(edge, edge, false);
+    surface.setSize(edge, edge);
+    for (const layer of layers) layer.target.setSize(edge, edge);
+    needsSurface = true;
+    requestFrame();
+  }
+  function themeChanged() {
+    paint.uniforms.dark.value = document.documentElement.dataset.theme === "light" ? 0 : 1;
+    invalidate();
+  }
+  function center() {
+    pointer = null;
+    target = logoTilt(.5, .5);
+    requestFrame();
+  }
+  function follow(event: PointerEvent) {
+    if (reduced.matches || event.pointerType !== "mouse" || event.buttons) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    requestFrame();
+  }
+  function syncClock() {
+    const now = performance.now();
+    if (started !== null) elapsed += now - started;
+    started = null;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    clearTimeout(timer);
+    last = now;
+    if (active()) {
+      if (!reduced.matches) started = now;
+      requestFrame();
+    } else {
+      center();
+    }
+  }
+  function preferenceChanged() {
+    center();
+    pitch = yaw = elapsed = 0;
+    started = null;
+    needsSurface = true;
+    syncClock();
+  }
+
+  // Cache the two layers by style. Only time-dependent materials need new samples
+  // while the pose is still. Resolving a transition costs one small texture blend.
+  function renderLayer(index: number, time: number, dirty: boolean) {
+    const layer = layers[index % 2];
+    const name = logoStyles[index];
+    const tick = name === "glitch" || name === "vhs" ? Math.floor(time * .012)
+      : name === "chrome" ? time : name === "collage" ? Math.floor(time * .005) : 0;
+    if (dirty || layer.style !== index || layer.tick !== tick) {
+      paint.uniforms.seconds.value = time / 1000;
+      paint.uniforms.style.value = index;
+      screen.material = paint;
+      renderer.setRenderTarget(layer.target);
+      renderer.render(screen, camera);
+      layer.style = index;
+      layer.tick = tick;
+    }
+    return layer.target.texture;
+  }
+
+  function draw() {
+    frame = 0;
+    if (!active()) return;
+    const now = performance.now();
+    const delta = Math.max(0, now - last);
+    last = now;
+    const { current, next, time, blend: progress, iso, remaining } =
+      logoFrame(elapsed + (started === null ? 0 : now - started), reduced.matches);
+    const name = logoStyles[current];
+
+    if (pointer) {
+      const rect = host.getBoundingClientRect();
+      target = logoTilt((pointer.x - rect.left) / rect.width, (pointer.y - rect.top) / rect.height);
+      pointer = null;
+    }
+    const moving = pitch !== target.pitch || yaw !== target.yaw;
+    if (moving) {
+      const k = 1 - Math.exp(-Math.min(delta, 32) / 95);
+      pitch += (target.pitch - pitch) * k;
+      yaw += (target.yaw - yaw) * k;
+      if (Math.abs(target.pitch - pitch) + Math.abs(target.yaw - yaw) < .0005) {
+        pitch = target.pitch;
+        yaw = target.yaw;
+      }
+    }
+    const dirty = needsSurface || moving || iso !== lastIso;
+    if (dirty) {
+      // The orthographic camera and equal foreshortening of all three axes
+      // produce a true isometric view, eased in and out on the same timeline.
+      model.rotation.set(
+        -.085 * (1-iso) + Math.atan(1/Math.sqrt(2)) * iso + pitch,
+        -.135 * (1-iso) - Math.PI/4 * iso + yaw,
+        -.025 * (1-iso),
+      );
+      model.scale.set(1 - .075 * iso, 1 - .075 * iso, 1 + iso * 1.35);
+      renderer.setRenderTarget(surface);
+      renderer.render(scene, camera);
+      lastIso = iso;
+      needsSurface = false;
+    }
+
+    if (name === "duotone" && !paint.uniforms.photo.value) {
+      paint.uniforms.photo.value = new TextureLoader().load("/works/14-3-billion-years.jpg", () => {
+        if (disposed) return;
+        paint.uniforms.hasPhoto.value = 1;
+        invalidate();
+      });
+    }
+    const from = renderLayer(current, time, dirty);
+    const to = progress > 0 ? renderLayer(next, time, dirty) : from;
+    blend.uniforms.fromMap.value = from;
+    blend.uniforms.toMap.value = to;
+    blend.uniforms.progress.value = progress;
+    screen.material = blend;
+    renderer.setRenderTarget(null);
+    renderer.render(screen, camera);
+    if (badShader) return;
+    // Shader compilation on first use can take a moment. Start counting
+    // the first three seconds only after the first style is ready to show.
+    if (host.dataset.logoStyle === undefined && started !== null && !elapsed) {
+      started = performance.now();
+    }
+    if (host.dataset.logoStyle !== name) {
+      host.dataset.logoStyle = name;
+      host.classList.add("is-rendered");
+    }
+
+    if (reduced.matches) return;
+    const delay = remaining - blendDuration;
+    if (moving || delay < 16 || name === "chrome") {
+      requestFrame();
+    } else {
+      const refresh = name === "glitch" || name === "vhs" ? 1000/12 : name === "collage" ? 200 : Infinity;
+      timer = window.setTimeout(requestFrame, Math.min(delay, refresh));
+    }
+  }
+
+  function contextLost(event: Event) {
+    event.preventDefault();
+    lost = true;
+    host.classList.remove("is-rendered");
+    delete host.dataset.logoStyle;
+    syncClock();
+  }
+  function contextRestored() {
+    lost = false;
+    needsSurface = true;
+    syncClock();
+  }
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncClock();
+  });
+  const size = new ResizeObserver(resize);
+  const theme = new MutationObserver(themeChanged);
+  host.appendChild(canvas);
+  resize();
+  themeChanged();
+  visibility.observe(host);
+  size.observe(host);
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  host.addEventListener("pointermove", follow, { passive: true });
+  host.addEventListener("pointerenter", follow, { passive: true });
+  host.addEventListener("pointerleave", center);
+  host.addEventListener("pointercancel", center);
+  reduced.addEventListener("change", preferenceChanged);
+  window.addEventListener("blur", center);
+  document.addEventListener("visibilitychange", syncClock);
+  canvas.addEventListener("webglcontextlost", contextLost);
+  canvas.addEventListener("webglcontextrestored", contextRestored);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    visibility.disconnect();
+    size.disconnect();
+    theme.disconnect();
+    host.removeEventListener("pointermove", follow);
+    host.removeEventListener("pointerenter", follow);
+    host.removeEventListener("pointerleave", center);
+    host.removeEventListener("pointercancel", center);
+    reduced.removeEventListener("change", preferenceChanged);
+    window.removeEventListener("blur", center);
+    document.removeEventListener("visibilitychange", syncClock);
+    canvas.removeEventListener("webglcontextlost", contextLost);
+    canvas.removeEventListener("webglcontextrestored", contextRestored);
+    dispose();
+  };
 }
