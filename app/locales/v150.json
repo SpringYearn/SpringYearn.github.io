@@ -1,0 +1,146 @@
+[
+  {
+    "id": "v150.release",
+    "en": "Updated LAB previews with hands-on wheel tracking, camera controls and more.",
+    "zh": "更新多項 LAB 預覽，可體驗車輪追蹤、回放運鏡等操作。",
+    "ja": "LAB のプレビューを更新。車輪の追跡やリプレイのカメラ操作などを試せます。",
+    "ko": "LAB 미리보기에서 바퀴 추적과 리플레이 카메라 조작 등을 직접 체험할 수 있습니다.",
+    "ru": "В обновлённых превью LAB можно попробовать трекинг колеса, смену ракурса в повторе и другие приёмы.",
+    "vi": "Bản xem thử LAB mới cho phép bạn theo dõi bánh xe, đổi góc quay bản phát lại và thử nhiều thao tác khác."
+  },
+  {
+    "id": "v150.controls.01",
+    "en": "Aim the dotted arc and press to launch a ball. Arrow keys also work.",
+    "zh": "移動虛線調整拋物線，點按發射球體。也可用方向鍵調整。",
+    "ja": "点線で軌道を合わせ、押してボールを飛ばします。矢印キーでも操作できます。",
+    "ko": "점선으로 궤적을 맞춘 뒤 눌러 공을 발사하세요. 방향키로도 조절할 수 있습니다.",
+    "ru": "Выберите траекторию по пунктиру и нажмите, чтобы запустить шар. Можно использовать стрелки.",
+    "vi": "Điều chỉnh đường chấm rồi nhấn để phóng bóng. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.02",
+    "en": "Choose a cell to fill its connected area. Press to change the fill color. Arrow keys also work.",
+    "zh": "移到任一格填滿相連區域，點按可換色。也可用方向鍵調整。",
+    "ja": "マスを選ぶとつながった範囲を塗りつぶします。押すと色が変わります。矢印キーでも操作できます。",
+    "ko": "칸을 선택해 연결된 영역을 채우세요. 누르면 색이 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Выберите ячейку для заливки смежной области. Нажмите, чтобы сменить цвет. Можно использовать стрелки.",
+    "vi": "Chọn một ô để tô vùng liền kề. Nhấn để đổi màu tô. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.03",
+    "en": "Move the light. Press to compare a clean lens with dust and reflections. Arrow keys also work.",
+    "zh": "移動光源，點按比較鏡頭加上灰塵與反光前後的差異。也可用方向鍵調整。",
+    "ja": "光源を動かし、押してレンズのほこりや反射の有無を比べます。矢印キーでも操作できます。",
+    "ko": "광원을 움직이고 눌러서 렌즈 먼지와 반사 효과를 켜거나 끄세요. 방향키로도 조절할 수 있습니다.",
+    "ru": "Перемещайте источник света. Нажмите, чтобы включить или убрать пыль и блики на линзе. Можно использовать стрелки.",
+    "vi": "Di chuyển nguồn sáng. Nhấn để bật hoặc tắt bụi và phản sáng trên ống kính. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.04",
+    "en": "Move the car. Press to switch tracking between the front and rear wheels. Arrow keys also work.",
+    "zh": "移動車輛，點按可在前輪與後輪之間切換追蹤目標。也可用方向鍵調整。",
+    "ja": "車を動かします。押すと追跡対象が前輪と後輪で切り替わります。矢印キーでも操作できます。",
+    "ko": "차를 움직이세요. 누르면 앞바퀴와 뒷바퀴 중 추적할 대상을 바꿀 수 있습니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Перемещайте машину. Нажмите, чтобы переключить трекинг с переднего колеса на заднее и обратно. Можно использовать стрелки.",
+    "vi": "Di chuyển xe. Nhấn để chuyển mục tiêu theo dõi giữa bánh trước và bánh sau. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.05",
+    "en": "Rotate the model. Press to compare the point cloud with overlapping splats. Arrow keys also work.",
+    "zh": "旋轉模型，點按可比較原始點雲與高斯潑濺效果。也可用方向鍵調整。",
+    "ja": "モデルを回転させ、押して点群とガウシアンスプラットの表示を比べます。矢印キーでも操作できます。",
+    "ko": "모델을 회전하고 눌러 포인트 클라우드와 가우시안 스플랫을 비교하세요. 방향키로도 조절할 수 있습니다.",
+    "ru": "Вращайте модель. Нажмите, чтобы сравнить облако точек с гауссовыми сплатами. Можно использовать стрелки.",
+    "vi": "Xoay mô hình. Nhấn để so sánh đám mây điểm với các vệt Gaussian chồng lên nhau. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.06",
+    "en": "Slide the divider to compare noise levels. Press to swap sides. Arrow keys also work.",
+    "zh": "左右移動分隔線比較降噪前後，點按即可對調兩側。也可用方向鍵調整。",
+    "ja": "境界線を動かしてノイズ除去の前後を比較します。押すと左右が入れ替わります。矢印キーでも操作できます。",
+    "ko": "구분선을 움직여 노이즈 제거 전후를 비교하세요. 누르면 좌우가 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Передвиньте границу, чтобы сравнить кадры до и после шумоподавления. Нажмите, чтобы поменять их местами. Можно использовать стрелки.",
+    "vi": "Kéo vạch phân cách để so sánh trước và sau khi khử nhiễu. Nhấn để đổi bên. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.07",
+    "en": "Move vertically to place the glitch and horizontally to adjust the offset. Press for a new pattern. Arrow keys also work.",
+    "zh": "上下移動選擇干擾位置，左右調整錯位幅度，點按可重排切片。也可用方向鍵調整。",
+    "ja": "上下で乱れの位置、左右でずれ幅を調整します。押すとパターンが変わります。矢印キーでも操作できます。",
+    "ko": "위아래로 글리치 위치를, 좌우로 어긋나는 폭을 조절하세요. 누르면 패턴이 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "По вертикали меняйте положение помех, по горизонтали — величину сдвига. Нажмите для нового рисунка. Можно использовать стрелки.",
+    "vi": "Di chuyển dọc để đặt vùng nhiễu, ngang để chỉnh độ lệch. Nhấn để đổi kiểu nhiễu. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.08",
+    "en": "Move the marker to check that input and output match. Press to switch test patterns. Arrow keys also work.",
+    "zh": "移動標記比對輸入與輸出是否一致，點按可切換測試圖。也可用方向鍵調整。",
+    "ja": "マーカーを動かし、入出力が一致するか確認します。押すとテスト画像が切り替わります。矢印キーでも操作できます。",
+    "ko": "표시를 움직여 입력과 출력이 일치하는지 확인하세요. 누르면 테스트 이미지가 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Перемещайте метку, чтобы сравнить вход и выход. Нажмите, чтобы сменить тестовое изображение. Можно использовать стрелки.",
+    "vi": "Di chuyển dấu tròn để so sánh đầu vào với đầu ra. Nhấn để đổi hình kiểm tra. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.09",
+    "en": "Move left or right to follow the strokes of 春. Press to switch pen weights. Arrow keys also work.",
+    "zh": "左右移動查看「春」的筆順，點按切換筆畫粗細。也可用方向鍵調整。",
+    "ja": "左右に動かして「春」の書き順をたどります。押すと線の太さが変わります。矢印キーでも操作できます。",
+    "ko": "좌우로 움직여 春의 획순을 따라가세요. 누르면 획 두께가 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Двигайтесь по горизонтали, чтобы проследить порядок написания 春. Нажмите, чтобы сменить толщину штриха. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để xem thứ tự các nét chữ 春. Nhấn để đổi độ dày nét. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.11",
+    "en": "Move the Bézier handle to warp the grid. Press to switch between pulling highlights and shadows. Arrow keys also work.",
+    "zh": "移動貝茲曲線控制點拉伸方格，點按切換拉動亮部或暗部。也可用方向鍵調整。",
+    "ja": "ベジェハンドルで格子を変形します。押すと引き伸ばす範囲が明部と暗部で切り替わります。矢印キーでも操作できます。",
+    "ko": "베지어 핸들을 움직여 격자를 변형하세요. 누르면 밝은 영역과 어두운 영역을 번갈아 늘릴 수 있습니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Двигайте маркер кривой Безье, чтобы деформировать сетку. Нажмите, чтобы выбрать светлые или тёмные участки. Можно использовать стрелки.",
+    "vi": "Di chuyển tay nắm Bézier để biến dạng lưới. Nhấn để chuyển giữa kéo vùng sáng và vùng tối. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.12",
+    "en": "Move horizontally to separate the color channels and vertically to warp the lines. Press to shift the wave. Arrow keys also work.",
+    "zh": "左右移動分離色彩通道，上下移動調整扭曲程度，點按可改變波形。也可用方向鍵調整。",
+    "ja": "左右で色ずれ、上下で線のゆがみを調整します。押すと波形が変わります。矢印キーでも操作できます。",
+    "ko": "좌우로 색상 채널을 분리하고 위아래로 선을 휘어 보세요. 누르면 파형이 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Движение по горизонтали разделяет цветовые каналы, по вертикали — изгибает линии. Нажмите, чтобы сдвинуть волну. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để tách kênh màu, dọc để uốn các đường. Nhấn để dịch dạng sóng. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.13",
+    "en": "Move the light to see how reflections and shadows change. Press to switch between wireframe and render. Arrow keys also work.",
+    "zh": "移動光源觀察反射與陰影，點按切換線框與渲染畫面。也可用方向鍵調整。",
+    "ja": "光を動かして反射と影の変化を確認します。押すとワイヤーフレームとレンダリングが切り替わります。矢印キーでも操作できます。",
+    "ko": "광원을 움직여 반사와 그림자의 변화를 살펴보세요. 누르면 와이어프레임과 렌더링을 전환합니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Перемещайте свет и следите за отражениями и тенями. Нажмите для переключения между каркасом и рендером. Можно использовать стрелки.",
+    "vi": "Di chuyển đèn để xem phản chiếu và bóng đổ thay đổi. Nhấn để chuyển giữa khung dây và ảnh kết xuất. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.15",
+    "en": "Move horizontally to scrub the replay and vertically to orbit the runner. Press to change cameras. Arrow keys also work.",
+    "zh": "左右移動控制回放進度，上下移動環繞跑者，點按更換鏡位。也可用方向鍵調整。",
+    "ja": "左右で再生位置、上下でランナーを捉える角度を調整します。押すとカメラが切り替わります。矢印キーでも操作できます。",
+    "ko": "좌우로 재생 위치를, 위아래로 러너를 보는 각도를 바꾸세요. 누르면 카메라가 전환됩니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "По горизонтали перематывайте запись, по вертикали меняйте ракурс вокруг бегуна. Нажмите для смены камеры. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để tua, dọc để xoay góc nhìn quanh người chạy. Nhấn để đổi máy quay. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.16",
+    "en": "Choose a sample plug-in row. Press to roll back that version or restore the update. Arrow keys also work.",
+    "zh": "選擇範例外掛，點按回復舊版，再按一次切回新版。也可用方向鍵調整。",
+    "ja": "サンプルのプラグインを選び、押すと旧版に戻ります。もう一度押すと新版に戻ります。矢印キーでも操作できます。",
+    "ko": "예시 플러그인 행을 선택한 뒤 누르면 이전 버전으로 돌아갑니다. 다시 누르면 새 버전으로 복원됩니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Выберите строку с примером плагина. Нажмите, чтобы откатить версию, и ещё раз, чтобы вернуть обновление. Можно использовать стрелки.",
+    "vi": "Chọn một hàng trình cắm mẫu. Nhấn để quay về bản cũ, nhấn lần nữa để trở về bản mới. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v150.controls.17",
+    "en": "Move across the skyline to select buildings and up or down to change their height. Press to generate a new block. Arrow keys also work.",
+    "zh": "左右移動選取建築，上下調整樓高，點按可重新生成街區。也可用方向鍵調整。",
+    "ja": "左右で建物を選び、上下で高さを調整します。押すと新しい街区を生成します。矢印キーでも操作できます。",
+    "ko": "좌우로 건물을 고르고 위아래로 높이를 조절하세요. 누르면 새로운 거리 풍경이 만들어집니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Выберите здания движением по горизонтали и меняйте высоту по вертикали. Нажмите, чтобы создать новый квартал. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để chọn tòa nhà, dọc để chỉnh độ cao. Nhấn để tạo khu phố mới. Bạn cũng có thể dùng phím mũi tên."
+  }
+]

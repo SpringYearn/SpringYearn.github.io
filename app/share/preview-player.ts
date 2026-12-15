@@ -74,6 +74,12 @@ export function mountPreview(canvas: HTMLCanvasElement, id: string) {
 
   return {
     pause(next: boolean) {
+      // A paused clock never consumes the keyboard/touch hold. Explicitly
+      // playing again releases the position, keeping the selected variation.
+      if (paused && !next) {
+        hold = 0;
+        over = false;
+      }
       paused = next;
       stop();
       request();

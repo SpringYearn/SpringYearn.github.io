@@ -1,54 +1,13 @@
 import { crowns, foliage, island, seasons } from "./weather-scene";
 
-// Small, independent demonstrations of the tools' principles. All geometry is in a 640 × 400 space.
-export type Sample = {
-  time: number; dt: number; x: number; y: number; weight: number; take: number; age: number;
-};
-type Context = CanvasRenderingContext2D;
-type Study = (ctx: Context, sample: Sample) => void;
-type Point = [number, number];
+import { type Point, type Study, clamp, disk, glow, green, ink, line, mix, muted, paper, polygon, random, ring, tau, teal, ticks, tile } from "./preview-primitives";
+import { traceGraph, replay } from "./camera-studies";
+import { springStrokes, testBars, tones, warpGrid } from "./lab-graphics";
+import { render } from "./material-study";
 
-const ink = "#202122", muted = "#414444", green = "#c2d497", paper = "#e3e2dd", teal = "#82aaa7";
-const tau = Math.PI * 2;
+export type { Sample } from "./preview-primitives";
+
 const { sin, cos, abs, min, max, pow } = Math;
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const clamp = (x: number, lo = 0, hi = 1) => max(lo, min(hi, x));
-function random(seed = 7) {
-  return () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
-}
-function disk(c: Context, x: number, y: number, r: number, fill: string | CanvasGradient) {
-  c.fillStyle = fill;
-  c.beginPath(); c.arc(x, y, r, 0, tau); c.fill();
-}
-function ring(c: Context, x: number, y: number, r: number, stroke: string, width = 1) {
-  c.strokeStyle = stroke; c.lineWidth = width;
-  c.beginPath(); c.arc(x, y, r, 0, tau); c.stroke();
-}
-function line(c: Context, a: Point, b: Point, color: string, width = 1) {
-  c.strokeStyle = color; c.lineWidth = width;
-  c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
-}
-function polygon(c: Context, points: Point[], fill: string | CanvasGradient) {
-  c.beginPath(); c.moveTo(...points[0]);
-  for (let i = 1; i < points.length; i++) c.lineTo(...points[i]);
-  c.closePath(); c.fillStyle = fill; c.fill();
-}
-function glow(c: Context, x: number, y: number, radius: number, rgba: string) {
-  const g = c.createRadialGradient(x, y, 0, x, y, radius);
-  g.addColorStop(0, rgba); g.addColorStop(1, "transparent");
-  disk(c, x, y, radius, g);
-}
-function tile(width: number, height = width, readback = false) {
-  const canvas = document.createElement("canvas");
-  canvas.width = width; canvas.height = height;
-  return canvas.getContext("2d", readback ? { willReadFrequently: true } : undefined)!;
-}
-function ticks(c: Context, y: number) {
-  for (let i = 0; i <= 40; i++) {
-    const x = 80 + 12 * i;
-    line(c, [x, y], [x, y + (i % 5 ? 4 : 9)], muted);
-  }
-}
 
 // A bounded circle solver with radius-dependent mass and ordinary restitution.
 function dynamics(): Study {
@@ -110,7 +69,17 @@ function dynamics(): Study {
       c.globalAlpha = 1; disk(c, b.x, b.y, b.radius, b.color);
     }
     if (elapsed > .029) elapsed = 0;
-    if (s.weight > .02) { c.globalAlpha = s.weight; ring(c, clamp(s.x,120,520), clamp(s.y,74,273), 27, paper); }
+    if (s.weight > .02) {
+      const { radius, color } = bodies[(take + 1) % bodies.length];
+      const x=clamp(s.x,120,520), y=clamp(s.y,74,floor-radius);
+      c.globalAlpha=s.weight;
+      ring(c,x,y,radius,color,2);
+      for(let i=1;i<=14;i++){
+        const t=i*.06, v=y-224*t+330*t*t;
+        if(v>floor-radius || v<35+radius) break;
+        disk(c,x+(320-x)*.94*t,v,3-i*.13,color);
+      }
+    }
   };
 }
 
@@ -119,15 +88,17 @@ function floodFill(): Study {
   const rows = ["00001111111","00001112221","01111112221","01100111111","01100111001","01111111001","00000111111"];
   const shades = [green, teal, paper];
   const pitch = 40, x0 = 100, y0 = 60;
-  let previous = -1, start = 0;
+  let previous = -1, start = 0, take = 0, full = false;
   const depth = new Int16Array(77);
   return (c, s) => {
     const cycle = Math.floor(s.time / 2.6);
     const col = Math.floor(clamp((s.x - x0) / pitch, 0, 10));
     const row = Math.floor(clamp((s.y - y0) / pitch, 0, 6));
     const seed = s.weight > .4 ? row * 11 + col : [16, 18, 24, 48][cycle % 4];
-    if (seed !== previous) {
-      start = s.time - (s.dt === 0 ? .32 : .05);
+    if (seed !== previous || take !== s.take) {
+      take = s.take;
+      full = s.dt === 0;
+      start = s.time - .05;
       previous = seed; depth.fill(-1); depth[seed] = 0;
       const queue = [seed];
       for (const cell of queue) {
@@ -140,12 +111,14 @@ function floodFill(): Study {
         }
       }
     }
+    // A seed selected while paused shows its full region. Replay the wave on resume.
+    if (full && s.dt) { full = false; start = s.time - .05; }
     rows.forEach((cells, y) => {
       for (let x = 0; x < 11; x++) {
         const i = y * 11 + x, u = x0 + x * pitch + 2, v = y0 + y * pitch + 2;
         c.fillStyle = ["#313535","#505753","#384846"][Number(cells[x])]; c.fillRect(u, v, 36, 36);
         if (depth[i] < 0) continue;
-        const t = clamp((s.time - start - depth[i] * .072) * 6);
+        const t = full ? 1 : clamp((s.time - start - depth[i] * .072) * 6);
         c.fillStyle = shades[(cycle + s.take) % shades.length];
         c.fillRect(u, v + 36 * (1-t), 36, 36 * t);
       }
@@ -157,17 +130,19 @@ function floodFill(): Study {
 
 function lensDirt(): Study {
   const rng = random();
+  let dirt = 1;
   const dust = Array.from({length: 170}, () => [rng()*640, rng()*400, 1 + pow(rng(), 3)*9, rng()]);
   return (c, s) => {
-    const a = s.time * .81 + s.take;
+    dirt=mix(dirt,1-s.take%2,s.dt===0 ? 1 : 1-Math.exp(-10*s.dt));
+    const a = s.time * .81;
     const x = mix(320 + cos(a)*151, clamp(s.x,72,568), s.weight);
     const y = mix(188 + sin(2*a)*85, clamp(s.y,74,326), s.weight);
     glow(c,x,y,266,"#b9d9957a");
     for (const [u,v,r,w] of dust) {
-      c.globalAlpha = w * pow(clamp(1-Math.hypot(u-x,v-y)/300), 2);
+      c.globalAlpha = dirt * w * pow(clamp(1-Math.hypot(u-x,v-y)/300), 2);
       if (r > 6) ring(c,u,v,r,green,1.8); else disk(c,u,v,r,paper);
     }
-    c.globalAlpha = .48;
+    c.globalAlpha = .48*dirt;
     for (let i=0;i<6;i++) {
       const t = [1.78,1.4,.83,.64,.47,.32][i];
       ring(c, mix(x,320,t), mix(y,200,t), [55,16,8,38,72,97][i], i%2?green:teal, i%3?1:4);
@@ -180,28 +155,6 @@ function lensDirt(): Study {
   };
 }
 
-const traceGraph: Study = (c,s) => {
-  const t = s.time * .83 + s.take;
-  const x = mix(320 + sin(t)*171,clamp(s.x,96,544),s.weight);
-  const y = mix(169 + sin(2*t)*78,clamp(s.y,88,226),s.weight);
-  for (let u=80;u<=560;u+=24) for(let v=68;v<275;v+=24) { c.fillStyle="#565a55"; c.fillRect(u,v,1.6,1.6); }
-  ticks(c,333);
-  line(c,[x,48],[x,333],muted); line(c,[64,y],[576,y],muted);
-  c.beginPath(); c.moveTo(80,300);
-  for(let i=0;i<=240;i++) {
-    const u = 80 + i*2;
-    c.lineTo(u, 313 - ((u < x) ? 16*sin(t*3-u*.047) + 8*sin(t-u*.1) : 0));
-  }
-  c.strokeStyle=teal; c.lineWidth=1.75; c.stroke();
-  disk(c,x,313,4,paper);
-  c.translate(x,y); c.strokeStyle=paper; c.lineWidth=2;
-  for(let i=0;i<4;i++) {
-    c.rotate(tau/4); c.beginPath(); c.moveTo(24,-40); c.lineTo(40,-40); c.lineTo(40,-24); c.stroke();
-  }
-  ring(c,0,0,24,green); c.rotate(t*.31);
-  polygon(c,[[-13,13],[0,-13],[13,13]],green);
-};
-
 // Project overlapping elliptical footprints of a knotted point cloud, back to front.
 function splats(): Study {
   const rng = random(19);
@@ -212,6 +165,7 @@ function splats(): Study {
     stamp.fillStyle=ramp; stamp.fillRect(0,0,64,64);
     return stamp.canvas;
   });
+  let raw = 0;
   const points = Array.from({length: 820}, (_,i) => {
     const p = tau*i/820;
     const jitter = () => (rng()+rng()+rng()-1.5)*23;
@@ -221,7 +175,8 @@ function splats(): Study {
     };
   });
   return (c,s) => {
-    const yaw = s.time*.3 + (s.x-320)*.008*s.weight + s.take*.7;
+    raw=mix(raw,s.take%2,s.dt===0 ? 1 : 1-Math.exp(-10*s.dt));
+    const yaw = s.time*.3 + (s.x-320)*.008*s.weight;
     const pitch = mix(.21*sin(s.time*.7), (s.y-200)*.007,s.weight);
     const cy=cos(yaw), sy=sin(yaw), cp=cos(pitch), sp=sin(pitch);
     for (const p of points) {
@@ -233,7 +188,7 @@ function splats(): Study {
     points.sort((a,b)=>a.d-b.d);
     c.translate(320,200); c.rotate(-.28);
     for (const p of points) {
-      const w=p.w*(1+p.d*.0028);
+      const w=mix(p.w,2.3,raw)*(1+p.d*.0028);
       c.globalAlpha=clamp(.78+p.d*.002);
       c.drawImage(p.stamp,p.u-w,p.v-w*.62,w*2,w*1.24);
     }
@@ -280,11 +235,11 @@ function glitch(): Study {
   return (c,s) => {
     const a=s.time*1.6;
     const cut=mix(200+101*sin(a),clamp(s.y,98,302),s.weight);
-    const amount=22+36*s.weight+48*Math.exp(-s.age*3);
+    const amount=mix(33,13+70*s.x/640,s.weight)+25*Math.exp(-s.age*3);
     // The disturbed band travels, but the scene never flashes as a whole.
     for (let y=86;y<314;y+=6) {
       const fade=clamp(1-abs(y-cut)/54);
-      const dx=amount*fade*sin(Math.floor(y/12)*74+Math.floor(a*6));
+      const dx=amount*fade*sin(Math.floor(y/12)*74+Math.floor(a*6)+s.take*2.35);
       if (fade>0) {
         c.globalAlpha=.62*fade;
         c.drawImage(mark.canvas,0,y,640,6,-dx*.7,y,640,6);
@@ -296,40 +251,57 @@ function glitch(): Study {
   };
 }
 
-const passthrough: Study = (c,s) => {
-  const y=mix(200,clamp(s.y,115,285),s.weight);
-  const head=mix((s.time*.22)%1,s.x/640,s.weight);
-  const x=mix(320,clamp(s.x,220,420),s.weight*.5);
-  line(c,[76,y],[564,y],muted,2);
-  for (const u of [76,564]) {ring(c,u,y,7,paper,1.5); disk(c,u,y,3,green);}
-  const signal=clamp(1-abs(head-.5)*5);
-  c.fillStyle=ink;c.fillRect(x-66,y-64,132,128);
-  c.strokeStyle=signal>.25?paper:teal;c.lineWidth=2;c.strokeRect(x-66,y-64,132,128);
-  line(c,[x-66,y],[x+66,y],green,1.5);
-  for(let i=0;i<3;i++) {
-    const u=76+488*((head+i/3)%1);
-    const r=12+4*signal;
-    if(s.take%2)disk(c,u,y,r,green);
-    else polygon(c,[[u,y-r],[u+r,y],[u,y+r],[u-r,y]],green);
-  }
-  for (const u of [x-66,x+66]) {c.fillStyle=paper; c.fillRect(u-4,y-4,8,8);}
-};
+// This Fuse only tests loading. Feed the exact same moving test frame to both monitors.
+function passthrough(): Study {
+  const source=tile(184,134);
+  const bars=testBars;
+  return (c,s)=>{
+    const u=mix(.5+.38*sin(s.time*1.2),clamp((s.x-60)/520),s.weight);
+    const v=mix(.5+.26*cos(s.time*.8),clamp((s.y-123)/154),s.weight);
+    source.fillStyle="#1b262a";source.fillRect(0,0,184,134);
+    if(s.take%3===0){
+      bars.forEach((color,i)=>{
+        source.fillStyle=color;source.fillRect(i*27,0,27,91);
+        source.fillStyle=bars[6-i];source.fillRect(i*27,91,27,14);
+      });
+      source.fillStyle=paper;source.fillRect(34,105,48,29);
+      source.fillStyle=teal;source.fillRect(82,105,22,29);
+    }else if(s.take%3===1){
+      for(let i=0;i<9;i++)for(let j=0;j<7;j++)if((i+j)%2){
+        source.fillStyle=teal;source.fillRect(i*21,j*21,21,21);
+      }
+    }else{
+      const ramp=source.createLinearGradient(0,0,175,0);
+      ramp.addColorStop(0,muted);ramp.addColorStop(1,paper);
+      source.fillStyle=ramp;source.fillRect(0,0,184,134);
+      for(let i=1;i<=6;i++)ring(source,92,67,i*10,ink,2);
+    }
+    const x=22+140*u,y=22+90*v;
+    ring(source,x,y,16,ink,6);ring(source,x,y,16,paper,2);disk(source,x,y,4,ink);
+    for(const left of [41,415]){
+      c.fillStyle="#0e1619";c.fillRect(left-7,126,198,148);
+      c.drawImage(source.canvas,left,133);
+      line(c,[left+62,282],[left+122,282],muted,3);
+    }
+    // A lit signal travels through the central node without changing the image.
+    line(c,[232,200],[408,200],teal,2);
+    disk(c,232+(s.time*105)%176,200,5,green);
+    c.fillStyle=green;c.fillRect(289,169,62,62);
+    for(const dy of [-6,6])line(c,[305,200+dy],[335,200+dy],ink,4);
+    for(const left of [259,368])polygon(c,[[left,193],[left+10,200],[left,207]],paper);
+  };
+}
 
 // The nine ordered strokes of 春. Only the length of the current stroke is revealed.
 function handwriter(): Study {
-  const strokes=[
-    "M235 101 Q325 100 412 91", "M249 142 Q330 139 398 134", "M196 187 Q308 182 445 172",
-    "M330 59 Q304 210 166 270", "M348 178 Q407 249 481 255",
-    "M261 225 Q263 267 262 337", "M261 225 L382 219 Q382 277 376 334",
-    "M263 276 L378 272", "M263 329 L376 325",
-  ].map(d=>{
+  const strokes=springStrokes.map(d=>{
     const curve=document.createElementNS("http://www.w3.org/2000/svg","path");
     curve.setAttribute("d",d);
     return {curve,path:new Path2D(d),length:curve.getTotalLength()};
   });
   return (c,s) => {
     const sequence = (s.take ? s.age : s.time) % 7.6;
-    const u = mix(min(9, sequence * 1.65), clamp((s.x - 60) / 520) * 9, s.weight);
+    const u = mix(min(9, sequence * 1.65), clamp((s.x - 60) / 520, .02) * 9, s.weight);
     c.lineWidth=1;c.strokeStyle=muted;
     c.strokeRect(159,39,322,322);
     c.setLineDash([4,6]);line(c,[159,200],[481,200],muted);line(c,[320,39],[320,361],muted);
@@ -444,22 +416,39 @@ function fog(): Study {
   };
 }
 
-const curveDrag: Study = (c,s) => {
-  const cx=mix(255+105*sin(s.time*.77+s.take),clamp(s.x,90,550),s.weight);
-  const cy=mix(178+132*cos(s.time*.98+1+s.take),clamp(s.y,32,368),s.weight);
-  const endX=640-cx, endY=400-cy;
-  const curves=new Path2D();
-  for(let i=-8;i<=8;i++) {
-    const y = 200 + i * 13, spread = i * (s.take % 2 ? -10 : 9);
-    curves.moveTo(90,y);curves.bezierCurveTo(cx,cy+spread,endX,endY+spread,550,y);
-  }
-  c.strokeStyle=green;c.lineWidth=1.65;c.stroke(curves);
-  line(c,[90,200],[cx,cy],paper);line(c,[550,200],[endX,endY],paper);
-  for(const [x,y] of [[90,200],[550,200],[cx,cy],[endX,endY]]) {
-    c.fillStyle=ink;c.fillRect(x-6,y-6,12,12);c.strokeStyle=paper;c.lineWidth=2;c.strokeRect(x-6,y-6,12,12);
-  }
-  ring(c,cx,cy,16,paper,1.2);
-};
+// Draw a source checker through a cubic displacement field. The five tones
+// follow the same path with different weights, so switching ranges changes the image.
+function curveDrag(): Study {
+  let dark=0;
+  return (c,s)=>{
+    dark=mix(dark,s.take%2,s.dt===0 ? 1 : 1-Math.exp(-9*s.dt));
+    const x=mix(222+99*sin(s.time*.75),clamp(s.x,96,516),s.weight);
+    const y=mix(126+94*sin(s.time*.9+3),clamp(s.y,44,356),s.weight);
+    const end=400-y;
+    const mesh=warpGrid(x,y,dark);
+    c.save();c.setLineDash([4,6]);c.strokeStyle="#788a86";c.strokeRect(80,110,480,180);c.restore();
+    for(let i=0;i<10;i++)for(let j=0;j<5;j++){
+      const u=i*8;
+      const cell=mesh[j].slice(u,u+9).concat(mesh[j+1].slice(u,u+9).reverse());
+      polygon(c,cell,tones[j]);
+      if((i+j)%2)polygon(c,cell,"#121b2950");
+    }
+    const controls:Point[]=[[80,200],[x,y],[450,end],[560,200]];
+    line(c,controls[0],controls[1],paper,1.5);line(c,controls[2],controls[3],paper,1.5);
+    c.beginPath();c.moveTo(80,200);c.bezierCurveTo(x,y,450,end,560,200);
+    c.strokeStyle=ink;c.lineWidth=5;c.stroke();c.strokeStyle="#edba75";c.lineWidth=2.5;c.stroke();
+    for(const [u,v] of controls) {
+      c.fillStyle=ink;c.fillRect(u-6,v-6,12,12);c.strokeStyle=paper;c.lineWidth=2;c.strokeRect(u-6,v-6,12,12);
+    }
+    ring(c,x,y,16,"#edba75",2.5);
+    tones.forEach((color,i)=>{
+      c.fillStyle=color;c.fillRect(265+23*i,345,19,12);
+      c.strokeStyle=teal;c.lineWidth=1;c.strokeRect(265+23*i,345,19,12);
+    });
+    const u=274+92*(1-dark);
+    polygon(c,[[u-5,370],[u+5,370],[u,363]],paper);
+  };
+}
 
 const chroma: Study = (c,s) => {
   const t=s.time*.98+s.take;
@@ -480,38 +469,6 @@ const chroma: Study = (c,s) => {
     c.strokeStyle=color; c.lineWidth=2.7; c.stroke();
   });
 };
-
-// Orthographic turntable. Project the lit faces, their floor reflection and cast shadow.
-const render: Study = (c,s) => {
-  const angle=.16+s.time*.18+(s.x-320)*.008*s.weight+s.take*.7;
-  const light=mix(-.76+sin(s.time*.6)*.3,(s.y/200-1)*1.35,s.weight);
-  const tx=cos(light),tz=sin(light), base=259;
-  const project=(x:number,y:number,z:number): Point=>[320+x,base-y*.9-z*.415];
-  const rim=Array.from({length:4},(_,i):Point=>[110*cos(angle+i*tau/4),110*sin(angle+i*tau/4)]);
-  glow(c,320+tx*68,122,252,"#c5d7c92e");
-  for (let i=0;i<12;i++) {
-    const f=.6+i*.011;
-    polygon(c,rim.map(([x,z])=>project(x-tx*f*145,0,z-tz*f*145)),"#0b0e1018");
-  }
-  const faces: {shape:Point[]; shade:string}[]=[];
-  for (let i=0; i<4; i++) {
-    const [x,z]=rim[i], [u,v]=rim[(i+1)%4];
-    if (z+v>=0) continue;
-    const intensity=clamp(((x+u)*tx+(z+v)*tz)/156);
-    const shade=`rgb(${82+110*intensity} ${103+107*intensity} ${99+55*intensity})`;
-    faces.push({shade,shape:[project(x,0,z),project(u,0,v),project(u,154,v),project(x,154,z)]});
-    c.globalAlpha=.27;
-    polygon(c,[project(x,0,z),project(u,0,v),project(u,-154,v),project(x,-154,z)],shade);
-    c.globalAlpha=1;
-  }
-  const fade=c.createLinearGradient(0,266,0,388);
-  fade.addColorStop(0,"#20212200");fade.addColorStop(1,ink);
-  c.fillStyle=fade;c.fillRect(0,266,640,134);
-  for(const f of faces)polygon(c,f.shape,f.shade);
-  polygon(c,rim.map(([x,z])=>project(x,154,z)),paper);
-  line(c,[76,356],[564,356],muted);
-};
-
 
 // Wind moves the canopy and carries petals, rain, leaves or snow. Keep the
 // particle phases independent of the pointer so a gust never resets a shower.
@@ -597,49 +554,56 @@ function atmosphere(): Study {
   };
 }
 
-// Scrub a replay. The camera frustum follows a point on the recorded motion path.
-const replay: Study = (c,s) => {
-  const t=mix(.5-.5*cos(s.time*.85),clamp((s.x-80)/480),s.weight);
-  const arc=mix(80,clamp(200-s.y,-92,105),s.weight)*(s.take%2 ? -1 : 1);
-  const at=(v:number):Point=>[80+480*v,171+arc*sin(tau*v)];
-  for(let i=0;i<13;i++) line(c,[80+i*40,67],[80+i*40,274],muted);
-  for(let i=0;i<6;i++) line(c,[80,70+i*40],[560,70+i*40],muted);
-  for(let i=0;i<96;i++) line(c,at(i/96),at((i+1)/96),i/96<t ? green : teal,2);
-  for(let i=0;i<5;i++) disk(c,...at(i/4),4,paper);
-  const [x,y]=at(t), eye:Point=[320+115*cos(tau*t),294];
-  polygon(c,[eye,[x-40,y-22],[x+40,y-22]],"#c2d49733");
-  line(c,eye,[x,y],green);
-  ring(c,x,y,15,paper,2);disk(c,x,y,6,green);
-  c.fillStyle=paper; c.fillRect(eye[0]-10,288,20,12);
-  for(let i=0;i<=60;i++) line(c,[80+i*8,336],[80+i*8,i%5?341:348],i/60<t?green:muted,2);
-  line(c,[80+t*480,320],[80+t*480,355],paper,3);
-};
-
-// Inspect the files in a row and preview toggling a version.
-const manager: Study = (c,s) => {
-  const scan = (s.time*.35+s.take*.25)%1;
-  const selected = Math.floor(mix(scan,clamp((s.y-71)/260,0,.999),s.weight)*4);
-  for(let i=0;i<4;i++) {
-    const y=98+i*66, active=i===selected;
-    const amount=active ? mix((scan*4)%1,clamp((s.x-164)/286),s.weight) : 1;
-    c.fillStyle=active?"#333d3a":"#282b2b";c.fillRect(94,y-25,452,52);
-    polygon(c,[[112,y-11],[139,y-11],[146,y-4],[160,y-4],[160,y+14],[112,y+14]],active?green:teal);
-    for(let j=0;j<15;j++){
-      c.fillStyle=j/15<amount ? active?green:teal : muted;
-      c.fillRect(187+j*18,y-7,13,14);
+// Version selection is confined to these sample rows. No plug-in is touched.
+function manager(): Study {
+  const files=[".fuse",".lua",".drfx"];
+  const restored=[false,false,false], position=[0,0,0];
+  let take=0;
+  return (c,s)=>{
+    const selected=clamp(Math.floor((s.y-56)/96),0,2);
+    if(s.take!==take){
+      take=s.take;
+      restored[selected]=!restored[selected];
     }
-    if(active) line(c,[187+amount*265,y-16],[187+amount*265,y+16],paper,1.5);
-    const toggle = !active || amount>.55;
-    line(c,[487,y],[516,y],muted,16);
-    disk(c,toggle?516:487,y,10,toggle?green:paper);
-  }
-};
+    const focus=s.weight>.1 ? selected : Math.floor(s.time*.53)%3;
+    files.forEach((ext,i)=>{
+      const y=106+i*95, over=focus===i, old=restored[i];
+      const k=position[i]=mix(position[i],Number(old),s.dt===0 ? 1 : 1-Math.exp(-11*s.dt));
+      c.fillStyle=over?"#303a37":"#282c2d";c.fillRect(74,y-40,492,80);
+      if(over){c.fillStyle=green;c.fillRect(74,y-40,4,80);}
+      polygon(c,[[101,y-25],[126,y-25],[143,y-8],[143,y+25],[101,y+25]],over?green:teal);
+      polygon(c,[[126,y-25],[126,y-8],[143,y-8]],"#53665c");
+      for(const h of [1,8,15])line(c,[108,y+h],[135,y+h],ink,2);
+      c.font="600 21px monospace";c.textAlign="left";c.fillStyle=paper;c.fillText(ext,161,y+7);
+      line(c,[278,y],[453,y],teal,2);
+      const active=429-126*k;
+      for(const u of [303,429]){c.fillStyle=ink;c.fillRect(u-36,y-19,72,38);}
+      c.fillStyle=green;c.fillRect(active-36,y-19,72,38);
+      c.textAlign="center";
+      for(let j=0;j<2;j++){
+        const u=303+126*j;
+        c.fillStyle=abs(u-active)<35 ? ink : paper;c.fillText("v"+(j+1),u,y+7);
+      }
+      // Undo points back to the saved copy. Once restored it points forward.
+      c.save();c.translate(518,y);if(old)c.scale(-1,1);
+      c.strokeStyle=over?green:teal;c.lineWidth=3;
+      c.beginPath();c.arc(0,1,15,-Math.PI/2,Math.PI*.94);c.stroke();
+      line(c,[-12,-14],[1,-14],c.strokeStyle,3);
+      polygon(c,[[-15,-14],[-5,-22],[-5,-6]],c.strokeStyle);
+      c.restore();
+      if(over){
+        const u=mix(96+445*((s.time*.53)%1),clamp(s.x,96,541),s.weight);
+        line(c,[96,y+32],[u,y+32],green,2);
+      }
+    });
+  };
+}
 
 // Change the skyline with the pointer. Each floor and its windows remain distinct.
 const city: Study = (c,s) => {
   const focus=mix(320+208*sin(s.time*.62),s.x,s.weight);
   const rise=mix(7,clamp((360-s.y)/24,1,12),s.weight);
-  const rng=random(81+s.take);
+  const rng=random(81+997*s.take);
   for(let i=0;i<9;i++) {
     const x=86+i*58;
     const h=3+Math.floor(rng()*5)+rise*Math.exp(-(((x-focus)/95)**2));
@@ -647,11 +611,19 @@ const city: Study = (c,s) => {
     polygon(c,[[x-27,324],[x-27,top],[x+9,top+11],[x+9,335]],teal);
     polygon(c,[[x+9,335],[x+9,top+11],[x+27,top+3],[x+27,327]],muted);
     polygon(c,[[x-27,top],[x-9,top-8],[x+27,top+3],[x+9,top+11]],paper);
+    const style=(i+s.take)%3;
+    if(style===0){
+      line(c,[x,top],[x,top-21],paper,2);disk(c,x,top-21,2.5,green);
+    }else if(style===1){
+      polygon(c,[[x-13,top-1],[x-13,top-13],[x+3,top-8],[x+3,top+4]],green);
+      polygon(c,[[x+3,top+4],[x+3,top-8],[x+12,top-12],[x+12,top]],muted);
+      polygon(c,[[x-13,top-13],[x-5,top-17],[x+12,top-12],[x+3,top-8]],paper);
+    }
     for(let j=0;j<19;j++) for(let k=0;k<3;k++) {
       const lit=rng()>.62;
       if(j+1>h)continue;
       const y=315-j*13+3*k;
-      line(c,[x-23+10*k,y],[x-17+10*k,y+2],lit?green:ink,6);
+      line(c,[x-23+10*k,y],[x-(style===2?13:17)+10*k,y+2],lit?green:ink,style===2?4:6);
     }
   }
 };
@@ -659,10 +631,10 @@ const city: Study = (c,s) => {
 export function createStudy(id: string): Study | undefined {
   const factory: Record<string, () => Study> = {
     "LAB-01": dynamics, "LAB-02": floodFill, "LAB-03": lensDirt, "LAB-04": () => traceGraph,
-    "LAB-05": splats, "LAB-06": denoise, "LAB-07": glitch, "LAB-08": () => passthrough,
-    "LAB-09": handwriter, "LAB-10": fog, "LAB-11": () => curveDrag, "LAB-12": () => chroma,
-    "LAB-13": () => render, "LAB-14": atmosphere, "LAB-15": () => replay,
-    "LAB-16": () => manager, "LAB-17": () => city,
+    "LAB-05": splats, "LAB-06": denoise, "LAB-07": glitch, "LAB-08": passthrough,
+    "LAB-09": handwriter, "LAB-10": fog, "LAB-11": curveDrag, "LAB-12": () => chroma,
+    "LAB-13": render, "LAB-14": atmosphere, "LAB-15": replay,
+    "LAB-16": manager, "LAB-17": () => city,
   };
   const study = factory[id]?.();
   if (!study) return;

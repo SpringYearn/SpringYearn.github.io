@@ -82,6 +82,7 @@ test("one shared header follows every page, including direct LAB and project lin
 test("each LAB card has a direct detail link and keeps project notes inside the detail page", () => {
   const cards = [...read("lab/index.html").matchAll(/<article class="lab-card"[^>]*>[\s\S]*?<\/article>/g)];
   assert.equal(cards.length, labExperiments.length);
+  const directions = new Set();
   for (const project of labExperiments) {
     const id = project.id.toLowerCase();
     const card = cards.find(([html]) => html.includes('id="' + id + '"'))?.[0];
@@ -93,6 +94,10 @@ test("each LAB card has a direct detail link and keeps project notes inside the 
     assert.ok(page.includes('data-demo="' + project.id + '"'));
     assert.match(page, /class="lab-demo-surface"[^>]*><canvas/);
     assert.match(page, /class="lab-demo-playback"/);
+    const prompt = page.match(/class="lab-demo-surface"[^>]*aria-description="([^"]+)"/)?.[1];
+    assert.ok(prompt?.includes("Arrow keys"), id + " lacks interaction instructions");
+    assert.ok(!directions.has(prompt), id + " repeats another preview's instructions");
+    directions.add(prompt);
     assert.ok(page.includes('href="/lab/#' + id + '"'));
     assert.doesNotMatch(card, /Project notes|lab-checkpoint/);
     assert.match(page, /<details\b[^>]*id="project-notes"/);

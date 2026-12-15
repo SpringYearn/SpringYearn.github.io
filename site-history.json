@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Switch seasons in AtmosForge or move a 3D cloud in Nebulosity Resolve."
+      "Updated LAB previews with hands-on wheel tracking, camera controls and more."
     ],
     "zh": [
-      "AtmosForge 可切換四季天候，Nebulosity Resolve 可調整立體雲霧的位置。"
+      "更新多項 LAB 預覽，可體驗車輪追蹤、回放運鏡等操作。"
     ]
   },
   "releases": [
+    {
+      "version": "V.150",
+      "date": "2026-12-15",
+      "en": ["Updated LAB previews with hands-on wheel tracking, camera controls and more."],
+      "zh": ["更新多項 LAB 預覽，可體驗車輪追蹤、回放運鏡等操作。"]
+    },
     {
       "version": "V.149",
       "date": "2026-12-15",

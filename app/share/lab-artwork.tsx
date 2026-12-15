@@ -1,3 +1,4 @@
+import { springStrokes, testBars, tones, warpGrid } from "./lab-graphics";
 import { crowns, foliage, island, seasons } from "./weather-scene";
 
 // The web page and its unfurl use the same deterministic, vector-only artwork.
@@ -33,8 +34,17 @@ function motif(id: string) {
       </g>;
     case "LAB-04":
       return <g>
-        {series(8).map(i => <path key={i} d="M105 258H179L226 150 271 236 343 84 404 219 451 146H534" transform={`translate(0 ${i*9})`} stroke={green} strokeWidth="3" opacity={1-i*.11}/>)}
-        <circle cx="343" cy="84" r="10" fill={paper}/>
+        <path d="M82 284H558M92 311h58m68 0h58m86 0h58m64 0h58" stroke={blue} strokeWidth="2"/>
+        <path d="M143 238l6-26 62-12 51-41h96l79 42 60 14 18 30-13 13H158Z" fill={green}/>
+        <path d="M228 201l39-35h33v35Zm81 0v-35h46l62 35Z" fill={ink}/>
+        <path d="M148 232l360-6 7 19-13 13H158Z" fill={blue}/>
+        {[213,431].map(x=><g key={x}>
+          <circle cx={x} cy="249" r="35" fill={ink}/><circle cx={x} cy="249" r="24" stroke={blue} strokeWidth="3"/>
+          {series(5).map(i=><path key={i} d={`M${x} 249v-19`} transform={`rotate(${i*72} ${x} 249)`} stroke={paper} strokeWidth="4"/>)}
+        </g>)}
+        <circle cx="431" cy="249" r="42" stroke={green} strokeWidth="2"/>
+        <path d="M378 216v-20h20m66 0h20v20m0 66v20h-20m-66 0h-20v-20M431 249 335 130H177" stroke={paper} strokeWidth="2"/>
+        {series(23).map(i=><rect key={i} x={181+i*7} y="0" width="4" height={11+((i*17)%9)*4} transform="translate(0 121) scale(1 -1)" fill={blue}/>)}
       </g>;
     case "LAB-05":
       return <g>
@@ -47,26 +57,52 @@ function motif(id: string) {
       </g>;
     case "LAB-06":
       return <g>
-        {series(5).map(i => <g key={i}>
-          {series(5).map(j => <path key={j} d={`M160 ${96+i*52}L320 ${96+j*52}L480 ${96+i*52}`} stroke={green} strokeWidth="1.5" opacity=".55" />)}
-          {[160,320,480].map(x=><circle key={x} cx={x} cy={96+i*52} r="10" fill={x===320?paper:green}/>)}
-        </g>)}
+        <rect x="74" y="55" width="492" height="290" fill={blue}/>
+        <circle cx="372" cy="164" r="65" fill="#f4f1cf"/>
+        <path d="M74 251 180 157 261 213 315 173 566 297V345H74Z" fill="#65827a"/>
+        <path d="M74 285 210 206 300 263 458 143 566 225V345H74Z" fill="#344a46"/>
+        <path d="M74 253 245 296 355 266 566 312V345H74Z" fill="#192524"/>
+        {[ink,paper].map((fill,k)=><path key={fill} fill={fill} opacity=".58" d={series(190).map(i=>
+          `M${78+(i*83+k*9)%235} ${58+(i*i*3+i*71+k*29)%280}h3v3h-3Z`).join("")}/>)}
+        <path d="M320 48V352" stroke={paper} strokeWidth="3"/>
+        <circle cx="320" cy="200" r="18" fill={paper}/>
+        <path d="M306 200l8-7v14Zm28 0-8-7v14Z" fill={ink}/>
       </g>;
     case "LAB-07":
+      return <g>
+        {[blue,green,paper].map((color,j)=><g key={color}>
+          {series(19).map(i=>{
+            const dx=[0,-19,44,-32,13,-8,29,0][i-6] || 0;
+            return <path key={i} d={`M${240+j*92-i*5+dx} ${86+i*12}h70l-5 12h-70Z`} fill={color}/>;
+          })}
+        </g>)}
+        <path d="M78 200H562" stroke={paper} opacity=".55"/>
+      </g>;
     case "LAB-08":
       return <g>
-        {series(17).map(i => {
-          const wide = id === "LAB-07";
-          const w = wide ? 208 : Math.round(Math.sqrt(81 - (i-8)**2)*25);
-          const x = 320 - w/2 + ((i*47)%21-10) * (wide?6:3);
-          return <rect key={i} x={x} y={76+i*15} width={w} height={wide?13:10} fill={i%5?green:paper}/>;
-        })}
+        <path d="M226 200H414" stroke={blue} strokeWidth="3"/>
+        <rect x="289" y="169" width="62" height="62" fill={green}/>
+        <path d="M305 194H335M305 206H335" stroke={ink} strokeWidth="5"/>
+        <path d="M253 191l13 9-13 9Zm117 0 13 9-13 9Z" fill={paper}/>
+        {[43,415].map(x=><g key={x} transform={`translate(${x} 133)`}>
+          <rect x="-7" y="-7" width="196" height="148" fill="#0e1619"/>
+          {testBars.map((color,i)=><g key={i}>
+            <rect x={i*26} width="26" height="96" fill={color}/>
+            <rect x={i*26} y="96" width="26" height="15" fill={testBars[6-i]}/>
+          </g>)}
+          <path d="M34 111h49v23H34Z" fill={paper}/>
+          <circle cx="116" cy="54" r="16" stroke={ink} strokeWidth="5"/>
+          <circle cx="116" cy="54" r="16" stroke={paper} strokeWidth="2"/>
+          <path d="M61 150h60" stroke={blue} strokeWidth="3"/>
+        </g>)}
       </g>;
     case "LAB-09":
       return <g>
-        <path d="M97 253C266 246 335 36 269 83C218 119 175 379 308 258S458 39 398 117C355 172 307 346 446 224L530 151" stroke={green} strokeLinecap="round" strokeWidth="8"/>
-        <path d="M446 224 530 151" stroke={paper} strokeDasharray="5 5" strokeWidth="2"/>
-        <rect x="521" y="142" width="18" height="18" fill={paper}/>
+        <rect x="159" y="39" width="322" height="322" stroke={blue} opacity=".4"/>
+        <path d="M159 200H481M320 39V361" stroke={blue} opacity=".45" strokeDasharray="4 6"/>
+        {springStrokes.map((d,i)=><path key={i} d={d} stroke={i<7?green:"#535c56"} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/>)}
+        <circle cx="376" cy="334" r="15" stroke={paper} strokeWidth="2"/>
+        <circle cx="376" cy="334" r="7" fill={paper}/>
       </g>;
     case "LAB-10":
       return <g>
@@ -91,11 +127,22 @@ function motif(id: string) {
         {series(21).map(i=><path key={i} d={`M570 ${110+i*9}h${i%5?6:12}`} stroke={blue}/>)}
         <path d="M550 185h36" stroke={green} strokeWidth="3" />
       </g>;
-    case "LAB-11":
+    case "LAB-11": {
+      const mesh=warpGrid(246,58,0);
       return <g>
-        {series(13).map(i=><path key={i} d={`M95 ${118+i*14}C236 ${16+i*12} 301 ${488-i*24} 545 ${112+i*12}`} stroke={green} strokeWidth="2.5"/>)}
-        <circle cx="350" cy="270" r="8" fill={paper}/>
+        {series(50).map(i=>{
+          const j=Math.floor(i/10), u=(i%10)*8;
+          const cell=mesh[j].slice(u,u+9).concat(mesh[j+1].slice(u,u+9).reverse());
+          const d="M"+cell.map(([x,y])=>Math.round(x)+" "+Math.round(y)).join("L")+"Z";
+          return <path key={i} d={d} fill={tones[j]} opacity={(i+j)%2 ? .74 : 1}/>;
+        })}
+        <path d="M80 200 246 58M450 342 560 200" stroke={paper} strokeWidth="2"/>
+        <path d="M80 200C246 58 450 342 560 200" stroke={ink} strokeWidth="6"/>
+        <path d="M80 200C246 58 450 342 560 200" stroke="#edba75" strokeWidth="3"/>
+        {[[80,200],[246,58],[450,342],[560,200]].map(([x,y])=><rect key={x} x={x-7} y={y-7} width="14" height="14" fill={ink} stroke={paper} strokeWidth="2"/>)}
+        <circle cx="246" cy="58" r="18" stroke="#edba75" strokeWidth="3"/>
       </g>;
+    }
     case "LAB-12":
       return <g>
         {[blue,green,paper].map((color,i)=><g key={color} transform={`rotate(${i*60} 320 200)`}>
@@ -103,11 +150,22 @@ function motif(id: string) {
         </g>)}
       </g>;
     case "LAB-13":
-      return <g strokeLinejoin="round">
-        <path d="M320 53 454 125 320 197 186 125Z" fill={paper}/>
-        <path d="M186 131 317 202V350L186 278Z" fill={green}/>
-        <path d="M323 202 454 131V278L323 350Z" fill={blue}/>
-        {series(8).map(i=><path key={i} d={`M323 ${214+i*18}l131 -71`} stroke={ink} strokeWidth="6"/>)}
+      return <g>
+        <defs>
+          <linearGradient id="polished" x1="0" y1="0" x2="0" y2="1">
+            {["#213338","#aec6c5","#f9f7dc","#151f23","#56716e","#151e23"].map((color,i)=>
+              <stop key={i} offset={["0%","22%","46%","47%","83%","100%"][i]} stopColor={color}/>)}
+          </linearGradient>
+          <radialGradient id="satin" cx="64%" cy="34%" r="71%">
+            <stop offset="0%" stopColor="#ffffdc"/><stop offset="47%" stopColor={green}/><stop offset="100%" stopColor="#42584d"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="306" cy="295" rx="190" ry="17" fill="#101416"/>
+        <circle cx="289" cy="174" r="117" fill="url(#polished)" stroke={blue}/>
+        <path d="M181 173Q184 99 249 79" stroke={paper} strokeWidth="5"/>
+        <path d="M267 83Q338 80 377 147L350 158Q319 116 273 113Z" fill="#fffdf2"/>
+        <ellipse cx="363" cy="208" rx="24" ry="33" transform="rotate(27 363 208)" fill="url(#satin)"/>
+        <circle cx="433" cy="248" r="67" fill="url(#satin)" stroke={blue}/>
       </g>;
     case "LAB-14": {
       const paint=([fill,d]:(typeof island)[number],i:number)=>
@@ -126,19 +184,39 @@ function motif(id: string) {
     }
     case "LAB-15":
       return <g>
-        <path d="M80 170Q200 4 320 170T560 170" stroke={blue} strokeWidth="4"/>
-        <path d="M384 285 155 87H245Z" fill={green} opacity=".2"/>
-        <circle cx="200" cy="87" r="19" stroke={paper} strokeWidth="3"/>
-        <circle cx="200" cy="87" r="7" fill={green}/>
-        <path d="M373 278h22v14h-22Z" fill={paper}/>
-        {series(49).map(i=><path key={i} d={`M${80+i*10} 328v${i%4?8:16}`} stroke={i<13?green:blue} strokeWidth="3"/>)}
-        <path d="M200 312v42" stroke={paper} strokeWidth="4"/>
+        <rect x="42" y="55" width="218" height="224" fill="#292e2f"/>
+        {series(14).map(i=><path key={i} d={`M53 ${68+14*i}h196M${53+i*14} 68v196`} stroke={blue} opacity=".24"/>)}
+        <path d="M67 90h21v25H67Zm44 17h32v20h-32Zm76-13h26v27h-26Z" fill={blue}/>
+        <path d="M86 148Q151 225 209 141" stroke={paper} strokeDasharray="4 5" strokeWidth="3"/>
+        <path d="M204 236 114 188 169 157Z" stroke={green} fill={green} fillOpacity=".25"/>
+        <circle cx="143" cy="185" r="8" fill={green}/>
+        <path d="M191 234l16-13 11 13-16 13Zm0-2-10-2 12-10Z" fill={paper}/>
+        <rect x="273" y="55" width="324" height="224" fill="#36494a" stroke={blue}/>
+        <path d="M273 55H597V146H273Z" fill={blue}/>
+        <path d="M289 83V69h16m262 0h16v14m0 165v16h-16m-262 0h-16v-16" stroke={paper} strokeWidth="3"/>
+        <ellipse cx="430" cy="249" rx="50" ry="7" fill={ink}/>
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M443 129 403 152 427 183M431 181 410 213 377 202" stroke="#81a194" strokeWidth="13"/>
+          <path d="M443 129 460 162 490 148M431 181 463 203 442 240" stroke={green} strokeWidth="14"/>
+          <path d="M443 129 431 181" stroke={paper} strokeWidth="26"/>
+        </g>
+        <circle cx="451" cy="99" r="16" fill={green}/>
+        <path d="M80 318H560" stroke={blue} strokeWidth="4"/>
+        <path d="M80 318H252M252 300V345" stroke={green} strokeWidth="5"/>
+        {series(5).map(i=><circle key={i} cx={80+i*120} cy="318" r="5" fill={paper}/>)}
       </g>;
     case "LAB-16":
-      return <g>{series(4).map(i=><g key={i} transform={`translate(108 ${84+i*66})`}>
-        <path d="M0 0h26l8 8h14v22H0Z" fill={i===1?green:blue}/>
-        {series(15).map(j=><rect key={j} x={77+j*18} y="8" width="13" height="14" fill={i===1&&j<9?green:blue} opacity={i===1&&j>=9 ? .3 : 1}/>)}
-        <circle cx={i===1?386:414} cy="15" r="11" fill={i===1?paper:green}/>
+      return <g>{series(3).map(i=><g key={i} transform={`translate(74 ${65+i*95})`}>
+        <rect width="492" height="80" fill={i===1?"#303a37":"#282c2d"}/>
+        <path d="M27 15H52L69 32V65H27Z" fill={i===1?green:blue}/>
+        <path d="M52 15V32H69Z" fill="#53665c"/>
+        <path d="M34 41H61M34 48H61M34 55H61" stroke={ink} strokeWidth="2"/>
+        <path d={`M93 41h${[62,46,73][i]}M229 40H355`} stroke={blue} strokeWidth="3"/>
+        {[193,319].map((x,j)=><g key={x}>
+          <rect x={x} y="21" width="72" height="38" fill={i%2===j?ink:green}/>
+          <path d={`M${x+24} 32l7 15 7-15m4 0`+(j?"h9v7h-9v8h9":"l5-3v18")} stroke={i%2===j?paper:ink} strokeWidth="3"/>
+        </g>)}
+        <path d="M429 40a15 15 0 1 0 15-15h-14m8-7-8 7 8 7" stroke={i===1?green:blue} strokeWidth="4"/>
       </g>)}</g>;
     case "LAB-17":
       return <g>{[5,8,11,7,15,12,6,9,5].map((h,i)=><g key={i} transform={`translate(${87+i*58} 320)`}>
