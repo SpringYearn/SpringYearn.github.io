@@ -67,7 +67,9 @@ export function mountPreview(canvas: HTMLCanvasElement, id: string) {
   surface.addEventListener("pointerleave", leave, { signal });
   surface.addEventListener("pointercancel", leave, { signal });
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : request(), { signal });
-  resize.observe(canvas);
+  // Observe the fixed preview frame. Updating the canvas backing size can
+  // otherwise change its own fractional height during the same WebKit layout.
+  resize.observe(surface);
   intersection.observe(canvas);
 
   return {
