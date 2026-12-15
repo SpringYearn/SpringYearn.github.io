@@ -102,5 +102,37 @@
     "ko": "반사와 볼륨 그림자를 실험하는 Blender 렌더 엔진입니다.",
     "ru": "Экспериментальный движок рендеринга для Blender с отражениями и объёмными тенями.",
     "vi": "Trình kết xuất thử nghiệm cho Blender với phản xạ và bóng đổ thể tích."
+  },
+  "LAB-14": {
+    "en": "Build a scene’s atmosphere and pack it for rendering.",
+    "zh": "在 Blender 調整場景氛圍，打包送算。",
+    "ja": "シーンの空気感を整え、レンダリング用にまとめます。",
+    "ko": "장면의 분위기를 조절하고 렌더링용 파일로 묶습니다.",
+    "ru": "Создайте атмосферу сцены и подготовьте её к рендерингу.",
+    "vi": "Tạo bầu không khí cho cảnh và đóng gói để kết xuất."
+  },
+  "LAB-15": {
+    "en": "Bring a VALORANT replay into Blender and reframe the shot.",
+    "zh": "把 VALORANT 回放帶進 Blender，重新安排鏡位。",
+    "ja": "VALORANT のリプレイを Blender に読み込み、構図を作り直します。",
+    "ko": "VALORANT 리플레이를 Blender로 가져와 구도를 바꿉니다.",
+    "ru": "Импортируйте повтор VALORANT в Blender и смените ракурс.",
+    "vi": "Đưa bản ghi trận VALORANT vào Blender để chọn lại góc máy."
+  },
+  "LAB-16": {
+    "en": "Manage Fusion plug-in versions and restore earlier builds.",
+    "zh": "管理 Fusion 外掛版本，隨時回復舊版。",
+    "ja": "Fusion プラグインのバージョンを管理し、以前の版に戻せます。",
+    "ko": "Fusion 플러그인 버전을 관리하고 이전 버전으로 되돌립니다.",
+    "ru": "Управляйте версиями плагинов Fusion и возвращайтесь к предыдущим сборкам.",
+    "vi": "Quản lý phiên bản plugin Fusion và khôi phục bản cũ."
+  },
+  "LAB-17": {
+    "en": "Generate editable buildings and skylines with Fusion nodes.",
+    "zh": "用 Fusion 節點生成可編輯的建築與天際線。",
+    "ja": "Fusion ノードで編集可能な建物や街並みを生成します。",
+    "ko": "Fusion 노드로 편집 가능한 건물과 스카이라인을 만듭니다.",
+    "ru": "Создавайте редактируемые здания и панорамы города из узлов Fusion.",
+    "vi": "Dùng các nút Fusion để tạo tòa nhà và đường chân trời có thể chỉnh sửa."
   }
 }

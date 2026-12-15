@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "The logo and lettering now change together. Click for another style or tilt your phone to move the logo."
+      "Four new tools for Blender and Resolve. LAB now has 14 downloads."
     ],
     "zh": [
-      "Logo 與字樣同步變換風格，點一下就能切換，手機也能隨傾斜角度轉動 Logo。"
+      "LAB 新增四款 Blender 與 Resolve 工具，現有 14 款可下載。"
     ]
   },
   "releases": [
+    {
+      "version": "V.148",
+      "date": "2026-12-15",
+      "en": ["Four new tools for Blender and Resolve. LAB now has 14 downloads."],
+      "zh": ["LAB 新增四款 Blender 與 Resolve 工具，現有 14 款可下載。"]
+    },
     {
       "version": "V.147",
       "date": "2026-12-14",

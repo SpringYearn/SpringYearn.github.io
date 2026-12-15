@@ -6,7 +6,7 @@ import Link from "../page-motion";
 import { ArrowUpRight, LockKeyhole, X } from "lucide-react";
 import type { LabExperiment } from "../lab-data";
 import builds from "./builds.json";
-import { verifyEncryptedBuild } from "./verify-encrypted-build";
+import { assembleBuild } from "./verify-encrypted-build";
 import { LabShare } from "./lab-share";
 import { CursorMark } from "../site-cursor";
 
@@ -50,6 +50,7 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
   const controller = useRef<AbortController | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
   const [message, setMessage] = useState<"denied" | "unavailable" | "failed" | "success" | null>(null);
   const build = Object.entries(builds).find(([id]) => id === project.id)?.[1];
   const t = copy[language];
@@ -68,6 +69,8 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
   }, [build, project.id]);
   const cleanup = () => {
     controller.current?.abort();
+    controller.current = null;
+    setProgress("");
     dialog.current?.querySelector("form")?.reset();
     setBusy(false);
     setMessage(null);
@@ -82,24 +85,23 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
     form.reset();
     if (typeof password !== "string" || !password) return;
     setMessage(null);
+    setProgress("");
     setBusy(true);
     const request = new AbortController();
     controller.current = request;
-    const timeout = window.setTimeout(() => request.abort(), 90_000);
+    let timeout: number | undefined;
     try {
       // Fetch ciphertext only. The visitor's password never leaves this browser.
-      const response = await fetch(`/lab-builds/${build.filename}?v=${build.sha256.slice(0, 12)}`, {
-        credentials: "omit", cache: "no-store", redirect: "error",
-        referrerPolicy: "no-referrer", signal: request.signal,
-      });
-      if (request.signal.aborted) return;
-      if (!response.ok) {
-        setMessage(response.status === 404 ? "unavailable" : "failed");
-        return;
-      }
-      const file = await response.blob();
-      if (request.signal.aborted) return;
-      const original = await verifyEncryptedBuild(file, password, build, request.signal);
+      const original = await assembleBuild(build, password, async part => {
+        window.clearTimeout(timeout);
+        timeout = window.setTimeout(() => request.abort(), 90_000);
+        const response = await fetch(`/lab-builds/${part.filename}?v=${part.sha256.slice(0, 12)}`, {
+          credentials: "omit", cache: "no-store", redirect: "error",
+          referrerPolicy: "no-referrer", signal: request.signal,
+        });
+        if (!response.ok) throw new Error(response.status === 404 ? "UNAVAILABLE" : "FAILED");
+        return response.blob();
+      }, request.signal, (done, total) => setProgress(`${done} / ${total}`));
       if (request.signal.aborted) return;
       const url = URL.createObjectURL(original);
       const link = document.createElement("a");
@@ -112,9 +114,10 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
       setMessage("success");
       void recordDownload(project.id).catch(() => {});
     } catch (error) {
-      if (dialog.current?.open && !request.signal.aborted) {
-        setMessage(error instanceof Error && error.message === "ACCESS_DENIED" ? "denied" : "failed");
-      } else if (dialog.current?.open) setMessage("failed");
+      if (controller.current === request && dialog.current?.open) {
+        const reason = error instanceof Error ? error.message : "";
+        setMessage(reason === "ACCESS_DENIED" ? "denied" : reason === "UNAVAILABLE" ? "unavailable" : "failed");
+      }
     } finally {
       window.clearTimeout(timeout);
       if (controller.current === request) {
@@ -151,7 +154,7 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
             </button>
           </div>
         </form>
-        <p role="status" aria-live="polite">{message ? t[message] : ""}</p>
+        <p role="status" aria-live="polite">{busy ? progress : message ? t[message] : ""}</p>
         <Link href="/#contact" className="text-link" onClick={() => dialog.current?.close()}>{t.contact}<ArrowUpRight aria-hidden="true" /></Link>
         {showShare && <LabShare id={project.id} title={project.title} language={language} onNavigate={() => dialog.current?.close()} />}
       </dialog>}

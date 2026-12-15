@@ -86,6 +86,35 @@ function motif(id: string) {
         <path d="M323 202 454 131V278L323 350Z" fill={blue}/>
         {series(8).map(i=><path key={i} d={`M323 ${214+i*18}l131 -71`} stroke={ink} strokeWidth="6"/>)}
       </g>;
+    case "LAB-14":
+      return <g>
+        <circle cx="365" cy="152" r="66" fill={green}/>
+        <path d="M68 251 202 119 306 229 414 169 572 251V296H68Z" fill={blue}/>
+        <path d="M68 283Q187 184 299 251T572 221V307H68Z" fill={ink}/>
+        {series(6).map(i=><path key={i} d={`M${77+i*9} ${266+i*12}q90 -24 203 0t${282-i*16} -16`} stroke={paper} opacity={.9-i*.13} strokeWidth="4"/>)}
+      </g>;
+    case "LAB-15":
+      return <g>
+        <path d="M80 170Q200 4 320 170T560 170" stroke={blue} strokeWidth="4"/>
+        <path d="M384 285 155 87H245Z" fill={green} opacity=".2"/>
+        <circle cx="200" cy="87" r="19" stroke={paper} strokeWidth="3"/>
+        <circle cx="200" cy="87" r="7" fill={green}/>
+        <path d="M373 278h22v14h-22Z" fill={paper}/>
+        {series(49).map(i=><path key={i} d={`M${80+i*10} 328v${i%4?8:16}`} stroke={i<13?green:blue} strokeWidth="3"/>)}
+        <path d="M200 312v42" stroke={paper} strokeWidth="4"/>
+      </g>;
+    case "LAB-16":
+      return <g>{series(4).map(i=><g key={i} transform={`translate(108 ${84+i*66})`}>
+        <path d="M0 0h26l8 8h14v22H0Z" fill={i===1?green:blue}/>
+        {series(15).map(j=><rect key={j} x={77+j*18} y="8" width="13" height="14" fill={i===1&&j<9?green:blue} opacity={i===1&&j>=9 ? .3 : 1}/>)}
+        <circle cx={i===1?386:414} cy="15" r="11" fill={i===1?paper:green}/>
+      </g>)}</g>;
+    case "LAB-17":
+      return <g>{[5,8,11,7,15,12,6,9,5].map((h,i)=><g key={i} transform={`translate(${87+i*58} 320)`}>
+        <path d={`M-26 0v-${h*15}l36 11V11Z`} fill={blue}/>
+        <path d={`M-26 -${h*15}l17 -8 36 11 -17 8Z`} fill={paper}/>
+        {series(h).map(k=><path key={k} d={`M-21 -${10+k*15}l26 8`} stroke={(k+i)%3?ink:green} strokeWidth="7"/>)}
+      </g>)}</g>;
     default:
       return <g>{series(7).map(i=><rect key={i} x={149+i*51} y="92" width="36" height="216" fill={green} opacity={.25+i*.12}/>)}</g>;
   }

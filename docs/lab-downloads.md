@@ -10,25 +10,42 @@ its new local-validation checkpoint without claiming Resolve host acceptance.
 V.062 updates SY_Handwriter to 0.5.0 and adds Nebulosity Resolve 0.5.0 as the
 tenth record and seventh build. Existing checkpoints and archives are retained.
 
+V.148 adds AtmosForge, Valorant Replay Studio, SY Plugin Manager and CityFoundry.
+Four existing projects also receive their first LAB downloads. Five earlier
+downloads are unchanged, and two have new versions.
+
 ## Published builds
 
 | Project | Supplied version |
 | --- | --- |
-| LAB-01 / FusionDynamics2D | 0.5.0-authoring / zh-TW |
+| LAB-01 / FusionDynamics2D | 0.6.4-width / zh-TW |
 | LAB-02 / Paint Bucket | 0.1.4 / zh-TW |
 | LAB-03 / SY Lens Dirt | 0.93 / FullBlend |
 | LAB-04 / TraceGraph OFX | 0.2.7 / Win11 x64 GPU EXPERIMENTAL |
 | LAB-06 / Resolve Neural Compat | 1.0.0 / x64 |
 | LAB-09 / SY_Handwriter | 0.5.0 |
-| LAB-10 / Nebulosity Resolve | 0.5.0 / zh-TW / Win64 |
+| LAB-10 / Nebulosity Resolve | 0.6.0 / zh-TW / Win64 |
+| LAB-11 / CurveDrag OFX | 0.3.0 / Fusion / Windows x64 |
+| LAB-12 / SY_WarpChroma | 1.0 / Resolve 21 / Fuse and DCTL |
+| LAB-13 / SY Render | 0.1.2 / Blender 4.5 add-on / Windows x64 |
+| LAB-14 / AtmosForge | 1.3.1 / Blender 4.5+ |
+| LAB-15 / Valorant Replay Studio | 0.6.24 / Windows x64 installer and Blender add-on |
+| LAB-16 / SY Plugin Manager | 2026-12-04 / Windows 11 / clean library |
+| LAB-17 / CityFoundry | 1.2.0 / Fusion and Edit |
 
 LAB-05, LAB-07 and LAB-08 retain their development records but have no download
 button. No placeholder build is published for research or obsolete projects.
-The previous encrypted FusionDynamics2D 0.3.5 and 0.4.1 archives are retained;
-the current-build button points to 0.5.0. The previous Handwriter Test 4 archive
-is also retained; its current-build button now points to 0.5.0.
+Earlier encrypted builds are retained. FusionDynamics2D 0.6.4 masks local
+user paths in two developer documents and updates the corresponding internal
+checksums. Its executable code is unchanged. SY Plugin Manager includes only
+the application scripts, a short guide and empty defaults. No user library,
+third-party installers, local backups, scheduled task IDs or logs are shipped.
+The Replay Studio package pairs the official installer and add-on with the
+release checksum list.
 
-The 0.5.0 description follows its authoring guide and recorded validation:
+## Earlier verification records
+
+The FusionDynamics2D 0.5.0 authoring guide and validation report recorded
 338 passing local tests, 80 Lua / Fuse syntax checks and two JavaScript syntax checks.
 The original ZIP has 151 files and SHA-256
 `d2943fea7a97703b173ec67b842fc6e64a62e16b07ef5391ad2541ad3d36e210`.
@@ -41,7 +58,7 @@ and frame-by-frame Follower baking. Windows / Resolve 21 host acceptance,
 including 細明體_HKSCS, remains pending. Overlapping strokes can need manual
 correction; source animation changes require regeneration.
 
-Nebulosity follows its 0.5.0 checkpoint and validation report, dated 2026-10-13.
+Nebulosity 0.5.0 was checked on 2026-10-13.
 It is an independent implementation. Five test groups, 52 native 1080p frames,
 save / reload and actual Viewer-axis dragging were recorded as passing on
 synthetic scenes. This does not establish tracking accuracy on real footage or
@@ -50,8 +67,8 @@ installation into the user's system plugin directory.
 ## Protection and verification
 
 GitHub Pages hosts static files. Every published ZIP in `public/lab-builds/`
-contains a single AES-256 encrypted entry holding the exact original supplied ZIP.
-The original program, directory layout and ZIP bytes are preserved. Since V.033,
+contains a single AES-256 encrypted entry holding one whole build or one numbered
+part. The assembled ZIP is byte-identical to the prepared distribution. Since V.033,
 users enter their authorized password once on the website and receive the original
 ZIP directly. The downloaded ZIP needs no password to extract.
 
@@ -76,6 +93,13 @@ private server, account-based authorization, revocation or server rate limiting.
 The UI does not claim otherwise. A private authenticated backend would be a
 separate feature if access to even ciphertext must be restricted later.
 
+For large builds, split the final ZIP into numbered 16 MiB pieces before
+encryption. Each encrypted part has its own size, SHA-256 and authenticated
+entry. The client enforces the declared order, checks the total size and
+verifies each part before requesting the next. A wrong password stops at the
+first part. The browser combines the verified blobs and triggers one download
+and one counter event only after the complete file is ready.
+
 ## Updating a build
 
 Prepare the encrypted envelope privately, entering the authorized password only
@@ -93,9 +117,8 @@ to `site-history.json` without replacing earlier entries.
 
 `node --test tests/lab-*.test.mjs` covers record/history preservation, correct and
 incorrect passwords, plaintext/weak/mixed archives, ciphertext tampering, full
-AES authentication, cancellation, byte-exact original ZIP output, and the seven
-current archive headers/hashes. Prior six-build browser checks remain historical;
-the V.062 checks cover the two newly published packages on desktop and mobile.
+AES authentication, cancellation, byte-exact original ZIP output, split archive
+ordering, cancellation and all 14 current builds’ archive headers and hashes.
 Private-password extraction checks run locally; no real password is committed
 to tests or CI configuration.
 

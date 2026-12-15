@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ZipWriter, Uint8ArrayReader, Uint8ArrayWriter, ZipReader, BlobReader } from "@zip.js/zip.js/lib/zip-core-native.js";
-import { verifyEncryptedBuild } from "../app/lab/verify-encrypted-build.ts";
+import { assembleBuild, verifyEncryptedBuild } from "../app/lab/verify-encrypted-build.ts";
 
 const password = "fixture-only-access-key";
 const toolContent = new TextEncoder().encode("Original tool content.");
@@ -62,13 +62,71 @@ test("closing/cancelling verification cannot approve a download", async () => {
   await assert.rejects(verifyEncryptedBuild(new Blob([bytes]), password, manifest(bytes), controller.signal), { name: "AbortError" });
 });
 
-test("seven current supplied builds each contain one AES-256 payload", async () => {
+test("split ZIPs are ordered, authenticated and released atomically", async () => {
+  const payloads = new Map();
+  const parts = [];
+  for (const [i, bytes] of [content.slice(0, 45), content.slice(45)].entries()) {
+    const originalFilename = name + ".00" + (i + 1);
+    const writer = new ZipWriter(new Uint8ArrayWriter(), { useWebWorkers: false, level: 0 });
+    await writer.add(originalFilename, new Uint8ArrayReader(bytes), { password, encryptionStrength: 3 });
+    const encrypted = await writer.close();
+    parts.push({ ...manifest(encrypted), originalFilename, originalBytes: bytes.length });
+    payloads.set(originalFilename, new Blob([encrypted]));
+  }
+  const build = { parts, originalFilename: name, originalBytes: content.length };
+  const requests = [], progress = [];
+  const load = async part => {
+    requests.push(part.originalFilename);
+    return payloads.get(part.originalFilename);
+  };
+  const controller = new AbortController();
+  const join = (key, sequence = parts) => assembleBuild(
+    { ...build, parts: sequence }, key, load, controller.signal, i => progress.push(i),
+  );
+  await assert.rejects(join("wrong"), /ACCESS_DENIED/);
+  assert.deepEqual(requests, [name + ".001"]);
+  progress.length = 0;
+  const file = await join(password);
+  assert.equal(file.type, "application/zip");
+  assert.deepEqual(new Uint8Array(await file.arrayBuffer()), content);
+  assert.deepEqual(progress, [1, 2]);
+  await assert.rejects(join(password, parts.toReversed()), /Invalid package order/);
+  await assert.rejects(join(password, parts.slice(0, 1)), /Invalid package size/);
+  await assert.rejects(join(password, [parts[0], { ...parts[1], sha256: "bad" }]), /Invalid build checksum/);
+  await assert.rejects(assembleBuild(build, password, async part => {
+    const data = await load(part);
+    if (part === parts[1]) controller.abort();
+    return data;
+  }, controller.signal, () => {}), { name: "AbortError" });
+});
+
+test("all 14 builds contain only verified AES-256 envelopes with stable filenames", async () => {
   const builds = JSON.parse(readFileSync(new URL("../app/lab/builds.json", import.meta.url), "utf8"));
-  assert.deepEqual(Object.keys(builds).sort(), ["LAB-01", "LAB-02", "LAB-03", "LAB-04", "LAB-06", "LAB-09", "LAB-10"]);
-  assert.equal(builds['LAB-01'].originalFilename, 'FusionDynamics2D_v0.5.0-authoring_zh-TW.zip');
-  assert.equal(builds['LAB-09'].originalFilename, 'SY_Handwriter_0.5.0.zip');
-  assert.equal(builds['LAB-10'].originalFilename, 'NebulosityResolve-0.5.0-zh-TW-Win64.zip');
-  for (const build of Object.values(builds)) {
+  const current = {
+    "LAB-01": "FusionDynamics2D_v0.6.4-width_zh-TW.zip",
+    "LAB-02": "PaintBucket_Fusion_v0.1.4_zh-TW.zip",
+    "LAB-03": "SY_Lens_Dirt_v0.93_FullBlend.zip",
+    "LAB-04": "TraceGraphOFX_v0.2.7_Win11_x64_GPU_EXPERIMENTAL.zip",
+    "LAB-06": "Resolve-Neural-Compat-x64-v1.0.0.zip",
+    "LAB-09": "SY_Handwriter_0.5.0.zip",
+    "LAB-10": "NebulosityResolve-0.6.0-zh-TW-Win64.zip",
+    "LAB-11": "CurveDragOFX-0.3.0-Fusion-zh-TW-Windows-x64-OneClick.zip",
+    "LAB-12": "SY_WarpChroma_Resolve21_v1.0.zip",
+    "LAB-13": "SY_Render_0.1.2_Blender_4.5_Windows_x64.zip",
+    "LAB-14": "atmosforge-1.3.1.zip",
+    "LAB-15": "ValorantReplayStudio_0.6.24_Windows_Blender.zip",
+    "LAB-16": "SY_Plugin_Manager_Windows11_2026-12-04.zip",
+    "LAB-17": "CityFoundry_Fusion_v1.2.0.zip",
+  };
+  assert.deepEqual(Object.fromEntries(Object.entries(builds).map(([id,b]) => [id,b.originalFilename])), current);
+  for (const b of Object.values(builds)) {
+    if (!b.parts) continue;
+    assert.equal(b.parts.reduce((n,p) => n + p.originalBytes, 0), b.originalBytes);
+    b.parts.forEach((p,i) => assert.equal(p.originalFilename, b.originalFilename + "." + String(i+1).padStart(3,"0")));
+  }
+  for (const build of Object.values(builds).flatMap(b => b.parts ?? [b])) {
+    assert.ok(build.bytes < 50 * 1024 * 1024);
+    assert.match(build.filename, /^[\w.-]+_AES256\.zip$/);
     const bytes = readFileSync(new URL("../public/lab-builds/" + build.filename, import.meta.url));
     assert.equal(bytes.length, build.bytes);
     assert.equal(digest(bytes), build.sha256);
@@ -77,6 +135,7 @@ test("seven current supplied builds each contain one AES-256 payload", async () 
       const entries = await reader.getEntries();
       assert.equal(entries.length, 1);
       assert.equal(entries[0].filename, build.originalFilename);
+      assert.equal(entries[0].uncompressedSize, build.originalBytes);
       assert.equal(entries[0].encrypted, true);
       assert.equal(entries[0].zipCrypto, false);
       assert.equal(entries[0].extraFieldAES.strength, 3);

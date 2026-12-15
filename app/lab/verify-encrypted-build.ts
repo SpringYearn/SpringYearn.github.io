@@ -1,8 +1,49 @@
+type EncryptedPart = {
+  filename: string;
+  sha256: string;
+  originalFilename: string;
+  originalBytes: number;
+  bytes: number;
+};
+
+type Download = EncryptedPart | {
+  originalFilename: string;
+  originalBytes: number;
+  parts: EncryptedPart[];
+};
+
+// Keep each verification bounded. Never expose an incomplete ZIP, even on cancellation.
+export async function assembleBuild(
+  build: Download,
+  password: string,
+  load: (part: EncryptedPart) => Promise<Blob>,
+  signal: AbortSignal,
+  progress: (done: number, total: number) => void,
+) {
+  const parts = "parts" in build ? build.parts : [build];
+  if (!parts.length || parts.reduce((sum, part) => sum + part.originalBytes, 0) !== build.originalBytes) {
+    throw new Error("Invalid package size");
+  }
+
+  const verified: Blob[] = [];
+  for (const [index, part] of parts.entries()) {
+    signal.throwIfAborted();
+    if ("parts" in build) {
+      const expected = build.originalFilename + "." + String(index + 1).padStart(3, "0");
+      if (part.originalFilename !== expected) throw new Error("Invalid package order");
+      progress(index + 1, parts.length);
+    }
+    verified.push(await verifyEncryptedBuild(await load(part), password, part, signal));
+  }
+  signal.throwIfAborted();
+  return verified.length === 1 ? verified[0] : new Blob(verified, { type: "application/zip" });
+}
+
 /** Authenticate the encrypted envelope and return its original build ZIP. */
 export async function verifyEncryptedBuild(
   file: Blob,
   password: string,
-  build: { sha256: string; originalFilename: string; originalBytes: number; bytes: number },
+  build: Omit<EncryptedPart, "filename">,
   signal?: AbortSignal,
 ) {
   if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");

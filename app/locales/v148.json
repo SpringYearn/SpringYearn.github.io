@@ -1,0 +1,164 @@
+[
+  {
+    "id": "v148.release",
+    "en": "Four new tools for Blender and Resolve. LAB now has 14 downloads.",
+    "zh": "LAB 新增四款 Blender 與 Resolve 工具，現有 14 款可下載。",
+    "ja": "Blender と Resolve 向けのツールを4点追加。LAB でダウンロードできるツールは計14点になりました。",
+    "ko": "Blender와 Resolve용 도구 4개를 추가했습니다. 이제 LAB에서 총 14개를 내려받을 수 있습니다.",
+    "ru": "В LAB появились четыре новых инструмента для Blender и Resolve. Теперь доступны для скачивания 14 инструментов.",
+    "vi": "LAB có thêm bốn công cụ cho Blender và Resolve, nâng tổng số công cụ có thể tải xuống lên 14."
+  },
+  {
+    "id": "v148.01.body",
+    "en": "Set up gravity and collisions in Fusion, preview the simulation and bake it to keyframes. In 0.6.4, drag either edge to resize the panel without losing your selection or simulation.",
+    "zh": "在 Fusion 設定重力與碰撞，預覽模擬後再烘焙成關鍵影格。0.6.4 可從面板左右兩側調整寬度，保留選取物件和模擬結果。",
+    "ja": "Fusion で重力と衝突を設定し、シミュレーションを確認してからキーフレームにベイクできます。0.6.4 では選択と結果を保ったまま、パネルの左右どちらからでも幅を調整できます。",
+    "ko": "Fusion에서 중력과 충돌을 설정하고 시뮬레이션을 미리 본 뒤 키프레임으로 베이크하세요. 0.6.4에서는 선택 항목과 시뮬레이션 결과를 유지한 채 패널 양쪽에서 너비를 조절할 수 있습니다.",
+    "ru": "Настройте гравитацию и столкновения в Fusion, проверьте симуляцию и запеките её в ключевые кадры. В версии 0.6.4 можно менять ширину панели с любой стороны, сохраняя выделение и результат.",
+    "vi": "Thiết lập trọng lực và va chạm trong Fusion, xem trước mô phỏng rồi chuyển thành keyframe. Bản 0.6.4 cho phép kéo cả hai cạnh của bảng để đổi chiều rộng mà vẫn giữ lựa chọn và kết quả mô phỏng."
+  },
+  {
+    "id": "v148.01.note",
+    "en": "Added side grips and a second row for World and Tools. Simulation and bake controls stay in view.",
+    "zh": "新增左右拖曳把手，把「世界」和「工具」移至第二排，模擬與烘焙按鈕常駐底部。",
+    "ja": "左右にグリップを追加し、ワールドとツールを2段目に移動。シミュレーションとベイクの操作は常に表示されます。",
+    "ko": "양쪽에 핸들을 추가하고 월드와 도구를 둘째 줄로 옮겼습니다. 시뮬레이션과 베이크 버튼은 항상 표시됩니다.",
+    "ru": "Добавлены боковые ручки. Вкладки мира и инструментов перенесены во второй ряд, кнопки симуляции и запекания всегда видны.",
+    "vi": "Thêm tay nắm hai bên, chuyển mục Thế giới và Công cụ xuống hàng thứ hai. Nút mô phỏng và bake luôn hiển thị."
+  },
+  {
+    "id": "v148.10.body",
+    "en": "Place 3D clouds and fog in a tracked shot. Quick Composite connects the footage to a camera exported from CameraTracker. Keep wind still while lining up the fog, then switch it back on.",
+    "zh": "在追蹤過的鏡頭中放入立體雲霧。「追蹤素材快速合成」會接好素材與 CameraTracker 匯出的攝影機。定位時可先固定風場，調整好再恢復流動。",
+    "ja": "トラッキング済みの映像に立体的な雲や霧を配置。クイック合成が素材と CameraTracker から書き出したカメラをつなぎます。位置を合わせる間は風を止めておけます。",
+    "ko": "트래킹한 장면에 입체적인 구름과 안개를 배치합니다. 빠른 합성으로 영상과 CameraTracker에서 내보낸 카메라를 연결하고, 위치를 맞출 때는 바람을 잠시 멈출 수 있습니다.",
+    "ru": "Добавьте объёмные облака и туман в отслеженный кадр. Быстрая сборка связывает материал с камерой из CameraTracker. На время настройки положения тумана ветер можно остановить.",
+    "vi": "Đặt mây và sương 3D vào cảnh đã tracking. Quick Composite nối cảnh quay với camera xuất từ CameraTracker. Bạn có thể tạm dừng gió khi chỉnh vị trí sương rồi bật lại."
+  },
+  {
+    "id": "v148.10.note",
+    "en": "Draft and Balanced previews now composite fog over the full-resolution shot to keep fine edges intact.",
+    "zh": "草稿與平衡模式改以原始解析度素材合成雲霧，保留細線與半透明邊緣。",
+    "ja": "ドラフトとバランスの両モードで、元の解像度の映像に霧を合成し、細い線や半透明の輪郭を保ちます。",
+    "ko": "초안 및 균형 모드에서도 원본 해상도에 안개를 합성해 가는 선과 반투명 경계를 유지합니다.",
+    "ru": "В черновом и сбалансированном режимах туман накладывается на кадр исходного разрешения с сохранением тонких линий.",
+    "vi": "Chế độ Nháp và Cân bằng ghép sương lên cảnh gốc ở độ phân giải đầy đủ để giữ các đường nét mảnh."
+  },
+  {
+    "id": "v148.11.body",
+    "en": "Pull pixels along a four-point Bézier curve in Fusion. Five luminance weights let you stretch the highlights while holding the shadows in place, or do the reverse.",
+    "zh": "沿四點貝茲曲線拉動畫面，用五段亮度權重控制變形。可以只拉開亮部、保留陰影，也可以反過來。",
+    "ja": "Fusion で4点のベジェ曲線に沿って画素を引き伸ばします。5段階の輝度別ウェイトで、明部だけ、または暗部だけを変形できます。",
+    "ko": "Fusion에서 네 점으로 만든 베지어 곡선을 따라 픽셀을 늘립니다. 다섯 구간의 밝기별 가중치로 밝은 부분이나 어두운 부분만 변형할 수 있습니다.",
+    "ru": "Вытягивайте пиксели вдоль кривой Безье с четырьмя точками в Fusion. Веса пяти диапазонов яркости позволяют растянуть только светлые участки или только тени.",
+    "vi": "Kéo điểm ảnh theo đường cong Bézier bốn điểm trong Fusion. Điều chỉnh trọng số của năm dải sáng để chỉ kéo vùng sáng hoặc vùng tối."
+  },
+  {
+    "id": "v148.11.note",
+    "en": "The Windows x64 package includes a one-click installer and a separate launcher that needs no administrator rights.",
+    "zh": "Windows x64 版加入一鍵安裝程式，也能用免管理員權限的啟動器開啟 Resolve。",
+    "ja": "Windows x64 版にワンクリックインストーラーと、管理者権限不要のランチャーを同梱。",
+    "ko": "Windows x64용 원클릭 설치 프로그램과 관리자 권한 없이 실행할 수 있는 런처를 함께 제공합니다.",
+    "ru": "В пакет для Windows x64 входят установщик в один клик и отдельная программа запуска без прав администратора.",
+    "vi": "Gói Windows x64 gồm bộ cài một chạm và trình khởi chạy riêng không cần quyền quản trị."
+  },
+  {
+    "id": "v148.12.body",
+    "en": "Warp the image and offset its color channels in Resolve 21. This package includes a Fusion Fuse, a DCTL and a preset. The separate OpenFX prototype is still in development.",
+    "zh": "在 Resolve 21 扭曲畫面並錯開色彩通道。下載包內含 Fusion Fuse、DCTL 和預設檔。獨立的 OpenFX 版本仍在開發中。",
+    "ja": "Resolve 21 で映像を歪め、色チャンネルをずらせます。Fusion Fuse、DCTL、プリセットを同梱。別途開発中の OpenFX 版は含みません。",
+    "ko": "Resolve 21에서 영상을 왜곡하고 색상 채널을 어긋나게 만듭니다. Fusion Fuse, DCTL, 프리셋이 포함되어 있으며 별도의 OpenFX 버전은 개발 중입니다.",
+    "ru": "Искажайте изображение и смещайте цветовые каналы в Resolve 21. В архиве есть Fusion Fuse, DCTL и пресет. Отдельная версия OpenFX ещё в разработке.",
+    "vi": "Làm biến dạng hình ảnh và dịch các kênh màu trong Resolve 21. Gói gồm Fusion Fuse, DCTL và một preset. Phiên bản OpenFX riêng vẫn đang được phát triển."
+  },
+  {
+    "id": "v148.12.note",
+    "en": "Packaged the Fuse and DCTL with Windows install and uninstall scripts for Resolve 21.",
+    "zh": "整合 Fuse、DCTL 與 Resolve 21 的 Windows 安裝及解除安裝腳本。",
+    "ja": "Fuse と DCTL に、Windows 版 Resolve 21 用のインストールと削除スクリプトを同梱。",
+    "ko": "Fuse와 DCTL에 Windows용 Resolve 21 설치 및 제거 스크립트를 포함했습니다.",
+    "ru": "К Fuse и DCTL добавлены скрипты установки и удаления для Resolve 21 под Windows.",
+    "vi": "Đóng gói Fuse và DCTL cùng tập lệnh cài đặt và gỡ bỏ cho Resolve 21 trên Windows."
+  },
+  {
+    "id": "v148.13.note",
+    "en": "The Windows x64 add-on is available as a single ZIP. Choose Install from Disk in Blender 4.5 and select the ZIP without unpacking it.",
+    "zh": "提供 Windows x64 外掛包。在 Blender 4.5 選擇「從磁碟安裝」，直接選取 ZIP，無須解壓縮。",
+    "ja": "Windows x64 用アドオンを公開。Blender 4.5 の「ディスクからインストール」で ZIP を展開せずに選択します。",
+    "ko": "Windows x64 애드온을 배포했습니다. Blender 4.5의 디스크에서 설치 메뉴에서 압축을 풀지 않고 ZIP을 선택하세요.",
+    "ru": "Дополнение для Windows x64 доступно в виде ZIP. В Blender 4.5 выберите установку с диска и укажите архив без распаковки.",
+    "vi": "Đã có tiện ích cho Windows x64. Trong Blender 4.5, chọn Install from Disk và mở trực tiếp tệp ZIP mà không cần giải nén."
+  },
+  {
+    "id": "v148.14.body",
+    "en": "Start with one of 20 presets in Blender 4.5 or later. Adjust the atmosphere in Cycles, then save a copy that can render on another machine without AtmosForge installed.",
+    "zh": "從 20 組預設挑一種氛圍，在 Blender 4.5 以上版本用 Cycles 預覽調整。要交給另一台電腦渲染時，存成場景副本即可，對方不需安裝 AtmosForge。",
+    "ja": "Blender 4.5 以降で20種類のプリセットから選び、Cycles で雰囲気を調整。シーンのコピーは AtmosForge が入っていない別の端末でもレンダリングできます。",
+    "ko": "Blender 4.5 이상에서 프리셋 20개 중 하나를 골라 Cycles로 분위기를 조절하세요. 장면 사본은 AtmosForge가 없는 컴퓨터에서도 렌더링할 수 있습니다.",
+    "ru": "В Blender 4.5 и новее выберите один из 20 пресетов и настройте атмосферу в Cycles. Сохранённую копию сцены можно отрендерить на другом компьютере без AtmosForge.",
+    "vi": "Chọn một trong 20 mẫu có sẵn trên Blender 4.5 trở lên và tinh chỉnh trong Cycles. Bạn có thể lưu bản sao của cảnh để kết xuất trên máy khác mà không cần cài AtmosForge."
+  },
+  {
+    "id": "v148.14.note",
+    "en": "Fixed a crash that could occur when enabling the rigid body disk cache.",
+    "zh": "修正啟用剛體磁碟快取時 Blender 可能意外關閉的問題。",
+    "ja": "リジッドボディのディスクキャッシュを有効にすると Blender が終了することがある問題を修正。",
+    "ko": "리지드 바디 디스크 캐시를 켤 때 Blender가 종료되던 문제를 수정했습니다.",
+    "ru": "Исправлен сбой при включении дискового кеша симуляции твёрдых тел.",
+    "vi": "Khắc phục lỗi Blender có thể bị đóng khi bật bộ nhớ đệm trên đĩa cho vật rắn."
+  },
+  {
+    "id": "v148.15.body",
+    "en": "Choose a player and a time range in a local replay. Export the shot from the Windows app, then edit the camera and character motion in Blender 4.5.",
+    "zh": "從本機回放選出玩家和時間範圍，用 Windows 應用程式匯出片段，再到 Blender 4.5 調整攝影機和角色動作。",
+    "ja": "ローカルのリプレイからプレイヤーと区間を選び、Windows アプリで書き出します。Blender 4.5 でカメラとキャラクターの動きを編集できます。",
+    "ko": "로컬 리플레이에서 플레이어와 구간을 골라 Windows 앱으로 내보낸 뒤 Blender 4.5에서 카메라와 캐릭터 움직임을 편집합니다.",
+    "ru": "Выберите игрока и отрезок локального повтора. Экспортируйте сцену из приложения для Windows и настройте камеру и движения персонажей в Blender 4.5.",
+    "vi": "Chọn người chơi và khoảng thời gian trong bản ghi trên máy. Xuất cảnh từ ứng dụng Windows rồi chỉnh camera và chuyển động nhân vật trong Blender 4.5."
+  },
+  {
+    "id": "v148.15.note",
+    "en": "The package pairs the Windows x64 installer with the matching Blender add-on and release checksums.",
+    "zh": "整合 Windows x64 安裝程式、同版本的 Blender 外掛與發行檔校驗碼。",
+    "ja": "Windows x64 用インストーラー、同じバージョンの Blender アドオン、チェックサムを同梱。",
+    "ko": "Windows x64 설치 프로그램과 같은 버전의 Blender 애드온, 체크섬을 함께 제공합니다.",
+    "ru": "В комплекте установщик для Windows x64, дополнение для Blender той же версии и контрольные суммы.",
+    "vi": "Gói gồm trình cài đặt Windows x64, tiện ích Blender cùng phiên bản và mã kiểm tra của bản phát hành."
+  },
+  {
+    "id": "v148.16.body",
+    "en": "Import your own plug-ins on Windows 11. Check for missing files, preview an update with Dry Run or roll back to a saved version. The library starts empty and scheduled checks are off.",
+    "zh": "在 Windows 11 匯入自己的外掛，檢查有沒有缺檔。更新前可用 Dry Run 預覽變更，也能退回已保存的版本。首次啟動時清單為空，排程檢查預設關閉。",
+    "ja": "Windows 11 で自分のプラグインを読み込み、ファイルの欠落を確認。Dry Run で変更を確認したり、保存済みの版に戻したりできます。初期状態では一覧は空で、定期チェックはオフです。",
+    "ko": "Windows 11에서 내 플러그인을 가져와 누락된 파일을 확인합니다. Dry Run으로 변경 사항을 미리 보거나 저장한 버전으로 되돌릴 수 있습니다. 처음에는 목록이 비어 있고 예약 검사는 꺼져 있습니다.",
+    "ru": "Импортируйте свои плагины в Windows 11 и проверьте, все ли файлы на месте. Оцените изменения в режиме Dry Run или вернитесь к сохранённой версии. Список изначально пуст, проверки по расписанию отключены.",
+    "vi": "Nhập plugin của bạn trên Windows 11 và kiểm tra tệp bị thiếu. Dùng Dry Run để xem trước thay đổi hoặc quay về bản đã lưu. Ban đầu danh sách trống và tính năng kiểm tra theo lịch được tắt."
+  },
+  {
+    "id": "v148.16.note",
+    "en": "Added file checks, backup and rollback for managed plug-ins. Includes the Traditional Chinese PowerShell interface.",
+    "zh": "加入受管理外掛的檔案檢查、備份與版本回復，提供繁體中文 PowerShell 操作介面。",
+    "ja": "管理対象のプラグインの検査、バックアップ、復元に対応。繁体字中国語の PowerShell 画面を同梱。",
+    "ko": "관리 중인 플러그인의 파일 검사, 백업, 버전 복원을 지원합니다. PowerShell 화면은 번체 중국어로 제공됩니다.",
+    "ru": "Добавлены проверка файлов, резервное копирование и откат плагинов. Интерфейс PowerShell на традиционном китайском языке.",
+    "vi": "Thêm kiểm tra tệp, sao lưu và khôi phục phiên bản plugin. Giao diện PowerShell dùng tiếng Trung phồn thể."
+  },
+  {
+    "id": "v148.17.body",
+    "en": "Draw a footprint or pick one of 34 building styles. Lay out up to 30 buildings in Fusion, then return to the nodes to adjust floors, façades and lighting. Built for Resolve Studio 21.2 on Windows.",
+    "zh": "手繪地基，或從 34 種建築樣式開始。在 Fusion 一次排列最多 30 棟建築，之後還能回到節點修改樓層、立面與燈光。適用於 Windows 版 Resolve Studio 21.2。",
+    "ja": "手描きの平面図や34種類のスタイルから建物を作成。Fusion で最大30棟を配置し、後からノードで階数や外壁、照明を調整できます。Windows 版 Resolve Studio 21.2 用です。",
+    "ko": "직접 바닥 윤곽을 그리거나 건물 스타일 34개 중 하나를 고르세요. Fusion에 최대 30개 건물을 배치하고 노드에서 층수, 외벽과 조명을 조절할 수 있습니다. Windows용 Resolve Studio 21.2에서 사용합니다.",
+    "ru": "Нарисуйте контур здания или выберите один из 34 стилей. Разместите до 30 зданий в Fusion и настройте этажность, фасады и свет в узлах. Для Resolve Studio 21.2 под Windows.",
+    "vi": "Vẽ mặt bằng hoặc chọn một trong 34 kiểu kiến trúc. Bố trí tối đa 30 tòa nhà trong Fusion rồi chỉnh số tầng, mặt tiền và ánh sáng bằng các nút. Dành cho Resolve Studio 21.2 trên Windows."
+  },
+  {
+    "id": "v148.17.note",
+    "en": "Added 34 building styles and color controls. The Edit page includes separate tower and skyline generators.",
+    "zh": "提供 34 款建築樣式與配色控制，剪輯頁可分別生成單棟建築或天際線。",
+    "ja": "34種類の建物と配色設定を用意。エディットページで単体のビルと街並みをそれぞれ生成できます。",
+    "ko": "건물 스타일 34개와 색상 조절 기능을 제공합니다. 편집 페이지에서 단일 건물과 스카이라인을 따로 생성할 수 있습니다.",
+    "ru": "Доступны 34 стиля зданий и настройки цвета. На странице монтажа можно отдельно создать башню или панораму города.",
+    "vi": "Có 34 kiểu kiến trúc và tùy chỉnh màu. Trang Edit có hai trình tạo riêng cho tòa nhà và đường chân trời."
+  }
+]

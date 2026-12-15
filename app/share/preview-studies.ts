@@ -452,12 +452,103 @@ const render: Study = (c,s) => {
   line(c,[76,356],[564,356],muted);
 };
 
+
+// Four layers of terrain with aerial perspective. Move the sun or change the haze.
+const atmosphere: Study = (c,s) => {
+  const x = mix(325+123*sin(s.time*.32), clamp(s.x,78,562), s.weight);
+  const y = mix(117+34*cos(s.time*.32), clamp(s.y,60,238), s.weight);
+  const sky = c.createLinearGradient(0,0,0,300);
+  sky.addColorStop(0,ink); sky.addColorStop(.56,teal);
+  sky.addColorStop(1,s.take%2 ? "#ead1a6" : green);
+  c.fillStyle=sky; c.fillRect(0,0,640,300);
+  glow(c,x,y,145,"#fff3bc99");
+  disk(c,x,y,35,paper);
+  for (let i=0; i<4; i++) {
+    const ridge: Point[]=[[0,400]];
+    for (let u=0; u<=640; u+=4) {
+      const p=u+(x-320)*i*.04+i*78;
+      ridge.push([u,170+48*i+26*sin(p*.014)+13*cos(p*.033)+5*sin(p*.067)]);
+    }
+    ridge.push([640,400]);
+    polygon(c,ridge,["#577974","#425f5c","#303f3e",ink][i]);
+    if (i===3) break;
+    for (let j=0; j<9; j++) {
+      const v=(j*91+i*173+s.time*(8+6*i))%850-100;
+      c.save();
+      c.translate(v,213+i*48+9*sin(j*3.2+s.time*.75));
+      c.scale(1,.31);
+      glow(c,0,0,130,s.take%2 ? "#f8ddad88" : "#deeee594");
+      c.restore();
+    }
+  }
+};
+
+// Scrub a replay. The camera frustum follows a point on the recorded motion path.
+const replay: Study = (c,s) => {
+  const t=mix(.5-.5*cos(s.time*.85),clamp((s.x-80)/480),s.weight);
+  const arc=mix(80,clamp(200-s.y,-92,105),s.weight)*(s.take%2 ? -1 : 1);
+  const at=(v:number):Point=>[80+480*v,171+arc*sin(tau*v)];
+  for(let i=0;i<13;i++) line(c,[80+i*40,67],[80+i*40,274],muted);
+  for(let i=0;i<6;i++) line(c,[80,70+i*40],[560,70+i*40],muted);
+  for(let i=0;i<96;i++) line(c,at(i/96),at((i+1)/96),i/96<t ? green : teal,2);
+  for(let i=0;i<5;i++) disk(c,...at(i/4),4,paper);
+  const [x,y]=at(t), eye:Point=[320+115*cos(tau*t),294];
+  polygon(c,[eye,[x-40,y-22],[x+40,y-22]],"#c2d49733");
+  line(c,eye,[x,y],green);
+  ring(c,x,y,15,paper,2);disk(c,x,y,6,green);
+  c.fillStyle=paper; c.fillRect(eye[0]-10,288,20,12);
+  for(let i=0;i<=60;i++) line(c,[80+i*8,336],[80+i*8,i%5?341:348],i/60<t?green:muted,2);
+  line(c,[80+t*480,320],[80+t*480,355],paper,3);
+};
+
+// Inspect the files in a row and preview toggling a version.
+const manager: Study = (c,s) => {
+  const scan = (s.time*.35+s.take*.25)%1;
+  const selected = Math.floor(mix(scan,clamp((s.y-71)/260,0,.999),s.weight)*4);
+  for(let i=0;i<4;i++) {
+    const y=98+i*66, active=i===selected;
+    const amount=active ? mix((scan*4)%1,clamp((s.x-164)/286),s.weight) : 1;
+    c.fillStyle=active?"#333d3a":"#282b2b";c.fillRect(94,y-25,452,52);
+    polygon(c,[[112,y-11],[139,y-11],[146,y-4],[160,y-4],[160,y+14],[112,y+14]],active?green:teal);
+    for(let j=0;j<15;j++){
+      c.fillStyle=j/15<amount ? active?green:teal : muted;
+      c.fillRect(187+j*18,y-7,13,14);
+    }
+    if(active) line(c,[187+amount*265,y-16],[187+amount*265,y+16],paper,1.5);
+    const toggle = !active || amount>.55;
+    line(c,[487,y],[516,y],muted,16);
+    disk(c,toggle?516:487,y,10,toggle?green:paper);
+  }
+};
+
+// Change the skyline with the pointer. Each floor and its windows remain distinct.
+const city: Study = (c,s) => {
+  const focus=mix(320+208*sin(s.time*.62),s.x,s.weight);
+  const rise=mix(7,clamp((360-s.y)/24,1,12),s.weight);
+  const rng=random(81+s.take);
+  for(let i=0;i<9;i++) {
+    const x=86+i*58;
+    const h=3+Math.floor(rng()*5)+rise*Math.exp(-(((x-focus)/95)**2));
+    const top=324-h*13;
+    polygon(c,[[x-27,324],[x-27,top],[x+9,top+11],[x+9,335]],teal);
+    polygon(c,[[x+9,335],[x+9,top+11],[x+27,top+3],[x+27,327]],muted);
+    polygon(c,[[x-27,top],[x-9,top-8],[x+27,top+3],[x+9,top+11]],paper);
+    for(let j=0;j<19;j++) for(let k=0;k<3;k++) {
+      const lit=rng()>.62;
+      if(j+1>h)continue;
+      const y=315-j*13+3*k;
+      line(c,[x-23+10*k,y],[x-17+10*k,y+2],lit?green:ink,6);
+    }
+  }
+};
+
 export function createStudy(id: string): Study | undefined {
   const factory: Record<string, () => Study> = {
     "LAB-01": dynamics, "LAB-02": floodFill, "LAB-03": lensDirt, "LAB-04": () => traceGraph,
     "LAB-05": splats, "LAB-06": denoise, "LAB-07": glitch, "LAB-08": () => passthrough,
     "LAB-09": handwriter, "LAB-10": fog, "LAB-11": () => curveDrag, "LAB-12": () => chroma,
-    "LAB-13": () => render,
+    "LAB-13": () => render, "LAB-14": () => atmosphere, "LAB-15": () => replay,
+    "LAB-16": () => manager, "LAB-17": () => city,
   };
   const study = factory[id]?.();
   if (!study) return;

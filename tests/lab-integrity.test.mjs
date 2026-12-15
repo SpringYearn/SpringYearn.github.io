@@ -15,7 +15,7 @@ test("all eight original records and the full checkpoint survive the new LAB pro
   const evaluate = code => JSON.parse(JSON.stringify(runInNewContext(code + "\nlabExperiments;")));
   const records = labExperiments;
   const previous = evaluate(original);
-  assert.equal(records.length, 13);
+  assert.equal(records.length, 17);
   for (let index = 1; index < 8; index++) {
     for (const field of ["id", "title", "type", "status", "body"]) assert.deepEqual(records[index][field], previous[index][field]);
   }
@@ -24,32 +24,38 @@ test("all eight original records and the full checkpoint survive the new LAB pro
   assert.deepEqual({ ...current, ...checkpoint }, previous[0]);
   assert.match(checkpoint.body.en, /0\.3\.5-perbody/);
   assert.match(checkpoint.body.en, /158 tests pass/);
-  assert.match(current.body.en, /0\.5\.0-authoring/);
-  assert.match(current.body.en, /338 passing local tests/);
-  assert.match(current.body.en, /Resolve host validation remain pending/);
+  assert.match(current.status.en, /0\.6\.4-width/);
+  assert.match(history.at(-2).body.en, /338 local tests passed/);
+  assert.match(history.at(-1).body.en, /side grips/);
   assert.equal(records[8].title, "SY_Handwriter");
   assert.match(records[8].body.en, /0\.5\.0/);
   assert.match(records[8].body.en, /62 passing local checks/);
   assert.match(records[8].body.en, /still need host validation/);
-  const previousData = execFileSync("git", ["show", "53b119d8967a148edf31465dde8ce51ff47581fc:app/lab-data.ts"], { encoding: "utf8" });
+  const previousData = execFileSync("git", ["show", "f4370f28b1700cc1dae00fc78fada10e42cee75b:app/lab-data.ts"], { encoding: "utf8" });
   const previousHistories = JSON.parse(runInNewContext(previousData.slice(previousData.indexOf("export const labExperiments")).replace("export const labExperiments: LabExperiment[]", "const labExperiments") + "\nJSON.stringify(labExperiments)"));
   for (const project of previousHistories) {
     const updated = records.find(record => record.id === project.id);
     assert.deepEqual(updated.history.slice(0, project.history.length), project.history, project.id + " history changed");
   }
   assert.equal(records[9].title, "Nebulosity Resolve");
-  assert.match(records[9].body.en, /52 native 1080p frames passed/);
-  assert.match(records[9].body.en, /real footage remains unverified/);
-  assert.deepEqual(records.slice(10).map(project => project.title), ["CurveDrag OFX", "SY_WarpChroma", "SY Render"]);
-  assert.match(records[10].body.en, /15 core checks and 88 mock-host checks/);
-  assert.equal(records[11].status.en, "Source prototype / build pending");
-  assert.equal(records[12].platform, "blender");
+  assert.match(records[9].history.at(-2).body.en, /52 native frames passed, real-footage tracking checks pending/);
+  assert.match(records[9].status.en, /^0\.6\.0/);
+  assert.deepEqual(records.slice(10).map(project => project.title), [
+    "CurveDrag OFX", "SY_WarpChroma", "SY Render", "AtmosForge",
+    "Valorant Replay Studio", "SY Plugin Manager", "CityFoundry",
+  ]);
+  assert.match(records[10].status.en, /^0\.3\.0/);
+  assert.match(records[11].body.en, /Fusion Fuse, a DCTL/);
+  assert.deepEqual(records.filter(p => p.platform === "blender").map(p => p.id), ["LAB-13", "LAB-14", "LAB-15"]);
+  for (const project of records.slice(13)) {
+    assert.equal(project.date.updated, project.history.at(-1).date);
+  }
 });
 
-test("V.147 extends V.146 without changing existing releases or date automation", () => {
-  const before = JSON.parse(execFileSync("git", ["show", "21ab48552df9908e7ac3c80a198d03942fd5bdef:site-history.json"], { encoding: "utf8" }));
+test("V.148 extends V.147 without changing existing releases or date automation", () => {
+  const before = JSON.parse(execFileSync("git", ["show", "f4370f28b1700cc1dae00fc78fada10e42cee75b:site-history.json"], { encoding: "utf8" }));
   const after = JSON.parse(read("site-history.json"));
-  assert.equal(after.releases[0].version, "V.147");
+  assert.equal(after.releases[0].version, "V.148");
   assert.deepEqual(after.releases.slice(1), before.releases);
   for (const key of ["initialLastUpdated", "previousReleaseCommit", "timeZone"]) {
     assert.equal(after[key], before[key]);
