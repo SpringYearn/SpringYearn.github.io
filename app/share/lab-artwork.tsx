@@ -1,3 +1,5 @@
+import { crowns, foliage, island, seasons } from "./weather-scene";
+
 // The web page and its unfurl use the same deterministic, vector-only artwork.
 const green = "#c2d497";
 const paper = "#e3e2dd";
@@ -35,14 +37,12 @@ function motif(id: string) {
         <circle cx="343" cy="84" r="10" fill={paper}/>
       </g>;
     case "LAB-05":
-    case "LAB-10":
       return <g>
         {series(72).map(i => {
-          const cloud = id === "LAB-10";
           const angle = i * 2.4;
           const radius = Math.sqrt(i/72);
           return <ellipse key={i} cx={320+Math.round(157*radius*Math.cos(angle))} cy={200+Math.round(113*radius*Math.sin(angle))}
-            rx={cloud?54:22} ry={cloud?27:9} fill={i%4===1?blue:green} opacity={cloud ? .13 : .7} transform={`rotate(${cloud?-24:12} 320 200)`}/>;
+            rx="22" ry="9" fill={i%4===1?blue:green} opacity=".7" transform="rotate(12 320 200)"/>;
         })}
       </g>;
     case "LAB-06":
@@ -68,6 +68,29 @@ function motif(id: string) {
         <path d="M446 224 530 151" stroke={paper} strokeDasharray="5 5" strokeWidth="2"/>
         <rect x="521" y="142" width="18" height="18" fill={paper}/>
       </g>;
+    case "LAB-10":
+      return <g>
+        <g stroke={blue} strokeWidth="1.5" opacity=".48">
+          {series(13).map(i=><path key={i} d={`M${120+i*16.7} ${290+i*6.25}l200 -75 M${120+i*16.7} ${290-i*6.25}l200 75`}/>)}
+          <path d="M120 290V110L320 35 520 110V290L320 365Z M320 35V215" />
+        </g>
+        <defs>
+          <radialGradient id="vapor" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#e2edeb" stopOpacity=".76" />
+            <stop offset=".45" stopColor="#abd0d4" stopOpacity=".54" />
+            <stop offset="1" stopColor="#507d93" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {series(80).map(i=>{
+          const a=i*2.4, r=Math.sqrt(i/80);
+          return <ellipse key={i} cx={320+117*r*Math.cos(a)} cy={156+53*r*Math.sin(a)+42*r+14*Math.cos(a*3)}
+            rx={23+i%7*6} ry={26+i%5*7} fill="url(#vapor)"/>;
+        })}
+        <path d="M120 110 320 185 520 110M320 185V365" stroke={paper} opacity=".7" strokeWidth="1.5"/>
+        <path d="M120 110v1M320 35v1M520 110v1M120 290v1M520 290v1M320 185v1M320 365v1" stroke={green} strokeWidth="6" strokeLinecap="square"/>
+        {series(21).map(i=><path key={i} d={`M570 ${110+i*9}h${i%5?6:12}`} stroke={blue}/>)}
+        <path d="M550 185h36" stroke={green} strokeWidth="3" />
+      </g>;
     case "LAB-11":
       return <g>
         {series(13).map(i=><path key={i} d={`M95 ${118+i*14}C236 ${16+i*12} 301 ${488-i*24} 545 ${112+i*12}`} stroke={green} strokeWidth="2.5"/>)}
@@ -86,13 +109,21 @@ function motif(id: string) {
         <path d="M323 202 454 131V278L323 350Z" fill={blue}/>
         {series(8).map(i=><path key={i} d={`M323 ${214+i*18}l131 -71`} stroke={ink} strokeWidth="6"/>)}
       </g>;
-    case "LAB-14":
+    case "LAB-14": {
+      const paint=([fill,d]:(typeof island)[number],i:number)=>
+        <path key={i} d={d} fill={typeof fill==="number" ? seasons[0][fill] : fill}/>;
       return <g>
-        <circle cx="365" cy="152" r="66" fill={green}/>
-        <path d="M68 251 202 119 306 229 414 169 572 251V296H68Z" fill={blue}/>
-        <path d="M68 283Q187 184 299 251T572 221V307H68Z" fill={ink}/>
-        {series(6).map(i=><path key={i} d={`M${77+i*9} ${266+i*12}q90 -24 203 0t${282-i*16} -16`} stroke={paper} opacity={.9-i*.13} strokeWidth="4"/>)}
+        {island.map(paint)}
+        {crowns.map(([x,y,w,h],i)=><g key={i} transform={`translate(${x} ${y}) scale(${w/100} ${h/100})`}>
+          {foliage.map(paint)}
+        </g>)}
+        {series(46).map(i=>{
+          const x=66+i*199%508, y=28+i*61%343;
+          return <ellipse key={i} cx={x} cy={y} rx={2+i%4} ry="2" fill={seasons[0][7]}
+            transform={`rotate(${i*41} ${x} ${y})`} opacity={i%3 ? .92 : .48}/>;
+        })}
       </g>;
+    }
     case "LAB-15":
       return <g>
         <path d="M80 170Q200 4 320 170T560 170" stroke={blue} strokeWidth="4"/>

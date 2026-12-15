@@ -1,3 +1,5 @@
+import { crowns, foliage, island, seasons } from "./weather-scene";
+
 // Small, independent demonstrations of the tools' principles. All geometry is in a 640 × 400 space.
 export type Sample = {
   time: number; dt: number; x: number; y: number; weight: number; take: number; age: number;
@@ -36,10 +38,10 @@ function glow(c: Context, x: number, y: number, radius: number, rgba: string) {
   g.addColorStop(0, rgba); g.addColorStop(1, "transparent");
   disk(c, x, y, radius, g);
 }
-function tile(width: number, height = width) {
+function tile(width: number, height = width, readback = false) {
   const canvas = document.createElement("canvas");
   canvas.width = width; canvas.height = height;
-  return canvas.getContext("2d")!;
+  return canvas.getContext("2d", readback ? { willReadFrequently: true } : undefined)!;
 }
 function ticks(c: Context, y: number) {
   for (let i = 0; i <= 40; i++) {
@@ -347,40 +349,98 @@ function handwriter(): Study {
   };
 }
 
-// Soft depth layers, seeded once. Move the light through the layers with a pointer.
+// Bake a soft density field and light it from the upper left. The volume
+// can then move and change shape without evaluating noise for every frame.
+function vapor(rng: () => number) {
+  const size=176, map=tile(size,size,true), grain=tile(size,size,true);
+  const seeds=grain.createImageData(size,size);
+  for(let i=0;i<seeds.data.length;i+=4) {
+    seeds.data[i]=rng()*255;
+    seeds.data[i+3]=255;
+  }
+  grain.putImageData(seeds,0,0);
+  // Let the canvas interpolate six scales of noise once, not per pixel per frame.
+  let weight=0;
+  for(let scale=5, amplitude=1; scale<=size; scale*=2, amplitude*=.58) {
+    weight+=amplitude;
+    map.globalAlpha=amplitude/weight;
+    const offset=Math.floor((size-scale)*rng());
+    map.drawImage(grain.canvas,offset,offset,scale,scale,0,0,size,size);
+  }
+  const pixels=map.getImageData(0,0,size,size);
+  const field=new Float32Array(size*size);
+  for(let i=0;i<field.length;i++) {
+    const x=(i%size)*2/size-1, y=Math.floor(i/size)*2/size-1;
+    const r=x*x+y*y;
+    const n=(pixels.data[i*4]/255-.5)*1.68;
+    field[i]=clamp((.54-r+n)*1.65)*clamp((1-r)*5);
+  }
+  for(let i=0;i<field.length;i++) {
+    const d=field[i];
+    if(!d) { pixels.data[i*4+3]=0; continue; }
+    const shade=field[i-size*9-5]??0;
+    const light=clamp(.47+.68*(d-shade)-.34*shade+.34*(.5-i/field.length));
+    pixels.data[i*4]=59+184*light;
+    pixels.data[i*4+1]=98+150*light;
+    pixels.data[i*4+2]=114+122*light;
+    pixels.data[i*4+3]=255*d;
+  }
+  map.putImageData(pixels,0,0);
+  return map.canvas;
+}
+
+// A tracked fog volume. Orbit the bounds, lift the cloud or flatten it into mist.
 function fog(): Study {
-  const rng = random(58);
-  const layers = [teal, green, paper].map((color,index) => {
-    const map=tile(896,300);
-    for(let i=0;i<135;i++) {
-      const x=rng()*896;
-      const y=150+sin(x*.018+index)*26+(rng()-.5)*78;
-      const r=12+pow(rng(),2)*91;
-      const g=map.createRadialGradient(x,y,0,x,y,r);
-      g.addColorStop(0,color+"57");g.addColorStop(.45,color+"18");g.addColorStop(1,color+"00");
-      disk(map,x,y,r,g);
+  const rng=random(58), maps=Array.from({length:4},()=>vapor(rng));
+  const puffs=Array.from({length:22},(_,i)=>({
+    x:(rng()-.5)*206, z:(rng()-.5)*142, size:86+80*rng(),
+    phase:tau*rng(), map:maps[i%maps.length],
+  })).sort((a,b)=>a.z-b.z);
+  let mist=0;
+  return (c,s)=>{
+    const yaw=mix(.64+.36*sin(s.time*.41),(s.x-320)*.004,s.weight);
+    const height=mix(92+14*sin(.72*s.time),clamp(167-s.y*.38,32,154),s.weight);
+    mist=mix(mist,s.take%2,s.dt===0 ? 1 : 1-Math.exp(-7*s.dt));
+    const ca=cos(yaw), sa=sin(yaw);
+    const project=(x:number,z:number,h=0):Point=>[320+x*ca-z*sa,291+(x*sa+z*ca)*.37-h];
+    const edge=142, top=181;
+    const corners=[[-edge,-edge],[edge,-edge],[edge,edge],[-edge,edge]] as const;
+    const floor=corners.map(([x,z])=>project(x,z));
+    const roof=corners.map(([x,z])=>project(x,z,top));
+    glow(c,320,286-height,220,"#6ea5ab32");
+    polygon(c,floor,"#1a272a");
+    for(let i=-8;i<=8;i++) {
+      const a=edge*i/6;
+      const color=i===0?"#a9d2ce67":"#88babb30";
+      line(c,project(a,-190),project(a,190),color);
+      line(c,project(-190,a),project(190,a),color);
     }
-    return map.canvas;
-  });
-  return (c,s) => {
-    const x=mix(325+137*sin(.55*s.time+s.take),s.x,s.weight);
-    const y=mix(140+28*cos(.58*s.time),s.y,s.weight);
-    glow(c,x,y,186,"#d8e8b659");disk(c,x,y,52,paper);
-    layers.forEach((cloud,i)=>{
-      const y0=202+i*43;
-      c.beginPath();c.moveTo(0,400);
-      for(let j=0;j<=64;j++) {
-        const a=j*.3+i*1.7+x*.0007*i;
-        c.lineTo(j*10, y0+26*sin(a*.82)+12*cos(a*2.3)+13*sin(a*.32));
-      }
-      c.lineTo(640,400);c.closePath();c.fillStyle=["#42534f","#303f3d","#1a2323"][i];c.fill();
-      const dx=sin(s.time*(.32+i*.09)+i*1.5)*64+(x-320)*i*.08;
-      c.globalAlpha = s.take % 2 ? .32 : 1;
-      c.drawImage(cloud,-128+dx,y0-145+(y-200)*(.09+i*.06));
-      c.globalAlpha = 1;
-    });
-    const edge=c.createLinearGradient(0,245,0,400);
-    edge.addColorStop(0,"#20212200");edge.addColorStop(1,ink);c.fillStyle=edge;c.fillRect(0,245,640,155);
+    polygon(c,roof,"#7caea80c");
+    for(let i=0;i<4;i++) {
+      line(c,roof[i],floor[i],"#9cbcb97d",1.2);
+      line(c,roof[i],roof[(i+1)%4],"#a1c5c194",1.2);
+      line(c,floor[i],floor[(i+1)%4],"#a1c5c194",1.2);
+    }
+    // Keep wisps in a stable order as they cross, so their shading never pops.
+    for(const {x,z,phase,size,map} of puffs) {
+      const time=s.time*.54+phase;
+      const px=x+17*sin(time), pz=z+12*cos(time);
+      const lift=(1-(x*x+z*z)/9600)*41+16*sin(time*1.3);
+      const [cx,cy]=project(px,pz,height+mix(lift-12,4*sin(time),mist));
+      const w=size*(1+.09*cos(time));
+      const h=w*mix(.9,.26,mist);
+      c.drawImage(map,cx-w/2,cy-h/2,w,h);
+    }
+    // Focus handles on the front edge and a movable height ruler.
+    const near=sa>0 ? 2 : 3;
+    line(c,roof[near],floor[near],"#d1eee298",1.2);
+    for(const [x,y] of [...roof,...floor.filter((_,i)=>i!==(near+2)%4)]) {
+      c.fillStyle=green; c.fillRect(x-2.5,y-2.5,5,5);
+    }
+    for(let i=0;i<=20;i++) line(c,[570,291-i*top/20],[i%5?576:582,291-i*top/20],teal);
+    const cy=291-height;
+    line(c,[549,cy],[586,cy],green,2);
+    polygon(c,[[548,cy],[556,cy-5],[556,cy+5]],green);
   };
 }
 
@@ -453,35 +513,89 @@ const render: Study = (c,s) => {
 };
 
 
-// Four layers of terrain with aerial perspective. Move the sun or change the haze.
-const atmosphere: Study = (c,s) => {
-  const x = mix(325+123*sin(s.time*.32), clamp(s.x,78,562), s.weight);
-  const y = mix(117+34*cos(s.time*.32), clamp(s.y,60,238), s.weight);
-  const sky = c.createLinearGradient(0,0,0,300);
-  sky.addColorStop(0,ink); sky.addColorStop(.56,teal);
-  sky.addColorStop(1,s.take%2 ? "#ead1a6" : green);
-  c.fillStyle=sky; c.fillRect(0,0,640,300);
-  glow(c,x,y,145,"#fff3bc99");
-  disk(c,x,y,35,paper);
-  for (let i=0; i<4; i++) {
-    const ridge: Point[]=[[0,400]];
-    for (let u=0; u<=640; u+=4) {
-      const p=u+(x-320)*i*.04+i*78;
-      ridge.push([u,170+48*i+26*sin(p*.014)+13*cos(p*.033)+5*sin(p*.067)]);
+// Wind moves the canopy and carries petals, rain, leaves or snow. Keep the
+// particle phases independent of the pointer so a gust never resets a shower.
+function atmosphere(): Study {
+  const rng=random(114);
+  const prepare=(paths:typeof island)=>paths.map(([fill,d])=>({fill,path:new Path2D(d)}));
+  const land=prepare(island), leaves=prepare(foliage);
+  const drops=Array.from({length:176},()=>({
+    x:rng()*640, y:rng()*400, phase:rng()*tau, scale:.36+.72*rng(),
+  }));
+  const colors=seasons.map(row=>row.map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))));
+  const weights=[1,0,0,0];
+  let drift=0, fall=0;
+  return (c,s)=>{
+    const current=s.take%seasons.length;
+    // Blend from the scene actually on screen, even after rapid taps.
+    const ease=s.dt===0 ? 1 : 1-Math.exp(-8*s.dt);
+    weights.forEach((v,i)=>{
+      const target=Number(i===current);
+      weights[i]=abs(target-v)<.001 ? target : mix(v,target,ease);
+    });
+    const palette=weights[current]===1 ? seasons[current] : colors[current].map((rgb,k)=>
+      "rgb("+rgb.map((_,i)=>Math.round(weights.reduce((sum,w,j)=>sum+w*colors[j][k][i],0))).join(",")+")");
+    const wind=mix(34+24*sin(s.time*.85),clamp((s.x-320)*.55,-155,155),s.weight);
+    const intensity=mix(.72,clamp(1.12-s.y*.0024,.22,1),s.weight);
+    drift+=s.dt*wind;
+    fall+=s.dt*(.6+.65*intensity);
+    function paint(paths:typeof land) {
+      for(const {fill,path} of paths) {
+        c.fillStyle=typeof fill==="number"?palette[fill]:fill;
+        c.fill(path);
+      }
     }
-    ridge.push([640,400]);
-    polygon(c,ridge,["#577974","#425f5c","#303f3e",ink][i]);
-    if (i===3) break;
-    for (let j=0; j<9; j++) {
-      const v=(j*91+i*173+s.time*(8+6*i))%850-100;
+    function weather(mode:number,fade:number,front:boolean) {
+      if(fade<=0) return;
+      const speed=[43,355,66,72][mode];
+      const count=[101,176,84,164][mode]*intensity;
       c.save();
-      c.translate(v,213+i*48+9*sin(j*3.2+s.time*.75));
-      c.scale(1,.31);
-      glow(c,0,0,130,s.take%2 ? "#f8ddad88" : "#deeee594");
+      for(let i=0;i<count;i++) {
+        const d=drops[i], near=d.scale>.76;
+        if(front!==near) continue;
+        const phase=s.time*1.76+d.phase;
+        const u=d.x+drift*d.scale+(mode===1?0:sin(phase)*12);
+        const x=u-640*Math.floor(u/640), y=(d.y+fall*speed*d.scale)%400;
+        const opacity=fade*clamp(count-i)*clamp(min(x,640-x,y,400-y)/52);
+        c.globalAlpha=opacity*(near ? .97 : .51);
+        if(mode===1) {
+          line(c,[x,y],[x-wind*d.scale*.068,y-24*d.scale],"#b8dce5a8",d.scale*1.6);
+        } else if(mode===3) {
+          disk(c,x,y,2.8*d.scale,paper);
+        } else {
+          const r=(mode===0?5.3:7.1)*d.scale;
+          c.fillStyle=mode===0?(i%3?"#ffd5d2":"#fa9fac"):(i%2?"#ffd078":"#ed894c");
+          c.beginPath();
+          c.ellipse(x,y,r,r*(.16+.48*abs(sin(phase))),phase+cos(d.phase+s.time),0,tau);
+          c.fill();
+        }
+      }
       c.restore();
     }
-  }
-};
+    c.globalAlpha=.125;
+    glow(c,308,190,218,palette[7]);
+    c.globalAlpha=1;
+    weights.forEach((w,i)=>weather(i,w,false));
+    c.save();
+    c.translate(320,350); c.scale(1,.15);
+    glow(c,0,0,202,"#0c1215bd"); c.restore();
+    paint(land);
+    // Tiny ripples only appear on the exposed surface of the pond.
+    for(let i=0;i<7;i++){
+      const t=(s.time*.78+i*.43)%1, x=352+16*(i%4), y=269+i*5;
+      c.strokeStyle="#e1fff3";c.lineWidth=1.3;
+      c.globalAlpha=(1-t)*mix(.42,.88,weights[1]);
+      c.beginPath(); c.ellipse(x,y,2+13*t,1+4*t,0,0,tau); c.stroke();
+    }
+    c.globalAlpha=1;
+    crowns.forEach(([x,y,w,h],i)=>{
+      const sway=(wind*.06+2.2*sin(s.time*1.8+i*.54))*w/57;
+      c.save(); c.translate(x+sway,y+.12*sway);
+      c.rotate(.004*sway); c.scale(w/100,h/100); paint(leaves); c.restore();
+    });
+    weights.forEach((w,i)=>weather(i,w,true));
+  };
+}
 
 // Scrub a replay. The camera frustum follows a point on the recorded motion path.
 const replay: Study = (c,s) => {
@@ -547,7 +661,7 @@ export function createStudy(id: string): Study | undefined {
     "LAB-01": dynamics, "LAB-02": floodFill, "LAB-03": lensDirt, "LAB-04": () => traceGraph,
     "LAB-05": splats, "LAB-06": denoise, "LAB-07": glitch, "LAB-08": () => passthrough,
     "LAB-09": handwriter, "LAB-10": fog, "LAB-11": () => curveDrag, "LAB-12": () => chroma,
-    "LAB-13": () => render, "LAB-14": () => atmosphere, "LAB-15": () => replay,
+    "LAB-13": () => render, "LAB-14": atmosphere, "LAB-15": () => replay,
     "LAB-16": () => manager, "LAB-17": () => city,
   };
   const study = factory[id]?.();

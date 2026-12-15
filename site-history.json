@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Four new tools for Blender and Resolve. LAB now has 14 downloads."
+      "Switch seasons in AtmosForge or move a 3D cloud in Nebulosity Resolve."
     ],
     "zh": [
-      "LAB 新增四款 Blender 與 Resolve 工具，現有 14 款可下載。"
+      "AtmosForge 可切換四季天候，Nebulosity Resolve 可調整立體雲霧的位置。"
     ]
   },
   "releases": [
+    {
+      "version": "V.149",
+      "date": "2026-12-15",
+      "en": ["Switch seasons in AtmosForge or move a 3D cloud in Nebulosity Resolve."],
+      "zh": ["AtmosForge 可切換四季天候，Nebulosity Resolve 可調整立體雲霧的位置。"]
+    },
     {
       "version": "V.148",
       "date": "2026-12-15",

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "v149.release",
+    "en": "Switch seasons in AtmosForge or move a 3D cloud in Nebulosity Resolve.",
+    "zh": "AtmosForge 可切換四季天候，Nebulosity Resolve 可調整立體雲霧的位置。",
+    "ja": "AtmosForge で四季の天候を切り替え、Nebulosity Resolve で立体的な雲や霧の位置を調整できます。",
+    "ko": "AtmosForge에서 계절별 날씨를 바꾸고 Nebulosity Resolve에서 입체적인 구름과 안개의 위치를 조절해 보세요.",
+    "ru": "В AtmosForge можно менять времена года, а в Nebulosity Resolve — перемещать объёмные облака и туман.",
+    "vi": "Đổi mùa trong AtmosForge và điều chỉnh vị trí mây, sương 3D trong Nebulosity Resolve."
+  },
+  {
+    "id": "v149.atmosphere",
+    "en": "Move left or right to change the wind and up or down to adjust intensity. Press to cycle through petals, rain, leaves and snow. Arrow keys also work.",
+    "zh": "左右移動調整風向，上下移動改變強度。點按可切換花瓣、雨、落葉與雪，也可用方向鍵調整。",
+    "ja": "左右で風向き、上下で強さを調整します。押すと花びら、雨、落ち葉、雪の順に切り替わります。矢印キーでも操作できます。",
+    "ko": "좌우로 움직여 바람 방향을, 위아래로 움직여 강도를 조절하세요. 누르면 꽃잎, 비, 낙엽, 눈 순으로 바뀝니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Движение влево и вправо меняет направление ветра, вверх и вниз — интенсивность. Нажмите, чтобы сменить лепестки, дождь, листья или снег. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để đổi hướng gió và dọc để chỉnh cường độ. Nhấn để đổi giữa cánh hoa, mưa, lá rụng và tuyết. Bạn cũng có thể dùng phím mũi tên."
+  },
+  {
+    "id": "v149.volume",
+    "en": "Move left or right to orbit the cloud and up or down to set its height. Press to switch between cloud and mist. Arrow keys also work.",
+    "zh": "左右移動旋轉視角，上下移動調整雲霧高度。點按切換雲團與薄霧，也可用方向鍵調整。",
+    "ja": "左右で視点を回転し、上下で雲の高さを調整します。押すと雲と薄霧が切り替わります。矢印キーでも操作できます。",
+    "ko": "좌우로 움직여 시점을 돌리고 위아래로 높이를 조절하세요. 누르면 구름과 옅은 안개가 전환됩니다. 방향키로도 조절할 수 있습니다.",
+    "ru": "Двигайтесь влево и вправо, чтобы осмотреть облако, вверх и вниз, чтобы изменить высоту. Нажмите для переключения между облаком и дымкой. Можно использовать стрелки.",
+    "vi": "Di chuyển ngang để xoay góc nhìn và dọc để chỉnh độ cao. Nhấn để chuyển giữa mây và sương mỏng. Bạn cũng có thể dùng phím mũi tên."
+  }
+]
