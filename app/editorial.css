@@ -138,7 +138,8 @@ html:has(.lab-download-dialog[open]) {
   .mobile-nav-panel[data-state="open"] { animation: open-nav 305ms cubic-bezier(.2,.76,.24,1); }
   .mobile-nav-overlay[data-state="closed"] { animation: uncover-nav 200ms ease-in; }
   .mobile-nav-panel[data-state="closed"] { animation: close-nav 200ms ease-in; }
-  .language-menu { transform-origin: var(--radix-dropdown-menu-content-transform-origin); }
+  .language-menu { transform-origin: center top; }
+  .language-menu[data-side="top"] { transform-origin: center bottom; }
   .language-menu[data-state="open"], .status-update-panel, .legacy-index-panel, .for-never-note {
     animation: expand-menu 230ms cubic-bezier(.2,.78,.24,1);
   }

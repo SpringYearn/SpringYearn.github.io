@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Fixed the disappearing navigation bar and background scrolling in dialogs. Pages now load less code up front."
+      "Language and sort menus now expand evenly from the center."
     ],
     "zh": [
-      "修正開啟彈窗時導覽列消失、背景跟著捲動的問題，並減少首次載入量。"
+      "語言和排序選單改為從中央向左右對稱展開。"
     ]
   },
   "releases": [
+    {
+      "version": "V.152",
+      "date": "2026-12-20",
+      "en": ["Language and sort menus now expand evenly from the center."],
+      "zh": ["語言和排序選單改為從中央向左右對稱展開。"]
+    },
     {
       "version": "V.151",
       "date": "2026-12-20",
