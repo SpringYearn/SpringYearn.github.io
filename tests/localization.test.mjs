@@ -8,6 +8,16 @@ const locales=['en','zh','ja','ko','ru','vi'];
 const dictionaries=Object.fromEntries(locales.map(locale=>[locale,JSON.parse(readFileSync(new URL(`../app/locales/${locale}.json`,import.meta.url),'utf8'))]));
 const source=readFileSync(new URL('../app/localization.ts',import.meta.url),'utf8');
 const exports={};vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,{exports,require(path){return JSON.parse(readFileSync(new URL('../app/'+path.replace('./',''),import.meta.url),'utf8'));}});
+const requested = [];
+await Promise.all(locales.map(locale => {
+  const pending = exports.prepareLanguage(locale);
+  if (pending) requested.push(locale);
+  return pending;
+}));
+test('only supplementary language files load asynchronously, once per locale', () => {
+  assert.deepEqual(requested, ['ja', 'ko', 'ru', 'vi']);
+  for (const locale of locales) assert.equal(exports.prepareLanguage(locale), undefined);
+});
 test('all six locales have complete, nonempty catalogues and matching placeholders',()=>{
  const keys=Object.keys(dictionaries.en).sort();
  for(const locale of locales){assert.deepEqual(Object.keys(dictionaries[locale]).sort(),keys);for(const id of keys){assert.ok(dictionaries[locale][id].trim(),`${locale}:${id}`);assert.deepEqual(dictionaries[locale][id].match(/\{\d+\}/g),dictionaries.en[id].match(/\{\d+\}/g),`${locale}:${id}`);}}
@@ -33,7 +43,7 @@ test('Traditional Chinese uses context-specific labels and formats older text',(
 });
 
 
-for (const version of ["v137", "v140"]) test(`${version} labels resolve in all six languages`, () => {
+for (const version of ["v137", "v140", "v150", "v151"]) test(`${version} labels resolve in all six languages`, () => {
   const rows = JSON.parse(readFileSync(new URL(`../app/locales/${version}.json`, import.meta.url), "utf8"));
   const {localizeText} = exports;
   for (const row of rows) {

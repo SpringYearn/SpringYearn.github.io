@@ -80,7 +80,7 @@ export function SiteHeader() {
   }, []);
 
   return <Localized><header className="site-header">
-    <Link className="wordmark" href="/#top" aria-label="SpringYearn home" onNavigate={event => {
+    <Link prefetch={false} className="wordmark" href="/#top" aria-label="SpringYearn home" onNavigate={event => {
       const { pathname, search, hash } = window.location;
       if (pathname !== "/" || (!search && hash !== "#top")) return;
       // The router can keep the scroll position on shared URLs and repeated #top clicks.
@@ -91,14 +91,14 @@ export function SiteHeader() {
       <img src="/logo.png" alt="" width="30" height="32" />
     </Link>
     <nav className="desktop-nav" aria-label={navLabel}>
-      {pages.map(page => <Link key={page.id} href={page.href}
+      {pages.map(page => <Link key={page.id} href={page.href} prefetch={false}
         onNavigate={page.id === "resources" ? browseResources : undefined}
         aria-current={page.id === active ? "page" : undefined}>
         {page[language]}
       </Link>)}
     </nav>
     <div className="header-extra-tools">
-      <Link className="whiteboard-nav-link" href={whiteboard.href}
+      <Link prefetch={false} className="whiteboard-nav-link" href={whiteboard.href}
         aria-current={active === "whiteboard" ? "page" : undefined}>{whiteboard[language]}</Link>
       {picker()}
       {themeSwitch}
@@ -118,6 +118,7 @@ export function SiteHeader() {
           <nav className="mobile-nav-links" aria-label={navLabel}>
             {mobilePages.map(page => <Link
               key={page.id}
+              prefetch={false}
               href={page.href}
               aria-current={page.id === active ? "page" : undefined}
               onClick={() => setOpen(false)}

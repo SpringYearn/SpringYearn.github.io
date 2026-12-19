@@ -74,7 +74,7 @@ export function LabDownload({ project, language, recordDownload, showShare = tru
     dialog.current?.querySelector("form")?.reset();
     setBusy(false);
     setMessage(null);
-    trigger.current?.focus();
+    trigger.current?.focus({ preventScroll: true });
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {

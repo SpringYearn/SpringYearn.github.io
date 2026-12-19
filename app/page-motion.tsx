@@ -224,9 +224,10 @@ export function sectionReady(section: string | null) {
 export default function Link({ onNavigate, onPointerEnter, onFocus, ...props }: ComponentPropsWithoutRef<typeof NextLink>) {
   const ref = useRef<HTMLAnchorElement>(null);
   const router = useRouter();
-  // Long lists only warm up the item under the pointer or keyboard focus.
+  // Only warm up the header destination or list item the visitor is approaching.
   const warm = (anchor: HTMLAnchorElement) => {
-    if (props.prefetch !== false || anchor.origin !== location.origin) return;
+    if (props.prefetch !== false || anchor.origin !== location.origin ||
+        (anchor.pathname === location.pathname && anchor.search === location.search)) return;
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
     router.prefetch(anchor.pathname + anchor.search);
   };

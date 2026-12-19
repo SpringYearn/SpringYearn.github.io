@@ -44,11 +44,27 @@ export function clipInk(points: XY[], eraser: XY[], radius: number): XY[][] {
   const path = eraser.map(size), runs: XY[][] = [];
   let current: XY[] = [];
   const flush = () => { if (current.length) runs.push(current); current = []; };
-  const clipped = (a: XY, b: XY) => merge(path.flatMap((c, j) => {
-    const d = path[Math.max(0, j - 1)];
-    if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) - radius || Math.min(a[0], b[0]) > Math.max(c[0], d[0]) + radius || Math.max(a[1], b[1]) < Math.min(c[1], d[1]) - radius || Math.min(a[1], b[1]) > Math.max(c[1], d[1]) + radius) return [];
-    const interval = capsule(a, b, c, d, radius); return interval ? [interval] : [];
-  }));
+  // Most ink segments are outside the eraser's entire sweep. Reject those
+  // before testing individual capsules, without changing the cut geometry.
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const [x, y] of path) {
+    left = Math.min(left, x - radius); right = Math.max(right, x + radius);
+    top = Math.min(top, y - radius); bottom = Math.max(bottom, y + radius);
+  }
+  const clipped = (a: XY, b: XY): Interval[] => {
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
+    const y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+    if (x1 < left || x0 > right || y1 < top || y0 > bottom) return [];
+    const hits: Interval[] = [];
+    for (let j = 0; j < path.length; j++) {
+      const c = path[j], d = path[Math.max(0, j - 1)];
+      if (x1 < Math.min(c[0], d[0]) - radius || x0 > Math.max(c[0], d[0]) + radius ||
+          y1 < Math.min(c[1], d[1]) - radius || y0 > Math.max(c[1], d[1]) + radius) continue;
+      const interval = capsule(a, b, c, d, radius);
+      if (interval) hits.push(interval);
+    }
+    return merge(hits);
+  };
   if (points.length === 1) return clipped(size(points[0]), size(points[0])).length ? [] : [points];
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1], b = points[i], cuts = clipped(size(a), size(b));

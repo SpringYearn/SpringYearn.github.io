@@ -52,11 +52,32 @@ const RollingDigits = memo(function RollingDigits({ value, replay, className }: 
   );
 });
 
+// Keep the full searchable history mounted while the panel is open without
+// rebuilding and translating every older entry on a visitor count update.
+const HistoryDays = memo(function HistoryDays({ language }: { language: "en" | "zh" }) {
+  return <Localized>
+    <ol className="status-changelog-list">
+      {pastDays.map((release) => (
+        <li key={release.date}>
+          <details className="status-day-history">
+            <summary className="status-changelog-meta">
+              <time dateTime={release.date}>{release.date.replaceAll("-", ".")}</time>
+              <strong>{release.version}</strong>
+            </summary>
+            <ul className="status-daily-notes">{release[language].map(item => <li key={item}>{item}</li>)}</ul>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </Localized>;
+});
+
 export const SiteStatus = memo(function SiteStatus({ language }: { language: "en" | "zh" }) {
   const t = copy[language];
   const root = useRef<HTMLDivElement>(null);
   const summaryTitleId = useId();
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const pinned = useRef(false);
   const closeSummaryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastReplay = useRef(-Infinity);
   const [replay, setReplay] = useState(0);
@@ -71,7 +92,13 @@ export const SiteStatus = memo(function SiteStatus({ language }: { language: "en
     if (closeSummaryTimer.current) clearTimeout(closeSummaryTimer.current);
     setSummaryOpen(true);
   };
+  const dismissSummary = () => {
+    if (closeSummaryTimer.current) clearTimeout(closeSummaryTimer.current);
+    pinned.current = false;
+    setSummaryOpen(false);
+  };
   const closeSummarySoon = () => {
+    if (pinned.current) return;
     if (closeSummaryTimer.current) clearTimeout(closeSummaryTimer.current);
     // Allow the pointer to cross the small gap and read the popup itself.
     closeSummaryTimer.current = setTimeout(() => setSummaryOpen(false), 160);
@@ -165,7 +192,7 @@ export const SiteStatus = memo(function SiteStatus({ language }: { language: "en
 
   return <Localized>{(
     <div className="site-status" ref={root}>
-      <Popover open={summaryOpen} onOpenChange={setSummaryOpen}>
+      <Popover open={summaryOpen} onOpenChange={open => open ? keepSummaryOpen() : dismissSummary()}>
         <PopoverTrigger asChild>
           <button
             type="button"
@@ -181,7 +208,14 @@ export const SiteStatus = memo(function SiteStatus({ language }: { language: "en
               animateDate();
               if (event.currentTarget.matches(":focus-visible")) keepSummaryOpen();
             }}
-            onClick={animateDate}
+            onClick={event => {
+              // Hover and keyboard focus can reveal the summary before the
+              // first click. Keep that click from immediately closing it.
+              event.preventDefault();
+              animateDate();
+              if (pinned.current) dismissSummary();
+              else { pinned.current = true; keepSummaryOpen(); }
+            }}
             aria-label={`${t.updated}: ${lastUpdated}. ${t.showUpdate}. ${t.replay}`}
           >
             <span className="status-label">{t.updated}</span>
@@ -220,19 +254,7 @@ export const SiteStatus = memo(function SiteStatus({ language }: { language: "en
             <summary className="status-changelog-heading">
               <strong>{t.changelog}</strong>
             </summary>
-            <ol className="status-changelog-list">
-              {pastDays.map((release) => (
-                <li key={release.date}>
-                  <details className="status-day-history">
-                  <summary className="status-changelog-meta">
-                    <time dateTime={release.date}>{release.date.replaceAll("-", ".")}</time>
-                    <strong>{release.version}</strong>
-                  </summary>
-                  <ul className="status-daily-notes">{release[language].map(item => <li key={item}>{item}</li>)}</ul>
-                  </details>
-                </li>
-              ))}
-            </ol>
+            <HistoryDays language={language} />
           </details>
         </PopoverContent>}
       </Popover>

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Updated LAB previews with hands-on wheel tracking, camera controls and more."
+      "Fixed the disappearing navigation bar and background scrolling in dialogs. Pages now load less code up front."
     ],
     "zh": [
-      "更新多項 LAB 預覽，可體驗車輪追蹤、回放運鏡等操作。"
+      "修正開啟彈窗時導覽列消失、背景跟著捲動的問題，並減少首次載入量。"
     ]
   },
   "releases": [
+    {
+      "version": "V.151",
+      "date": "2026-12-20",
+      "en": ["Fixed the disappearing navigation bar and background scrolling in dialogs. Pages now load less code up front."],
+      "zh": ["修正開啟彈窗時導覽列消失、背景跟著捲動的問題，並減少首次載入量。"]
+    },
     {
       "version": "V.150",
       "date": "2026-12-15",

@@ -50,7 +50,7 @@ export function ForNever({ language, place }: { language: Language; place: keyof
       <Dialog.Root open={open} onOpenChange={next => { resetSequence(); setOpen(next); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="for-never-overlay" />
-          <Dialog.Content className="for-never-note" onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
+          <Dialog.Content className="for-never-note" onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus({ preventScroll: true }); }}>
             <Dialog.Close asChild><button type="button" className="for-never-close" aria-label={language === "en" ? "Close this note" : "關閉紀念文字"}><X aria-hidden="true" /></button></Dialog.Close>
             <Dialog.Title className="for-never-title">{language === "en" ? "In memory of 4NEVER" : "紀念 4NEVER"}</Dialog.Title>
             <Dialog.Description className="for-never-verse">{verses[place][language]}</Dialog.Description>

@@ -24,3 +24,14 @@ test("crossing, dots and other authors retain correct geometry",()=>{
   const change=eraseInk([ink,{...ink,id:"other",owner:"them"}],[[.5,.5]],16,"operation","me");
   assert.deepEqual(change.removed,["original"]);assert.equal(change.added.length,2);assert.ok(change.added.every(s=>s.owner==="me"));
 });
+
+test("the eraser includes the full radius near sweep bounds and leaves distant ink intact", () => {
+  const trail = Array.from({length: 80}, (_, i) => [.2 + .006 * i, .5]);
+  const outside = [[.12, .52], [.43, .52], [.8, .52]];
+  assert.deepEqual(clipInk(outside, trail, 20), [outside]);
+  assert.deepEqual(clipInk([[.4, .517]], trail, 20), []);
+  const arc = clipInk([[.6, .515], [.8, .515]], trail, 20);
+  assert.equal(arc.length, 1);
+  assert.ok(arc[0][0][0] > trail.at(-1)[0]);
+  assert.deepEqual(arc[0].at(-1), [.8, .515]);
+});

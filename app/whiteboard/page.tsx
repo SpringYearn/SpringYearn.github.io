@@ -51,12 +51,20 @@ export default function WhiteboardPage() {
     }
     return ink.sort((a,b)=>(a.created??0)-(b.created??0)||(a.id<b.id?-1:a.id>b.id?1:0));
   },[]);
+  // Keep every input sample. Only the preview paint is coalesced, while
+  // pointer-up, cancellation and server responses still commit immediately.
+  const paintFrame = useRef(0);
   const redraw=useCallback(()=>{
+    if (paintFrame.current) {
+      cancelAnimationFrame(paintFrame.current);
+      paintFrame.current = 0;
+    }
     let ink=effective();const eraser=currentErase.current;
     if(eraser&&session.current)ink=applyErase(ink,eraser.points,eraser.radius,eraser.id,session.current.owner);
     if(current.current)ink.push(current.current);
     paintBoard(canvas.current, ink);
   },[effective]);
+  useEffect(() => () => cancelAnimationFrame(paintFrame.current), []);
   const stash=useCallback(()=>{
     if (boardId.current === null) return;
     writeStored(`springyearn:board-pending:${boardId.current}`,JSON.stringify(queue.current));
@@ -135,7 +143,7 @@ export default function WhiteboardPage() {
     return()=>{alive.current=false;clearInterval(interval);window.removeEventListener("online",wake);document.removeEventListener("visibilitychange",wake);window.removeEventListener("beforeunload",beforeLeave);};
   },[redraw,sync,flush]);
   const undo=useCallback(()=>{if(!undoId||status!=="ready"||pointer.current!==null||queue.current.length)return;queue.current.push({type:"undo",id:crypto.randomUUID(),target:undoId});stash();void flush();},[undoId,status,stash,flush]);
-  useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.shiftKey&&!(e.target instanceof Element&&e.target.closest("input,textarea,[contenteditable],.board-archive-dialog"))){e.preventDefault();undo();}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[undo]);
+  useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.shiftKey&&!(e.target instanceof Element&&e.target.closest("input,textarea,[contenteditable],[role=dialog],[role=menu]"))){e.preventDefault();undo();}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[undo]);
   const point=(e:ReactPointerEvent<HTMLCanvasElement>):Point=>{const b=e.currentTarget.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))];};
   const submitCurrent=()=>{
     if(current.current){queue.current.push({type:"draw",stroke:current.current});current.current=null;}
@@ -171,7 +179,12 @@ export default function WhiteboardPage() {
     const p=point(e),erase=currentErase.current,s=current.current,last=(erase?.points??s?.points)?.at(-1);if(!last||Math.hypot((p[0]-last[0])*BOARD_WIDTH,(p[1]-last[1])*BOARD_HEIGHT)<2)return;
     if(erase){if(erase.points.length>=256){const radius=erase.radius;submitCurrent();currentErase.current={id:crypto.randomUUID(),points:[last,p],radius,group:gesture.current};}else erase.points.push(p);}
     else if(s){if(s.points.length>=256){submitCurrent();current.current={id:crypto.randomUUID(),owner:session.current!.owner,color:s.color,width:s.width,points:[last,p],created:Date.now(),group:s.group};}else s.points.push(p);}
-    redraw();
+    if (!paintFrame.current) {
+      paintFrame.current = requestAnimationFrame(() => {
+        paintFrame.current = 0;
+        redraw();
+      });
+    }
   };
   const end=(e:ReactPointerEvent<HTMLCanvasElement>)=>{
     if(pointer.current!==e.pointerId)return;pointer.current=null;setInteracting(false);if(pan.current)pan.current=null;else if(e.type==="pointercancel"){current.current=null;currentErase.current=null;redraw();}else submitCurrent();if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);

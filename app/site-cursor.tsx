@@ -32,6 +32,7 @@ export function SiteCursor() {
     let dialogMark: HTMLElement | null = null;
     let point: { x: number; y: number } | null = null;
     let pressed = false;
+    let previousTarget: Element | null = null;
     const resetMark = (element: HTMLElement) => element.classList.remove("is-visible", "is-active", "is-pressed", "is-reel");
     const release = () => {
       pressed = false;
@@ -39,19 +40,24 @@ export function SiteCursor() {
     };
     const hide = () => {
       point = null;
+      previousTarget = null;
       pressed = false;
       resetMark(activeMark);
       root.classList.remove("has-art-cursor");
     };
+    const position = (x: number, y: number) => {
+      activeMark.style.setProperty("--cursor-x", `${x}px`);
+      activeMark.style.setProperty("--cursor-y", `${y}px`);
+    };
     const paint = (target: Element | null) => {
       if (!point) return;
+      if (dialogMark && !dialogMark.isConnected) dialogMark = null;
       const nextMark = dialogMark?.closest(labDialog) ? dialogMark : pageMark;
       if (nextMark !== activeMark) {
         resetMark(activeMark);
         activeMark = nextMark;
       }
-      activeMark.style.setProperty("--cursor-x", `${point.x}px`);
-      activeMark.style.setProperty("--cursor-y", `${point.y}px`);
+      position(point.x, point.y);
       // Avoid a document-wide :has(:hover) check on every pointer crossing.
       if (!root.classList.contains("has-art-cursor")) root.classList.add("has-art-cursor");
       activeMark.classList.toggle("is-visible", !target?.closest(".pf-preview-video"));
@@ -65,6 +71,15 @@ export function SiteCursor() {
         return;
       }
       const target = event.target instanceof Element ? event.target : null;
+      // A high-polling mouse can send many positions over the same element.
+      // Reuse its hover state and keep the position update synchronous.
+      if (event.type === "pointermove" && point && target === previousTarget &&
+          activeMark.isConnected && (!dialogMark || dialogMark.parentElement?.matches(labDialog))) {
+        point.x = event.clientX; point.y = event.clientY;
+        position(point.x, point.y);
+        return;
+      }
+      previousTarget = target;
       const dialog = target?.closest(labDialog);
       if (dialog && dialogMark?.parentElement !== dialog) dialogMark = dialog.querySelector<HTMLElement>(".lab-dialog-cursor");
       point = { x: event.clientX, y: event.clientY };
@@ -73,6 +88,7 @@ export function SiteCursor() {
     const toggleDialog = (event: Event) => {
       const dialog = event.target;
       if (!(dialog instanceof HTMLDialogElement) || !dialog.classList.contains("lab-download-dialog")) return;
+      previousTarget = null;
       if (dialog.open) dialogMark = dialog.querySelector<HTMLElement>(".lab-dialog-cursor");
       else if (dialogMark?.parentElement === dialog) dialogMark = null;
       release();

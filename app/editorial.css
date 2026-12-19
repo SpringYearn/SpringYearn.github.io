@@ -36,6 +36,19 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
   margin-inline: auto;
 }
 .site-shell { min-height: calc(100vh - var(--header-height)); scroll-margin-top: var(--header-height); }
+/* Radix locks the body for modal dialogs. Keep the viewport as the sticky
+   header's scroll container, including when the trigger is in the footer. */
+@supports (overflow: clip) and selector(html:has(> body[data-scroll-locked])) {
+  html:has(> body[data-scroll-locked]) { overflow: hidden; }
+  html > body[data-scroll-locked] { overflow: clip !important; }
+}
+/* Native download dialogs make the page inert but wheel input can still
+   scroll the document. Keep long forms scrollable inside the dialog. */
+html:has(.lab-download-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.lab-download-dialog, .for-never-note, .board-archive-viewport { overscroll-behavior: contain; }
 .site-header {
   position: sticky;
   top: 0;
@@ -87,14 +100,20 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 .language-switch, .mobile-language-switch { font: .74rem/1.2 var(--body-type); }
 .mobile-menu-toggle { display: none; }
 .mobile-nav-overlay { position: fixed; inset: 0; z-index: 80; background: var(--overlay); }
+.mobile-nav-panel, .language-menu {
+  --drawer-width: min(90vw, 360px);
+  --drawer-padding: 1.25rem;
+  --settings-gap: .6rem;
+  --theme-width: 44px;
+}
 .mobile-nav-panel {
   position: fixed;
   inset: 0 0 0 auto;
   z-index: 81;
   display: flex;
   flex-direction: column;
-  width: min(90vw, 360px);
-  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  width: var(--drawer-width);
+  padding: max(1.25rem, env(safe-area-inset-top)) var(--drawer-padding) max(1.25rem, env(safe-area-inset-bottom));
   border-left: 1px solid var(--border-strong);
   overflow-y: auto;
   background: var(--bg);
@@ -153,14 +172,14 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
 .mobile-nav-settings {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .6rem;
+  gap: var(--settings-gap);
   padding-top: 2rem;
   margin-top: auto;
 }
-.mobile-nav-settings .theme-switch { width: 44px; }
+.mobile-nav-settings .theme-switch { width: var(--theme-width); }
 .language-menu {
   z-index: 100;
-  min-width: max(11rem, var(--radix-dropdown-menu-trigger-width));
+  min-width: 11rem;
   max-width: calc(100vw - 2rem);
   max-height: var(--radix-dropdown-menu-content-available-height);
   overflow: auto;
@@ -180,6 +199,11 @@ h1, h2, h3 { font-family: var(--display-type); color: var(--fg); }
   .site-header { height: var(--header-height); grid-template-columns: minmax(0, 1fr) auto; }
   .site-header :is(.desktop-nav, .header-extra-tools) { display: none; }
   .mobile-menu-toggle { display: inline-flex; }
+  /* Match the settings column without feeding the animated trigger's
+     changing width back into the positioning observer on WebKit. */
+  .language-menu {
+    min-width: max(11rem, var(--drawer-width) - 1px - 2 * var(--drawer-padding) - var(--settings-gap) - var(--theme-width));
+  }
   .mobile-language-switch, .theme-switch, .mobile-menu-toggle, .mobile-menu-close { min-height: 44px; }
 }
 

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v151.release",
+    "en": "Fixed the disappearing navigation bar and background scrolling in dialogs. Pages now load less code up front.",
+    "zh": "修正開啟彈窗時導覽列消失、背景跟著捲動的問題，並減少首次載入量。",
+    "ja": "ダイアログを開くとナビゲーションが消えたり、背景がスクロールしたりする問題を修正し、初回読み込みを軽くしました。",
+    "ko": "팝업을 열면 메뉴가 사라지거나 배경이 스크롤되는 문제를 고치고 초기 로딩을 가볍게 했습니다.",
+    "ru": "Исправили исчезновение меню и прокрутку фона при открытии окон. При первом посещении загружается меньше данных.",
+    "vi": "Đã sửa lỗi mất thanh điều hướng và cuộn nền khi mở hộp thoại, đồng thời giảm dung lượng tải ban đầu."
+  }
+]
