@@ -1,7 +1,7 @@
 "use client";
 import { Localized } from "./localized";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "./page-motion";
 import { selectResource } from "./resources/select-resource";
@@ -27,6 +27,22 @@ export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const drawer = useRef<HTMLDivElement>(null);
+  const [waitingForDrawer, setWaitingForDrawer] = useState(false);
+
+  function onMobileLanguageChange(next: boolean) {
+    if (!next) return;
+    // A fast tap can arrive before the drawer has reached its final position.
+    // Let Radix keep the open state, but measure only after the slide settles.
+    const slide = drawer.current?.getAnimations().find(animation =>
+      "animationName" in animation && animation.animationName === "open-nav" && animation.playState === "running"
+    );
+    if (!slide) return;
+    setWaitingForDrawer(true);
+    const ready = () => setWaitingForDrawer(false);
+    void slide.finished.then(ready, ready);
+  }
+
   const chinese = language === "zh";
   const languageLabel = chinese ? "選擇顯示語言" : "Choose display language";
   const themeLabel = chinese ? "淺色主題" : "Light theme";
@@ -40,14 +56,14 @@ export function SiteHeader() {
   );
   const picker = (mobile = false) => (
     <DropdownMenu.Root modal={false} open={mobile ? undefined : languageOpen}
-      onOpenChange={mobile ? undefined : setLanguageOpen}>
+      onOpenChange={mobile ? onMobileLanguageChange : setLanguageOpen}>
       <DropdownMenu.Trigger className={mobile ? "mobile-language-switch" : "language-switch header-language-switch"}
         aria-label={languageLabel} title={languageLabel}>
         <Globe2 aria-hidden="true" />
         <span data-localize="off">{localeNames[locale]}</span>
         <ChevronDown className="language-chevron" aria-hidden="true" />
       </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
+      {(!mobile || !waitingForDrawer) && <DropdownMenu.Portal>
         <DropdownMenu.Content className="language-menu" sideOffset={8} align="end" collisionPadding={12} loop>
           <DropdownMenu.RadioGroup value={locale} onValueChange={code => setLanguage(code as Locale)}>
             {locales.map(code => (
@@ -58,7 +74,7 @@ export function SiteHeader() {
             ))}
           </DropdownMenu.RadioGroup>
         </DropdownMenu.Content>
-      </DropdownMenu.Portal>
+      </DropdownMenu.Portal>}
     </DropdownMenu.Root>
   );
   const navLabel = chinese ? "主要導覽" : "Main navigation";
@@ -109,7 +125,7 @@ export function SiteHeader() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="mobile-nav-overlay" />
-        <Dialog.Content className="mobile-nav-panel">
+        <Dialog.Content ref={drawer} className="mobile-nav-panel">
           <div className="mobile-nav-heading">
             <Dialog.Title>{chinese ? "網站導覽" : "Navigation"}</Dialog.Title>
             <Dialog.Close asChild><button type="button" className="mobile-menu-close" aria-label={chinese ? "關閉導覽選單" : "Close navigation menu"}><X aria-hidden="true" /></button></Dialog.Close>

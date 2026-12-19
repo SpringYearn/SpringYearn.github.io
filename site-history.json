@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Language and sort menus now expand evenly from the center."
+      "Fixed a sideways shift when tapping language and sort menus on mobile."
     ],
     "zh": [
-      "語言和排序選單改為從中央向左右對稱展開。"
+      "修正手機點按語言與排序選單時左右偏移的問題。"
     ]
   },
   "releases": [
+    {
+      "version": "V.153",
+      "date": "2026-12-20",
+      "en": ["Fixed a sideways shift when tapping language and sort menus on mobile."],
+      "zh": ["修正手機點按語言與排序選單時左右偏移的問題。"]
+    },
     {
       "version": "V.152",
       "date": "2026-12-20",

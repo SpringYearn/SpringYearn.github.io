@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v153.release",
+    "en": "Fixed a sideways shift when tapping language and sort menus on mobile.",
+    "zh": "修正手機點按語言與排序選單時左右偏移的問題。",
+    "ja": "スマートフォンで言語や並べ替えのメニューをタップした際に、表示位置が横にずれる問題を修正しました。",
+    "ko": "모바일에서 언어 및 정렬 메뉴를 누르면 메뉴가 좌우로 밀리던 문제를 수정했습니다.",
+    "ru": "На мобильных устройствах меню языка и сортировки больше не смещаются в сторону при нажатии.",
+    "vi": "Đã sửa lỗi menu ngôn ngữ và sắp xếp bị lệch sang một bên khi chạm trên điện thoại."
+  }
+]
