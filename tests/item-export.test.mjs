@@ -15,7 +15,7 @@ const meta = (html, key) => {
   return tag ? decode(tag.match(/content="([^"]*)"/)[1]) : null;
 };
 
-test("all 34 current individual pages export with their own canonical URL, title, description and cover", () => {
+test("all current individual pages export with their own canonical URL, title, description and cover", () => {
   for (const [kind, items] of [["work", projects], ["project-files", projectFiles]]) {
     for (const item of items) {
       const html = read(`${kind}/${item.id}/index.html`);
@@ -98,12 +98,34 @@ test("home lists five practices and the board starts without an introductory par
   assert.ok(intro && !intro.includes("<p>"));
 });
 
-test("the three chosen works remain selected after combining PAIKE into 27 archive projects", () => {
+test("the archive includes the VCT reel and retains the three selected works", () => {
   assert.deepEqual(featuredWorkIds, ["02", "01", "03"]);
-  assert.equal(projects.length, 27);
+  assert.equal(projects.length, 28);
   const archive = read("work/index.html");
   for (const id of featuredWorkIds) assert.ok(archive.includes(`href="/work/${id}/"`));
   for (const project of projects) assert.ok(archive.includes(`data-project-id="${project.id}"`));
+});
+
+test("VCT links to the credited official post and exports its own artwork and story", () => {
+  const project = projects.find(item => item.id === "29");
+  const html = read("work/29/index.html");
+  assert.equal(project.category, "editing");
+  assert.equal(project.href, "https://x.com/ValorantEsports/status/2102684410382287046");
+  assert.ok(read("index.html").includes(project.href));
+  assert.ok(html.includes('class="item-preview-link is-video-destination" href="' + project.href + '"'));
+  assert.ok(html.includes("Watch on X"));
+  assert.ok(html.includes('href="/work/#work-29"'));
+  assert.ok(html.includes("DaVinci Resolve Studio"));
+  assert.ok(meta(html, "og:description").includes("VALORANT Champions 2026"));
+  for (const src of [project.thumbnail, project.gallery[0].src]) {
+    assert.ok(html.includes(src));
+    assert.equal(readFileSync(new URL("../out" + src, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+  }
+  for (const locale of ["en", "zh", "ja", "ko", "ru", "vi"]) {
+    const [credit, scene] = workStories["29"].text[locale].paragraphs;
+    assert.ok(credit.includes("Riot Games") && credit.includes("Rosewood Creative"));
+    assert.ok(scene.includes("KAY/O"));
+  }
 });
 
 test("project-file pages preserve original downloads and distinguish supplied ZIP media from AEP", () => {
@@ -115,7 +137,7 @@ test("project-file pages preserve original downloads and distinguish supplied ZI
   }
 });
 test("the three work stories retain supplied results, software versions and linked credit",()=>{
-  assert.deepEqual(Object.keys(workStories).sort(),["01","02","03","04","14","28"]);
+  assert.deepEqual(Object.keys(workStories).sort(),["01","02","03","04","14","28","29"]);
   assert.deepEqual(workStories["02"].software,["DaVinci Resolve 19","Blender 4.5"]);
   assert.deepEqual(workStories["01"].software,["DaVinci Resolve 20","Blender 4.5"]);
   assert.deepEqual(workStories["03"].software,["DaVinci Resolve 19","Blender 4.4"]);

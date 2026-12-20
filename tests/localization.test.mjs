@@ -43,7 +43,7 @@ test('Traditional Chinese uses context-specific labels and formats older text',(
 });
 
 
-for (const version of ["v137", "v140", "v150", "v151", "v152", "v153"]) test(`${version} labels resolve in all six languages`, () => {
+for (const version of ["v137", "v140", "v150", "v151", "v152", "v153", "v154"]) test(`${version} labels resolve in all six languages`, () => {
   const rows = JSON.parse(readFileSync(new URL(`../app/locales/${version}.json`, import.meta.url), "utf8"));
   const {localizeText} = exports;
   for (const row of rows) {

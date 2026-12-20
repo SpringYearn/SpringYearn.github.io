@@ -15,6 +15,7 @@ export type Project = {
   thumbnail: string;
   mediaType?: "image" | "video";
   poster?: string;
+  playPosition?: "lower-left";
   fit?: "cover" | "contain";
   frame?: "landscape" | "portrait";
   gallery?: { src: string; title: Record<Language, string> }[];
@@ -331,6 +332,22 @@ export const projects: Project[] = [
     art: "video",
     href: "https://youtu.be/Gg55gN6nvU0?si=HV5rvbhuhXhA_Nqi",
     thumbnail: "https://i.ytimg.com/vi/Gg55gN6nvU0/maxresdefault.jpg",
+  },
+  {
+    id: "29",
+    title: "VCT 2026 / Lyric Frag Reel",
+    type: { en: "Editing / Esports", zh: "剪輯 / 電競" },
+    detail: { en: "VALORANT Esports / X", zh: "VALORANT Esports / X" },
+    category: "editing",
+    art: "video",
+    href: "https://x.com/ValorantEsports/status/2102684410382287046",
+    thumbnail: "/works/vct-2026.webp",
+    fit: "contain",
+    playPosition: "lower-left",
+    gallery: [{
+      src: "/works/vct-2026-type.webp",
+      title: { en: "Lyric typography on KAY/O’s visor", zh: "KAY/O 面罩上的歌詞排版" },
+    }],
   },
 ];
 

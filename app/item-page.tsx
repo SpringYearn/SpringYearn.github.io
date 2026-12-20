@@ -30,8 +30,10 @@ export function ItemPage(props: Props) {
   const source = props.kind === "work" ? props.project.href : "youtubeId" in props.project.preview ? `https://youtu.be/${props.project.preview.youtubeId}` : props.project.preview.video;
   const youtube = /^https:\/\/(?:www\.)?(?:youtu\.be|youtube\.com)\//i.test(source);
   const instagram = /^https:\/\/(?:www\.)?instagram\.com\//i.test(source);
-  const sourceVideo = youtube || (instagram && props.kind === "work" && props.project.art === "video");
+  const xVideo = props.kind === "work" && props.project.art === "video" && /^https:\/\/x\.com\/\w+\/status\/\d+/.test(source);
+  const sourceVideo = youtube || xVideo || (instagram && props.kind === "work" && props.project.art === "video");
   const sourceLabel = youtube ? (chinese ? "在 YouTube 播放" : "Watch on YouTube")
+    : xVideo ? (chinese ? "在 X 觀看" : "Watch on X")
     : instagram ? (sourceVideo ? (chinese ? "在 Instagram 播放" : "Watch on Instagram") : (chinese ? "在 Instagram 開啟" : "Open on Instagram"))
     : (chinese ? "開啟原圖" : "Open full image");
   const label = props.kind === "work" ? props.project.type[language] : `${props.project.software === "ae" ? "After Effects" : "DaVinci Resolve"} / ${chinese ? "免費專案檔" : "FREE PROJECT FILE"}`;
@@ -50,7 +52,7 @@ export function ItemPage(props: Props) {
     <section className="section-block item-content" aria-label={chinese ? "項目預覽與資訊" : "Item preview and information"} data-reveal>
       <div className="item-preview">{video ? <video ref={quietPreview} controls playsInline preload="none" poster={poster} src={video} /> : <a className={`item-preview-link${sourceVideo ? " is-video-destination" : ""}`} href={source} target="_blank" rel="noreferrer" aria-label={`${title} — ${sourceLabel}, ${chinese ? "在新分頁開啟" : "opens in a new tab"}`}>
         <span className="item-preview-visual"><img src={preview} alt={title} style={{ objectFit: props.kind === "work" ? props.project.fit ?? "cover" : "cover" }} />
-        {sourceVideo && <span className="item-preview-play" aria-hidden="true"><Play /></span>}</span>
+        {sourceVideo && <span className="item-preview-play" data-position={props.kind === "work" ? props.project.playPosition : undefined} aria-hidden="true"><Play /></span>}</span>
         <span className="item-preview-caption"><span>{!sourceVideo && <Expand aria-hidden="true" />}{sourceLabel}</span><ArrowUpRight aria-hidden="true" /></span>
       </a>}</div>
       <div className="item-information">

@@ -265,6 +265,12 @@ html:has(.lab-download-dialog[open]) {
 .item-page .item-information .item-story { border-top: 0; padding-top: 0; }
 .item-page-work .item-content { grid-template-columns: minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 4rem); }
 .item-page-work .item-information { width: min(100%, 64ch); margin-inline: auto; }
+/* Leave the title in the middle of the countdown frame unobstructed. */
+.item-preview-play[data-position="lower-left"] {
+  top: 75%;
+  left: max(17%, 50% - 40vh);
+  width: clamp(40px, 12%, 72px);
+}
 .lab-page .lab-records .lab-card {
   border: 0;
   padding: calc(clamp(1.2rem, 2.25vw, 1.8rem) + 1px) 0 .5rem;

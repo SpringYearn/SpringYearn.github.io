@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v154.release",
+    "en": "Added the VCT 2026 Lyric Frag Reel to the work archive.",
+    "zh": "作品集新增 VCT 2026 賽前倒數短片。",
+    "ja": "作品集に VCT 2026 のカウントダウン映像を追加しました。",
+    "ko": "포트폴리오에 VCT 2026 카운트다운 영상을 추가했습니다.",
+    "ru": "В портфолио добавлен ролик к старту VCT 2026.",
+    "vi": "Đã thêm video đếm ngược VCT 2026 vào danh mục tác phẩm."
+  },
+  {
+    "id": "v154.category",
+    "en": "Editing / Esports",
+    "zh": "剪輯 / 電競",
+    "ja": "映像編集 / eスポーツ",
+    "ko": "영상 편집 / e스포츠",
+    "ru": "Монтаж / Киберспорт",
+    "vi": "Dựng phim / Thể thao điện tử"
+  },
+  {
+    "id": "v154.watch",
+    "en": "Watch on X",
+    "zh": "在 X 觀看",
+    "ja": "X で見る",
+    "ko": "X에서 보기",
+    "ru": "Смотреть в X",
+    "vi": "Xem trên X"
+  },
+  {
+    "id": "v154.watch.newtab",
+    "en": "Watch on X, opens in a new tab",
+    "zh": "在 X 觀看, 在新分頁開啟",
+    "ja": "X で見る（新しいタブで開きます）",
+    "ko": "X에서 보기 (새 탭에서 열림)",
+    "ru": "Смотреть в X в новой вкладке",
+    "vi": "Xem trên X trong tab mới"
+  },
+  {
+    "id": "v154.visor",
+    "en": "Lyric typography on KAY/O’s visor",
+    "zh": "KAY/O 面罩上的歌詞排版",
+    "ja": "KAY/O のバイザーに映る歌詞のタイポグラフィ",
+    "ko": "KAY/O 바이저에 나타나는 가사 타이포그래피",
+    "ru": "Типографика на визоре KAY/O",
+    "vi": "Thiết kế chữ trên mặt nạ của KAY/O"
+  }
+]

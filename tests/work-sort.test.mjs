@@ -42,6 +42,8 @@ test("publication dates use the site's Taipei timezone, independently of file cr
   assert.equal(projectDates["03"].published, "2025-06-29");
   assert.equal(projectDates["04"].published, "2024-10-24");
   assert.equal(projectDates["28"].published, "2025-02-12");
+  assert.equal(projectDates["29"].published, "2026-09-23");
+  assert.equal(workDateFor(projectDates["29"], "updated").source, "published");
   for (const dates of Object.values(projectDates)) {
     for (const value of Object.values(dates)) assert.match(value, /^\d{4}(?:-\d{2}){0,2}$/);
   }

@@ -2,6 +2,43 @@ import type { Locale } from "../site-language";
 type Story = { paragraphs: string[]; credit?: { before: string; after: string } };
 export type WorkStoryData = { software: string[]; text: Record<Locale, Story>; summary?: Record<Locale, string>; externalLink?: { href: string; label: Record<Locale, string> } };
 export const workStories: Record<string, WorkStoryData> = {
+  "29": {
+    software: ["DaVinci Resolve Studio"],
+    summary: {
+      en: "The official 24-hour countdown to VALORANT Champions 2026, edited for Riot Games through Rosewood Creative.",
+      zh: "透過 Rosewood Creative 為 Riot Games 剪輯的 VALORANT Champions 2026 開賽倒數 24 小時短片。",
+      ja: "Rosewood Creative を通じて Riot Games 向けに編集した、VALORANT Champions 2026 開幕24時間前の公式映像。",
+      ko: "Rosewood Creative를 통해 Riot Games를 위해 편집한 VALORANT Champions 2026 개막 24시간 전 공식 영상.",
+      ru: "Официальный ролик к старту VALORANT Champions 2026. Монтаж для Riot Games в сотрудничестве с Rosewood Creative.",
+      vi: "Video đếm ngược 24 giờ trước thềm VALORANT Champions 2026, dựng cho Riot Games qua Rosewood Creative.",
+    },
+    text: {
+      en: { paragraphs: [
+        "VALORANT Esports posted this reel 24 hours before Champions 2026 kicked off. I worked on it as a Creator Editor for Riot Games through Rosewood Creative.",
+        "I cut between the plays and the players’ reactions on stage. When the chorus hits, the lyrics light up on KAY/O’s visor.",
+      ] },
+      zh: { paragraphs: [
+        "離 VALORANT Champions 2026 開賽還有 24 小時，VALORANT Esports 發布了這支倒數短片。這次我透過 Rosewood Creative，以 Creator Editor 的身分為 Riot Games 剪輯。",
+        "我把比賽裡的精彩擊殺和選手在台上的反應交錯剪在一起。到了副歌，歌詞就跟著節拍在 KAY/O 的面罩上亮起。",
+      ] },
+      ja: { paragraphs: [
+        "VALORANT Champions 2026 の開幕24時間前に、VALORANT Esports が公開したカウントダウン映像です。Rosewood Creative を通じて、Riot Games の Creator Editor として編集を担当しました。",
+        "試合のハイライトと、ステージで見せる選手たちの表情を交互につなぎました。サビに入ると、リズムに合わせて KAY/O のバイザーに歌詞が浮かび上がります。",
+      ] },
+      ko: { paragraphs: [
+        "VALORANT Champions 2026 개막을 24시간 앞두고 VALORANT Esports에서 공개한 영상입니다. Rosewood Creative를 통해 Riot Games의 Creator Editor로 참여해 편집을 맡았습니다.",
+        "경기 속 명장면과 무대 위 선수들의 반응을 교차 편집했습니다. 후렴에 들어서면 박자에 맞춰 KAY/O의 바이저에 가사가 하나씩 떠오릅니다.",
+      ] },
+      ru: { paragraphs: [
+        "За 24 часа до начала VALORANT Champions 2026 в аккаунте VALORANT Esports вышел этот ролик. Я смонтировал его для Riot Games в роли Creator Editor в сотрудничестве с Rosewood Creative.",
+        "Я чередовал яркие моменты матчей с реакциями игроков на сцене. А когда начинается припев, на визоре KAY/O в такт музыке загораются слова песни.",
+      ] },
+      vi: { paragraphs: [
+        "VALORANT Esports đăng video này đúng 24 giờ trước khi VALORANT Champions 2026 khởi tranh. Qua Rosewood Creative, mình đảm nhận vai trò Creator Editor cho Riot Games.",
+        "Mình dựng xen kẽ những pha xử lý nổi bật trong trận với phản ứng của tuyển thủ trên sân khấu. Khi điệp khúc vang lên, lời bài hát sáng lên theo nhịp trên mặt nạ của KAY/O.",
+      ] },
+    },
+  },
   "04": {
     summary: { en: "A school assignment and my first complete typography piece.", zh: "學校作業，也是我第一次完成一整部 Typography 作品。", ja: "学校の課題で、初めて最後まで作ったタイポグラフィ作品。", ko: "학교 과제로 처음부터 끝까지 완성한 첫 타이포그래피 작품이에요.", ru: "Школьное задание и моя первая полноценная типографическая работа.", vi: "Bài tập ở trường và tác phẩm typography hoàn chỉnh đầu tiên của mình." },
     software: ["DaVinci Resolve 18", "Blender 3.6"],

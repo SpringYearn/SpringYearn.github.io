@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Fixed a sideways shift when tapping language and sort menus on mobile."
+      "Added the VCT 2026 Lyric Frag Reel to the work archive."
     ],
     "zh": [
-      "修正手機點按語言與排序選單時左右偏移的問題。"
+      "作品集新增 VCT 2026 賽前倒數短片。"
     ]
   },
   "releases": [
+    {
+      "version": "V.154",
+      "date": "2026-12-20",
+      "en": ["Added the VCT 2026 Lyric Frag Reel to the work archive."],
+      "zh": ["作品集新增 VCT 2026 賽前倒數短片。"]
+    },
     {
       "version": "V.153",
       "date": "2026-12-20",

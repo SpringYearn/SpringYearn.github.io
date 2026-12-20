@@ -35,4 +35,5 @@ export const projectDates: Record<string, ProjectDates> = {
   "26": { recorded: "2026-06-23" },
   "27": { recorded: "2026-06-14" },
   "28": { published: "2025-02-12", created: "2025-02-12", updated: "2025-02-12" },
+  "29": { published: "2026-09-23" },
 };
