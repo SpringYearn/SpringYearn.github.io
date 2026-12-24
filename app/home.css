@@ -16,7 +16,7 @@
 .editorial-statement {
   display: grid;
   justify-items: start;
-  row-gap: .135em;
+  row-gap: .17em;
   margin: 0;
   font: 800 12.6cqi/.86 var(--display-type);
   letter-spacing: -.045em;
