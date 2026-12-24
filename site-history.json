@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added a little more space between SPRING and YEARN on the homepage."
+      "Updated the introduction to VCT 2026 / Lyric Frag Reel."
     ],
     "zh": [
-      "稍微拉開首頁大標題 SPRING 和 YEARN 的行距。"
+      "更新《VCT 2026 / Lyric Frag Reel》的作品簡介。"
     ]
   },
   "releases": [
+    {
+      "version": "V.156",
+      "date": "2026-12-24",
+      "en": ["Updated the introduction to VCT 2026 / Lyric Frag Reel."],
+      "zh": ["更新《VCT 2026 / Lyric Frag Reel》的作品簡介。"]
+    },
     {
       "version": "V.155",
       "date": "2026-12-24",

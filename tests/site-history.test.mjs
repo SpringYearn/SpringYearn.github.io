@@ -17,7 +17,7 @@ test("daily groups retain all release versions and bilingual notes without chang
     }
   }
   assert.deepEqual(days.slice(0, 29).map(day => day.version), [
-    "V.155",
+    "V.155 — V.156",
     "V.151 — V.154", "V.148 — V.150", "V.145 — V.147", "V.140 — V.144", "V.128 — V.139", "V.126 — V.127", "V.125", "V.120 — V.124", "V.102 — V.119", "V.101", "V.099 — V.100", "V.090 — V.098", "V.083 — V.089", "V.082", "V.077 — V.081", "V.076", "V.074 — V.075",
     "V.070 — V.073", "V.068 — V.069", "V.065 — V.067", "V.064",
     "V.062 — V.063", "V.061", "V.056 — V.060", "V.052 — V.055",

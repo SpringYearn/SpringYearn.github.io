@@ -122,10 +122,18 @@ test("VCT links to the credited official post and exports its own artwork and st
     assert.equal(readFileSync(new URL("../out" + src, import.meta.url)).toString("ascii", 8, 12), "WEBP");
   }
   for (const locale of ["en", "zh", "ja", "ko", "ru", "vi"]) {
-    const [credit, scene] = workStories["29"].text[locale].paragraphs;
-    assert.ok(credit.includes("Riot Games") && credit.includes("Rosewood Creative"));
-    assert.ok(scene.includes("KAY/O"));
+    const paragraphs = workStories["29"].text[locale].paragraphs;
+    assert.equal(paragraphs.length, 3);
+    assert.ok(paragraphs[0].includes("VALORANT") && paragraphs[0].includes("VCT"));
+    assert.ok(paragraphs.every(p => p.trim().length > 0));
   }
+  assert.deepEqual(workStories["29"].text.zh.paragraphs, [
+    "為VALORANT製作的VCT倒數預告片。",
+    "其實為了更偏向大眾審美，我稍為克制了一些個人的風格，整體更偏向一個正式的官方影片。",
+    "途中改了好幾版，最後終於做出還算滿意的效果了",
+  ]);
+  assert.ok(meta(html, "og:description").startsWith(workStories["29"].summary.en));
+  for (const paragraph of workStories["29"].text.en.paragraphs) assert.ok(decode(html).includes(paragraph));
 });
 
 test("project-file pages preserve original downloads and distinguish supplied ZIP media from AEP", () => {
