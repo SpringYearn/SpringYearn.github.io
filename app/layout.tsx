@@ -19,6 +19,28 @@ const siteOrigin =
 const googleFonts = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400..800&display=swap";
 const fontshare = "https://api.fontshare.com/v2/css?f%5B%5D=satoshi@300,400,500,700,900&display=swap";
 
+// Preload the providers in parallel, but never hold up parsing, hydration or
+// the reel while waiting for a third party. Keep normal CSS for no-script visits.
+const fontStyles = [googleFonts, fontshare];
+const loadFonts = `(() => {
+  for (const href of ${JSON.stringify(fontStyles)}) {
+    const sheet = document.createElement("link");
+    sheet.rel = "stylesheet";
+    sheet.href = href;
+    document.head.append(sheet);
+  }
+  try {
+    if (localStorage.getItem("springyearn:language") !== "zh") return;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "font";
+    link.type = "font/woff2";
+    link.crossOrigin = "anonymous";
+    link.href = "/fonts/noto-sans-tc.woff2";
+    document.head.append(link);
+  } catch {}
+})();`;
+
 const shareTitle = "SpringYearn — Visual Artist & Editor";
 const shareDescription = "Editing, motion design, drawing, graphic design and 3D, made in Taiwan.";
 const shareCover = {
@@ -64,12 +86,14 @@ export default function RootLayout({
     <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preload" as="font" type="font/woff2" href="/fonts/syne.woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/display-g.woff2" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={googleFonts} />
-        <link rel="stylesheet" href={fontshare} />
+        {fontStyles.map(href => <link key={href} rel="preload" as="style" href={href} />)}
+        <script dangerouslySetInnerHTML={{ __html: loadFonts }} />
+        <noscript>{fontStyles.map(href => <link key={href} rel="stylesheet" href={href} />)}</noscript>
       </head>
       <body>
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}

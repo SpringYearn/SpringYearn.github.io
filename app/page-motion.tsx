@@ -221,7 +221,11 @@ export function sectionReady(section: string | null) {
   }
 }
 
-export default function Link({ onNavigate, onPointerEnter, onFocus, ...props }: ComponentPropsWithoutRef<typeof NextLink>) {
+type MotionLinkProps = ComponentPropsWithoutRef<typeof NextLink> & {
+  scrollOnArrival?: boolean;
+};
+
+export default function Link({ onNavigate, onPointerEnter, onFocus, scrollOnArrival, ...props }: MotionLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const router = useRouter();
   // Only warm up the header destination or list item the visitor is approaching.
@@ -231,7 +235,9 @@ export default function Link({ onNavigate, onPointerEnter, onFocus, ...props }: 
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
     router.prefetch(anchor.pathname + anchor.search);
   };
-  return <NextLink {...props} ref={ref}
+  // On the reel handoff, arrive() already resets the unanchored destination
+  // before measuring it. Avoid another synchronous scroll/layout during commit.
+  return <NextLink {...props} scroll={scrollOnArrival ? false : props.scroll} ref={ref}
     onPointerEnter={event => {
       onPointerEnter?.(event);
       if (props.prefetch !== false || event.pointerType !== "mouse") return;

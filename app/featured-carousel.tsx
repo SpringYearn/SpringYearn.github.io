@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Localized } from "./localized";
 import { projects, projectTitle } from "./portfolio-data";
 import { useSiteLanguage } from "./site-language";
+import { useNearMedia } from "./use-near-media";
 import { REDUCED_MOTION_QUERY } from "./swarm/availability";
 import { featuredSummaries, featuredWorkIds } from "./work/featured-data";
 
@@ -15,6 +16,7 @@ const interval = 2000;
 export function FeaturedCarousel() {
   const { language, locale } = useSiteLanguage();
   const stage = useRef<HTMLDivElement>(null);
+  const near = useNearMedia(stage);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const ignoreClick = useRef(false);
   const transferFocus = useRef(false);
@@ -128,7 +130,12 @@ export function FeaturedCarousel() {
             <Link className="editorial-feature-link" href={`/work/${project.id}/`}
               inert={position !== index} aria-labelledby={`edit-title-${project.id} edit-action-${project.id}`}>
               <div className="feature-art" style={{ gridColumn: position + 1 }}>
-                <img src={project.thumbnail} alt="" width="1280" height="720" loading="lazy" draggable={false} />
+                {near || position === 0 || position === index ? (
+                  <img src={project.thumbnail} alt="" width="1280" height="720" loading="lazy"
+                    fetchPriority={position === 0 ? "auto" : "low"} decoding="async" draggable={false} />
+                ) : (
+                  <noscript><img src={project.thumbnail} alt="" width="1280" height="720" loading="lazy" /></noscript>
+                )}
               </div>
               <div className="editorial-feature-copy">
                 <div className="feature-heading">

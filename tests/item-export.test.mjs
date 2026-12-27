@@ -106,6 +106,32 @@ test("the archive includes the VCT reel and retains the three selected works", (
   for (const project of projects) assert.ok(archive.includes(`data-project-id="${project.id}"`));
 });
 
+test("external font styles do not block parsing and still work without JavaScript", () => {
+  const head = read("index.html").split("</head>")[0];
+  const fallback = head.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+  assert.ok(fallback);
+  const normal = head.replace(fallback, "");
+  for (const provider of ["fonts.googleapis.com", "api.fontshare.com"]) {
+    const link = html => [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag)
+      .filter(tag => tag.includes("https://" + provider + "/"));
+    assert.ok(link(normal).some(tag => tag.includes('rel="preload"') && tag.includes('as="style"')));
+    assert.ok(!link(normal).some(tag => tag.includes('rel="stylesheet"')));
+    assert.ok(link(fallback).some(tag => tag.includes('rel="stylesheet"')));
+  }
+});
+
+test("offscreen archive artwork retains original stills and video posters without scripts", () => {
+  const cards = read("work/index.html").match(/<article\b[^>]*class="archive-entry"[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(cards.length, projects.length);
+  for (const project of projects) {
+    const card = cards.find(item => item.includes(`data-project-id="${project.id}"`));
+    assert.ok(card?.includes(`href="/work/${project.id}/"`));
+    const fallback = card.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+    assert.ok(fallback?.includes(`src="${project.poster ?? project.thumbnail}"`));
+    assert.doesNotMatch(card.replace(fallback, ""), /<(img|video)\b/);
+  }
+});
+
 test("VCT links to the credited official post and exports its own artwork and story", () => {
   const project = projects.find(item => item.id === "29");
   const html = read("work/29/index.html");

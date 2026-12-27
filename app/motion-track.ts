@@ -60,6 +60,9 @@ function softEdge() {
 }
 
 export class MotionTrack {
+  // Read the palette before glide() starts writing transforms and mounting
+  // the full-resolution still. Reading it in reveal() would flush those writes.
+  private readonly edge = softEdge();
   private effects: Animation[] = [];
   private surfaces: HTMLElement[] = [];
   private origins = new Map<HTMLElement, string>();
@@ -93,8 +96,7 @@ export class MotionTrack {
   reveal(delay = 0, top = 0) {
     const veil = document.createElement("div");
     veil.className = "route-veil";
-    const edge = softEdge();
-    if (edge) veil.append(edge);
+    if (this.edge) veil.append(this.edge);
     if (top > 0) veil.style.top = top + "px";
     this.mount(veil);
     this.play(veil, "soft-edge", [

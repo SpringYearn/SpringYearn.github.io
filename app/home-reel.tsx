@@ -3,6 +3,24 @@
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION_QUERY } from "./swarm/availability";
 
+// A cold visit needn't wait for React and the language catalogue before the
+// browser can seek to the first shot. Only inspect the first layout. The hook
+// below owns scrolling, preference changes and client-side navigation.
+const startVisibleReel = `(() => {
+  const video = document.currentScript?.previousElementSibling;
+  if (!(video instanceof HTMLVideoElement) || !('IntersectionObserver' in window)) return;
+  const initial = new IntersectionObserver(([entry]) => {
+    initial.disconnect();
+    if (!entry.isIntersecting || !video.isConnected || video.hasAttribute('src') ||
+        document.hidden || navigator.connection?.saveData ||
+        matchMedia('${REDUCED_MOTION_QUERY}').matches) return;
+    video.muted = true;
+    video.src = video.dataset.reel;
+    video.play().catch(() => {});
+  });
+  initial.observe(video);
+})();`;
+
 export function useVisibleVideo(source: string | undefined, threshold = .08) {
   const video = useRef<HTMLVideoElement>(null);
 
@@ -18,6 +36,7 @@ export function useVisibleVideo(source: string | undefined, threshold = .08) {
         if (element.getAttribute("src") !== source) element.src = source;
         element.muted = true;
         if (element.paused) void element.play().catch(() => {});
+        else if (element.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) playing();
       } else {
         element.pause();
         delete element.dataset.playing;
@@ -46,13 +65,15 @@ export function useVisibleVideo(source: string | undefined, threshold = .08) {
 }
 
 export function HomeReel() {
-  const video = useVisibleVideo("/works/home-reel.mp4?v=098#t=6.45", 0);
+  const source = "/works/home-reel.mp4?v=098#t=6.45";
+  const video = useVisibleVideo(source, 0);
   const poster = "/works/home-reel-poster.webp?v=134";
 
   return <>
-    <img src={poster} alt="" width="1600" height="900" />
+    <img src={poster} alt="" width="1600" height="900" fetchPriority="high" />
     <span className="reel-scan">
-      <video ref={video} poster={poster} autoPlay muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} />
+      <video ref={video} data-reel={source} suppressHydrationWarning poster={poster} autoPlay muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} />
+      <script dangerouslySetInnerHTML={{ __html: startVisibleReel }} />
     </span>
   </>;
 }

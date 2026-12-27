@@ -326,7 +326,7 @@ export default function Home() {
 
       <section id="work" className="editorial-band editorial-works" aria-labelledby="work-title" tabIndex={-1}>
         <div className="editorial-showreel" data-reveal>
-          <Link href="/work/" className="editorial-work-card" aria-labelledby="work-title">
+          <Link href="/work/" scrollOnArrival className="editorial-work-card" aria-labelledby="work-title">
             <div className="editorial-work-film" aria-hidden="true"><HomeReel /></div>
             <div className="editorial-work-footer">
               <h2 id="work-title"><span data-reveal-text>{t.exploreWorks}</span></h2>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useNearMedia } from "../use-near-media";
 import { ScrollProgress } from "../scroll-progress";
 import Link, { useListingOption } from "../page-motion";
 import { ArrowDown, ArrowUp, ArrowUpRight, ArrowRight, Play } from "lucide-react";
@@ -61,21 +62,23 @@ const archiveRatios: Record<string, string> = {
   "25": "1447 / 2048", "26": "2048 / 1448", "27": "2 / 3",
 };
 
-function ArchiveMedia({ project }: { project: Project }) {
+function ArchiveMedia({ project, ready }: { project: Project; ready: boolean }) {
   const isVideo = project.mediaType === "video";
   const deferred = isVideo && project.poster !== undefined;
-  const video = useVisibleVideo(deferred ? project.thumbnail : undefined);
+  const video = useVisibleVideo(ready && deferred ? project.thumbnail : undefined);
   return (
     <span className="archive-entry-art" aria-hidden="true" data-fit={project.fit ?? "cover"}
       style={{ aspectRatio: archiveRatios[project.id] }}>
-      {isVideo ? (
+      {!ready ? (
+        <noscript><img src={project.poster ?? project.thumbnail} alt="" loading="lazy" /></noscript>
+      ) : isVideo ? (
         <>
           <video ref={video} src={deferred ? undefined : project.thumbnail} poster={project.poster}
             preload={deferred ? "none" : "metadata"} autoPlay={!deferred} muted loop playsInline disablePictureInPicture />
           <span className="archive-entry-play"><Play /></span>
         </>
       ) : (
-        <img src={project.thumbnail} alt="" loading="lazy" draggable={false} />
+        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" draggable={false} />
       )}
     </span>
   );
@@ -93,6 +96,7 @@ export default function WorkArchive() {
   );
 
   const { grid, change } = useListingMotion(filteredProjects);
+  const mediaReady = useNearMedia(grid);
   const order = change(sortDirection, setSortDirection);
   const selectCategory = change(filter, setFilter);
 
@@ -139,7 +143,7 @@ export default function WorkArchive() {
               <article className="archive-entry" id={`work-${project.id}`} key={project.id} data-reveal
                 data-project-id={project.id} data-category={project.category} data-frame={project.frame ?? "landscape"}>
                 <Link className="work-detail-link" prefetch={false} href={`/work/${project.id}/`} aria-label={`${title} — ${t.view}`}>
-                  <ArchiveMedia project={project} />
+                  <ArchiveMedia project={project} ready={mediaReady} />
                   <div className="archive-entry-caption">
                     <div>
                       <div className="archive-entry-meta">

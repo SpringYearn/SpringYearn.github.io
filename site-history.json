@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Updated nine LAB tools and their downloads."
+      "Improved video startup, image loading and page transitions."
     ],
     "zh": [
-      "更新 9 款 LAB 工具的開發紀錄與下載檔。"
+      "加快首頁影片起播，改善圖片載入與換頁流暢度。"
     ]
   },
   "releases": [
+    {
+      "version": "V.158",
+      "date": "2026-12-28",
+      "en": ["Improved video startup, image loading and page transitions."],
+      "zh": ["加快首頁影片起播，改善圖片載入與換頁流暢度。"]
+    },
     {
       "version": "V.157",
       "date": "2026-12-28",

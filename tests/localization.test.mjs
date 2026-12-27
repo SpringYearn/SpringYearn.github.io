@@ -1,8 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
+import { compileLocales } from '../scripts/compile-locales.cjs';
+compileLocales();
 const require=createRequire(import.meta.url),ts=require('typescript');
 const locales=['en','zh','ja','ko','ru','vi'];
 const dictionaries=Object.fromEntries(locales.map(locale=>[locale,JSON.parse(readFileSync(new URL(`../app/locales/${locale}.json`,import.meta.url),'utf8'))]));
@@ -17,6 +19,17 @@ await Promise.all(locales.map(locale => {
 test('only supplementary language files load asynchronously, once per locale', () => {
   assert.deepEqual(requested, ['ja', 'ko', 'ru', 'vi']);
   for (const locale of locales) assert.equal(exports.prepareLanguage(locale), undefined);
+});
+test('the compact index and deferred catalogues preserve every correction in release order', () => {
+  const dir = new URL('../app/locales/', import.meta.url);
+  const read = file => JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+  const rows = readdirSync(dir).filter(file => /^v\d+\.json$/.test(file))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).flatMap(read);
+  assert.deepEqual(read('compiled/updates.json'), rows.map(row => [row.id, row.en, row.zh]));
+  for (const locale of ['ja', 'ko', 'ru', 'vi']) {
+    const corrections = Object.fromEntries(rows.map(row => [row.id, row[locale]]));
+    assert.deepEqual(read('compiled/' + locale + '.json'), { ...dictionaries[locale], ...corrections });
+  }
 });
 test('all six locales have complete, nonempty catalogues and matching placeholders',()=>{
  const keys=Object.keys(dictionaries.en).sort();
@@ -43,7 +56,7 @@ test('Traditional Chinese uses context-specific labels and formats older text',(
 });
 
 
-for (const version of ["v137", "v140", "v150", "v151", "v152", "v153", "v154", "v155", "v156", "v157"]) test(`${version} labels resolve in all six languages`, () => {
+for (const version of ["v137", "v140", "v150", "v151", "v152", "v153", "v154", "v155", "v156", "v157", "v158"]) test(`${version} labels resolve in all six languages`, () => {
   const rows = JSON.parse(readFileSync(new URL(`../app/locales/${version}.json`, import.meta.url), "utf8"));
   const {localizeText} = exports;
   for (const row of rows) {

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v158.release",
+    "en": "Improved video startup, image loading and page transitions.",
+    "zh": "加快首頁影片起播，改善圖片載入與換頁流暢度。",
+    "ja": "トップページの動画の再生開始を早め、画像の読み込みとページ遷移を改善しました。",
+    "ko": "홈 영상이 더 빨리 재생되도록 하고 이미지 로딩과 페이지 전환을 개선했습니다.",
+    "ru": "Ускорили запуск видео на главной странице, улучшили загрузку изображений и переходы между страницами.",
+    "vi": "Video trên trang chủ bắt đầu phát nhanh hơn, hình ảnh tải và các trang chuyển tiếp mượt mà hơn."
+  }
+]
