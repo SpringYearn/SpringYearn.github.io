@@ -1,0 +1,146 @@
+[
+  {
+    "id": "v157.release",
+    "en": "Updated nine LAB tools and their downloads.",
+    "zh": "更新 9 款 LAB 工具的開發紀錄與下載檔。",
+    "ja": "LAB のツール 9 本の開発履歴とダウンロードファイルを更新しました。",
+    "ko": "LAB 도구 9종의 개발 기록과 다운로드 파일을 업데이트했습니다.",
+    "ru": "У 9 инструментов LAB обновлены заметки о разработке и файлы для скачивания.",
+    "vi": "Đã cập nhật nhật ký phát triển và tệp tải xuống cho 9 công cụ LAB."
+  },
+  {
+    "id": "v157.01.body",
+    "en": "Set up gravity and collisions in Fusion, preview the motion, then bake it to keyframes. The tool flags stale previews before you bake again.",
+    "zh": "在 Fusion 設定重力與碰撞，預覽動作後再烘焙成關鍵影格。重新烘焙前，工具會提醒你預覽是否已過期。",
+    "ja": "Fusion で重力と衝突を設定し、動きをプレビューしてからキーフレームにベイクできます。プレビューが最新の状態でない場合は、再ベイクの前にお知らせします。",
+    "ko": "Fusion에서 중력과 충돌을 설정하고 움직임을 미리 본 뒤 키프레임으로 베이크할 수 있습니다. 미리 보기가 최신 상태가 아니면 다시 베이크하기 전에 알려 줍니다.",
+    "ru": "Настройте гравитацию и столкновения в Fusion, просмотрите движение и запеките его в ключевые кадры. Перед повторным запеканием инструмент предупредит, если предпросмотр устарел.",
+    "vi": "Thiết lập trọng lực và va chạm trong Fusion, xem trước chuyển động rồi ghi thành các khung hình chính. Trước khi ghi lại, công cụ sẽ cảnh báo nếu bản xem trước đã cũ."
+  },
+  {
+    "id": "v157.01.note",
+    "en": "In a local test with 200 objects over 240 frames, median simulation time fell from 14.53 to 6.14 seconds. Resolve testing is still pending.",
+    "zh": "在 200 個物件、240 格的本機測試中，模擬時間中位數從 14.53 秒降至 6.14 秒。仍待 Resolve 實機驗證。",
+    "ja": "オブジェクト 200 個、240 フレームのローカルテストで、シミュレーション時間の中央値が 14.53 秒から 6.14 秒に短縮されました。Resolve での動作は未検証です。",
+    "ko": "오브젝트 200개와 240프레임으로 진행한 로컬 테스트에서 시뮬레이션 시간의 중앙값이 14.53초에서 6.14초로 줄었습니다. Resolve에서의 동작은 아직 검증하지 않았습니다.",
+    "ru": "В локальном тесте с 200 объектами на 240 кадрах медианное время симуляции сократилось с 14.53 до 6.14 секунды. Проверка в Resolve ещё предстоит.",
+    "vi": "Trong thử nghiệm cục bộ với 200 đối tượng trên 240 khung hình, thời gian mô phỏng trung vị giảm từ 14.53 xuống 6.14 giây. Tính năng này vẫn cần được kiểm thử trong Resolve."
+  },
+  {
+    "id": "v157.09.body",
+    "en": "Animate Text+ one stroke at a time in the original font. Set the start time and duration independently in frames or seconds. The tool includes stroke data for 9,574 Chinese characters.",
+    "zh": "保留 Text+ 原字型，讓文字一筆一畫寫出來。開始時間和書寫時長可分別用影格或秒數設定，內附 9,574 個中文字的筆順。",
+    "ja": "Text+ のフォントを変えずに、文字を一画ずつ書くアニメーションを作成できます。書き始めるタイミングと書き終えるまでの時間は、それぞれフレーム数または秒数で指定できます。漢字 9,574 字の筆順データを収録しています。",
+    "ko": "Text+의 원래 글꼴을 유지한 채 글자를 한 획씩 써 나가는 애니메이션을 만들 수 있습니다. 시작 시점과 쓰는 데 걸리는 시간은 각각 프레임 또는 초 단위로 설정할 수 있습니다. 한자 9,574자의 필순 데이터가 포함되어 있습니다.",
+    "ru": "Анимируйте текст в Text+ штрих за штрихом, сохраняя исходный шрифт. Для начала и длительности анимации можно отдельно выбрать кадры или секунды. В комплекте есть данные о порядке черт для 9 574 китайских иероглифов.",
+    "vi": "Tạo hiệu ứng viết từng nét trong Text+ mà vẫn giữ nguyên phông chữ. Bạn có thể chọn khung hình hoặc giây riêng cho thời điểm bắt đầu và thời lượng viết. Công cụ kèm dữ liệu thứ tự nét của 9.574 chữ Hán."
+  },
+  {
+    "id": "v157.09.note",
+    "en": "Improved fine lines and crossing strokes. The installer backs up the previous version and keeps custom strokes and presets.",
+    "zh": "改善細線和筆畫交叉處的顯示。安裝時會備份舊版，並保留自訂筆順和預設。",
+    "ja": "細い線や、線が交差する部分の表示を改善しました。インストール時に旧バージョンをバックアップし、独自に設定した筆順とプリセットを引き継ぎます。",
+    "ko": "가는 선과 획이 교차하는 부분의 표시 방식을 개선했습니다. 설치 시 이전 버전을 백업하고 사용자 지정 필순과 프리셋을 유지합니다.",
+    "ru": "Улучшено отображение тонких линий и пересечений штрихов. Установщик создаёт резервную копию предыдущей версии и сохраняет пользовательские настройки порядка черт и пресеты.",
+    "vi": "Đã cải thiện cách hiển thị nét mảnh và các điểm giao nét. Trình cài đặt sao lưu phiên bản cũ và giữ lại thứ tự nét cùng các thiết lập sẵn mà bạn đã tùy chỉnh."
+  },
+  {
+    "id": "v157.10.body",
+    "en": "Place clouds and fog in a tracked shot and watch the result in the Fusion Viewer as you adjust it. Choose Done to apply the changes to the node or Cancel to discard them.",
+    "zh": "在追蹤過的鏡頭裡放入雲霧，邊調整邊看 Fusion 檢視器裡的合成結果。按「完成」才會寫入節點，按「取消」即可放棄這次調整。",
+    "ja": "トラッキング済みのショットに雲や霧を配置し、Fusion ビューアで合成結果を見ながら調整できます。「完了」で変更をノードに反映し、「キャンセル」で今回の変更を破棄します。",
+    "ko": "트래킹한 장면에 구름과 안개를 배치하고 Fusion 뷰어에서 합성 결과를 보며 조정할 수 있습니다. ‘완료’를 누르면 변경 사항이 노드에 적용되고 ‘취소’를 누르면 조정 전 상태로 돌아갑니다.",
+    "ru": "Добавьте облака и туман в кадр после трекинга и следите за результатом в Fusion Viewer по мере настройки. Нажмите «Готово», чтобы применить изменения к узлу, или «Отмена», чтобы их отбросить.",
+    "vi": "Thêm mây và sương mù vào cảnh đã theo dõi chuyển động, rồi xem kết quả trong Fusion Viewer khi điều chỉnh. Chọn “Hoàn tất” để áp dụng thay đổi cho nút hoặc “Hủy” để bỏ thay đổi."
+  },
+  {
+    "id": "v157.10.note",
+    "en": "Live previews now update as you drag a slider. Collapse the preset library to make more room for the shot.",
+    "zh": "拖動滑桿時可即時預覽合成結果。收合預設庫，就能騰出更多空間看畫面。",
+    "ja": "スライダーをドラッグすると、合成結果がリアルタイムでプレビューに反映されます。プリセットライブラリを折りたたむと、映像をより広いスペースで確認できます。",
+    "ko": "슬라이더를 드래그하면 합성 결과가 실시간으로 미리 보기에 반영됩니다. 프리셋 라이브러리를 접으면 장면을 더 넓게 볼 수 있습니다.",
+    "ru": "Теперь результат виден сразу при перемещении ползунка. Сверните библиотеку пресетов, чтобы освободить больше места для просмотра кадра.",
+    "vi": "Bản xem trước giờ đây cập nhật theo thời gian thực khi bạn kéo thanh trượt. Thu gọn thư viện thiết lập sẵn để có thêm không gian xem cảnh."
+  },
+  {
+    "id": "v157.11.note",
+    "en": "The GPU reuses data while the curve stays put. Quick drags update once per redraw, and you can undo the entire drag in one step.",
+    "zh": "曲線不變時，GPU 會沿用已算好的資料。快速拖曳時會合併更新，復原一次就能回到拖曳前的位置。",
+    "ja": "カーブが変わらない間は、GPU が計算済みのデータを再利用します。すばやくドラッグしたときは、画面の再描画に合わせて一度ずつ更新します。一度の取り消し操作でドラッグ前の位置に戻せます。",
+    "ko": "곡선이 바뀌지 않는 동안 GPU는 이미 계산한 데이터를 재사용합니다. 빠르게 드래그해도 화면을 다시 그릴 때마다 한 번만 업데이트되며, 실행 취소 한 번으로 드래그 전 위치로 돌아갈 수 있습니다.",
+    "ru": "Пока кривая не меняется, GPU повторно использует рассчитанные данные. При быстром перетаскивании позиция обновляется один раз за перерисовку. Всё перемещение можно отменить одним действием.",
+    "vi": "Khi đường cong không đổi, GPU dùng lại dữ liệu đã tính. Khi bạn kéo nhanh, vị trí chỉ cập nhật một lần mỗi lượt vẽ lại. Bạn có thể hoàn tác cả thao tác kéo trong một bước."
+  },
+  {
+    "id": "v157.13.body",
+    "en": "Render with SY in Blender 4.5 on Windows. Install the ZIP directly from disk, then select SY Render. On RTX cards, the viewport tries Vulkan first and falls back to OpenGL if needed.",
+    "zh": "在 Windows 版 Blender 4.5 從磁碟安裝 ZIP，再選擇 SY Render 渲染引擎。使用 RTX 顯示卡時，視窗預覽會優先使用 Vulkan，必要時切回 OpenGL。",
+    "ja": "Windows 版 Blender 4.5 で ZIP を解凍せずにディスクからインストールし、レンダーエンジンに SY Render を選択します。RTX 搭載環境では、ビューポートのプレビューに Vulkan を優先して使用し、必要に応じて OpenGL に切り替えます。",
+    "ko": "Windows용 Blender 4.5에서 디스크에 저장한 ZIP 파일을 압축 해제 없이 설치한 뒤 렌더 엔진으로 SY Render를 선택합니다. RTX 그래픽 카드에서는 뷰포트 미리 보기에 Vulkan을 우선 사용하고 필요에 따라 OpenGL로 전환합니다.",
+    "ru": "В Blender 4.5 для Windows установите дополнение из ZIP-архива на диске и выберите движок SY Render. На видеокартах RTX окно просмотра сначала пробует Vulkan и при необходимости переключается на OpenGL.",
+    "vi": "Trong Blender 4.5 trên Windows, cài tiện ích trực tiếp từ tệp ZIP trên ổ đĩa rồi chọn bộ kết xuất SY Render. Với card đồ họa RTX, khung nhìn ưu tiên Vulkan và chuyển sang OpenGL khi cần."
+  },
+  {
+    "id": "v157.13.note",
+    "en": "Large meshes and dense fog use less duplicate data in the viewport. F12 renders keep your original output settings.",
+    "zh": "預覽大型網格和濃霧時，減少重複儲存的資料。按 F12 渲染仍沿用原本的輸出設定。",
+    "ja": "大規模なメッシュや濃い霧をビューポートでプレビューする際に、重複して保持するデータを減らしました。F12 でレンダリングするときは元の出力設定が適用されます。",
+    "ko": "뷰포트에서 대규모 메시와 짙은 안개를 미리 볼 때 중복 저장되는 데이터를 줄였습니다. F12로 렌더링할 때는 기존 출력 설정이 그대로 적용됩니다.",
+    "ru": "При просмотре крупных сеток и густого тумана дублируется меньше данных. Рендер по F12 сохраняет исходные настройки вывода.",
+    "vi": "Khung nhìn lưu ít dữ liệu trùng lặp hơn khi hiển thị lưới lớn và sương mù dày. Khi bạn nhấn F12 để kết xuất, các thiết lập đầu ra ban đầu vẫn được giữ nguyên."
+  },
+  {
+    "id": "v157.14.body",
+    "en": "Layer rain, snow, petals and wind in Blender. Pack the scene and its external caches to render on another machine without installing AtmosForge there.",
+    "zh": "在 Blender 疊加雨雪、花瓣與風帶。將場景連同外部快取一起打包，就能交給沒裝 AtmosForge 的電腦渲染。",
+    "ja": "Blender で雨や雪、花びら、風の流れをレイヤーとして重ねられます。シーンと外部キャッシュをまとめてパッケージ化すると、AtmosForge をインストールしていない別のパソコンでもレンダリングできます。",
+    "ko": "Blender에서 비, 눈, 꽃잎, 바람의 흐름을 레이어로 겹쳐 표현할 수 있습니다. 장면과 외부 캐시를 함께 패키징하면 AtmosForge가 설치되지 않은 다른 컴퓨터에서도 렌더링할 수 있습니다.",
+    "ru": "Сочетайте слои дождя, снега, лепестков и потоков ветра в Blender. Упакуйте сцену вместе с внешними кешами, чтобы отрендерить её на другом компьютере без установки AtmosForge.",
+    "vi": "Kết hợp các lớp mưa, tuyết, cánh hoa và luồng gió trong Blender. Đóng gói cảnh cùng các tệp bộ nhớ đệm bên ngoài để kết xuất trên máy khác mà không cần cài AtmosForge trên máy đó."
+  },
+  {
+    "id": "v157.14.note",
+    "en": "Faster frame changes and material updates in layered scenes. You can upgrade individual layers in older scenes.",
+    "zh": "加快多圖層場景的換幀與材質同步。舊場景可以逐層升級。",
+    "ja": "複数のレイヤーを使ったシーンで、フレームの切り替えとマテリアルの同期が速くなりました。以前のバージョンで作成したシーンは、レイヤーごとにアップグレードできます。",
+    "ko": "여러 레이어를 사용한 장면에서 프레임 전환과 머티리얼 동기화가 빨라졌습니다. 이전 버전에서 만든 장면은 레이어별로 업그레이드할 수 있습니다.",
+    "ru": "В многослойных сценах смена кадров и синхронизация материалов теперь проходят быстрее. В старых сценах можно обновлять слои по отдельности.",
+    "vi": "Cảnh nhiều lớp giờ chuyển khung hình và đồng bộ vật liệu nhanh hơn. Bạn có thể nâng cấp từng lớp riêng trong các cảnh cũ."
+  },
+  {
+    "id": "v157.15.body",
+    "en": "Choose a player and a time range in a VALORANT replay, then reframe the shot in Blender 4.5. The ZIP includes the Windows installer and matching add-on. Installation needs an internet connection.",
+    "zh": "從 VALORANT 回放選出玩家和片段，再到 Blender 4.5 重新安排鏡位。ZIP 內含 Windows 安裝程式與同版外掛，安裝時需要連網。",
+    "ja": "VALORANT のリプレイからプレイヤーと時間範囲を選び、Blender 4.5 でカメラの構図を調整できます。ZIP には Windows 用インストーラーと同じバージョンのアドオンが含まれています。インストールにはインターネット接続が必要です。",
+    "ko": "VALORANT 리플레이에서 플레이어와 시간 구간을 선택한 뒤 Blender 4.5에서 카메라 구도를 다시 잡을 수 있습니다. ZIP 파일에는 Windows용 설치 프로그램과 같은 버전의 애드온이 포함되어 있습니다. 설치하려면 인터넷 연결이 필요합니다.",
+    "ru": "Выберите игрока и отрезок времени в повторе VALORANT, затем измените ракурс в Blender 4.5. ZIP-архив содержит установщик для Windows и дополнение той же версии. Для установки нужен интернет.",
+    "vi": "Chọn người chơi và khoảng thời gian trong bản phát lại VALORANT, rồi chỉnh lại góc máy trong Blender 4.5. Tệp ZIP chứa trình cài đặt cho Windows và tiện ích cùng phiên bản. Bạn cần kết nối internet khi cài đặt."
+  },
+  {
+    "id": "v157.15.note",
+    "en": "White maps now show shallow water and reflections. Adjust waves and ripples separately in Blender. Re-export older scenes to use these controls.",
+    "zh": "純白地圖加入淺水與倒影，可在 Blender 分別調整風浪和漣漪。舊場景需重新匯出才能使用。",
+    "ja": "白一色のマップに浅瀬と水面の映り込みを追加しました。Blender で風による波と細かな波紋を個別に調整できます。以前のシーンでこの機能を使うには、再度エクスポートしてください。",
+    "ko": "흰색 맵에 얕은 물과 수면 반사를 추가했습니다. Blender에서 바람에 일렁이는 물결과 잔물결을 따로 조정할 수 있습니다. 이전 장면에서 이 기능을 사용하려면 다시 내보내세요.",
+    "ru": "На белых картах появились мелководье и отражения. В Blender можно отдельно настроить ветровые волны и рябь. Чтобы эти настройки стали доступны в старых сценах, экспортируйте их заново.",
+    "vi": "Bản đồ trắng giờ hiển thị vùng nước nông và hình phản chiếu. Trong Blender, bạn có thể chỉnh riêng sóng do gió và gợn nước. Hãy xuất lại các cảnh cũ để dùng những tùy chọn này."
+  },
+  {
+    "id": "v157.16.note",
+    "en": "Manage supported shared OFX plug-ins and their Fusion panels together. Close Resolve and Fusion before using administrator mode to update shared files.",
+    "zh": "支援的共用 OFX 外掛可連同 Fusion 面板一起管理。請先關閉 Resolve 和 Fusion，再用管理員模式更新共用檔案。",
+    "ja": "対応する共有 OFX プラグインと付属の Fusion パネルをまとめて管理できます。共有ファイルを更新する際は、先に Resolve と Fusion を終了してから管理者モードで操作してください。",
+    "ko": "지원되는 공유 OFX 플러그인과 해당 Fusion 패널을 함께 관리할 수 있습니다. 공유 파일을 업데이트하려면 먼저 Resolve와 Fusion을 종료한 다음 관리자 모드를 사용하세요.",
+    "ru": "Управляйте поддерживаемыми общесистемными плагинами OFX вместе с их панелями Fusion. Перед обновлением общих файлов в режиме администратора закройте Resolve и Fusion.",
+    "vi": "Quản lý các trình cắm OFX dùng chung được hỗ trợ cùng với bảng điều khiển Fusion tương ứng. Đóng Resolve và Fusion trước khi dùng chế độ quản trị viên để cập nhật các tệp dùng chung."
+  },
+  {
+    "id": "v157.17.note",
+    "en": "Fixed connections between identically named nodes in different buildings. Building a city and updating previews now take less time.",
+    "zh": "修正不同建築的同名節點互相誤接的問題，並加快城市生成與預覽更新。",
+    "ja": "異なる建物の同名ノードが誤って接続される問題を修正しました。都市の生成とプレビューの更新にかかる時間も短縮しました。",
+    "ko": "서로 다른 건물에서 이름이 같은 노드끼리 잘못 연결되는 문제를 수정했습니다. 도시 생성과 미리 보기 업데이트에 걸리는 시간도 줄였습니다.",
+    "ru": "Исправлены ошибочные связи между одноимёнными узлами разных зданий. Генерация города и обновление предпросмотра теперь занимают меньше времени.",
+    "vi": "Đã sửa lỗi kết nối nhầm các nút trùng tên ở những tòa nhà khác nhau. Việc tạo thành phố và cập nhật bản xem trước giờ mất ít thời gian hơn."
+  }
+]

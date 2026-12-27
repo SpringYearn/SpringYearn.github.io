@@ -103,20 +103,20 @@ test("split ZIPs are ordered, authenticated and released atomically", async () =
 test("all 14 builds contain only verified AES-256 envelopes with stable filenames", async () => {
   const builds = JSON.parse(readFileSync(new URL("../app/lab/builds.json", import.meta.url), "utf8"));
   const current = {
-    "LAB-01": "FusionDynamics2D_v0.6.4-width_zh-TW.zip",
+    "LAB-01": "FusionDynamics2D_v0.8.1-performance_zh-TW.zip",
     "LAB-02": "PaintBucket_Fusion_v0.1.4_zh-TW.zip",
     "LAB-03": "SY_Lens_Dirt_v0.93_FullBlend.zip",
     "LAB-04": "TraceGraphOFX_v0.2.7_Win11_x64_GPU_EXPERIMENTAL.zip",
     "LAB-06": "Resolve-Neural-Compat-x64-v1.0.0.zip",
-    "LAB-09": "SY_Handwriter_0.5.0.zip",
-    "LAB-10": "NebulosityResolve-0.6.0-zh-TW-Win64.zip",
-    "LAB-11": "CurveDragOFX-0.3.0-Fusion-zh-TW-Windows-x64-OneClick.zip",
+    "LAB-09": "SY_Handwriter_0.6.0.zip",
+    "LAB-10": "NebulosityResolve-0.9.0-zh-TW-Win64.zip",
+    "LAB-11": "CurveDragOFX-0.6.0-Fusion-zh-TW-Windows-x64.zip",
     "LAB-12": "SY_WarpChroma_Resolve21_v1.0.zip",
-    "LAB-13": "SY_Render_0.1.2_Blender_4.5_Windows_x64.zip",
-    "LAB-14": "atmosforge-1.3.1.zip",
-    "LAB-15": "ValorantReplayStudio_0.6.24_Windows_Blender.zip",
-    "LAB-16": "SY_Plugin_Manager_Windows11_2026-12-04.zip",
-    "LAB-17": "CityFoundry_Fusion_v1.2.0.zip",
+    "LAB-13": "SY_Render_0.2.6_Blender_4.5_Windows_x64.zip",
+    "LAB-14": "atmosforge-1.4.2.zip",
+    "LAB-15": "ValorantReplayStudio_0.7.19_Windows_Blender.zip",
+    "LAB-16": "SY_Plugin_Manager_Windows11_2026-12-21.zip",
+    "LAB-17": "CityFoundry_Fusion_v1.3.1.zip",
   };
   assert.deepEqual(Object.fromEntries(Object.entries(builds).map(([id,b]) => [id,b.originalFilename])), current);
   for (const b of Object.values(builds)) {

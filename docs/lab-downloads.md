@@ -14,30 +14,34 @@ V.148 adds AtmosForge, Valorant Replay Studio, SY Plugin Manager and CityFoundry
 Four existing projects also receive their first LAB downloads. Five earlier
 downloads are unchanged, and two have new versions.
 
+V.157 updates nine downloads and their dated checkpoints. Five builds are
+unchanged. The previous large SY Render and Replay Studio archives remain
+available in Git history at `7635eb7` to keep the Pages export small.
+
 ## Published builds
 
 | Project | Supplied version |
 | --- | --- |
-| LAB-01 / FusionDynamics2D | 0.6.4-width / zh-TW |
+| LAB-01 / FusionDynamics2D | 0.8.1-performance / zh-TW |
 | LAB-02 / Paint Bucket | 0.1.4 / zh-TW |
 | LAB-03 / SY Lens Dirt | 0.93 / FullBlend |
 | LAB-04 / TraceGraph OFX | 0.2.7 / Win11 x64 GPU EXPERIMENTAL |
 | LAB-06 / Resolve Neural Compat | 1.0.0 / x64 |
-| LAB-09 / SY_Handwriter | 0.5.0 |
-| LAB-10 / Nebulosity Resolve | 0.6.0 / zh-TW / Win64 |
-| LAB-11 / CurveDrag OFX | 0.3.0 / Fusion / Windows x64 |
+| LAB-09 / SY_Handwriter | 0.6.0 |
+| LAB-10 / Nebulosity Resolve | 0.9.0 / zh-TW / Win64 |
+| LAB-11 / CurveDrag OFX | 0.6.0 / Fusion / Windows x64 |
 | LAB-12 / SY_WarpChroma | 1.0 / Resolve 21 / Fuse and DCTL |
-| LAB-13 / SY Render | 0.1.2 / Blender 4.5 add-on / Windows x64 |
-| LAB-14 / AtmosForge | 1.3.1 / Blender 4.5+ |
-| LAB-15 / Valorant Replay Studio | 0.6.24 / Windows x64 installer and Blender add-on |
-| LAB-16 / SY Plugin Manager | 2026-12-04 / Windows 11 / clean library |
-| LAB-17 / CityFoundry | 1.2.0 / Fusion and Edit |
+| LAB-13 / SY Render | 0.2.6 / Blender 4.5 add-on / Windows x64 |
+| LAB-14 / AtmosForge | 1.4.2 / Blender 4.5+ |
+| LAB-15 / Valorant Replay Studio | 0.7.19 / Windows x64 installer and Blender add-on |
+| LAB-16 / SY Plugin Manager | 2026-12-21 / Windows 11 / clean library |
+| LAB-17 / CityFoundry | 1.3.1 / Fusion and Edit |
 
 LAB-05, LAB-07 and LAB-08 retain their development records but have no download
 button. No placeholder build is published for research or obsolete projects.
-Earlier encrypted builds are retained. FusionDynamics2D 0.6.4 masks local
-user paths in two developer documents and updates the corresponding internal
-checksums. Its executable code is unchanged. SY Plugin Manager includes only
+The FusionDynamics2D documents, Nebulosity sample layouts and CurveDrag
+test log omit local user paths. Their internal manifests have been refreshed.
+The plug-in code is unchanged. SY Plugin Manager includes only
 the application scripts, a short guide and empty defaults. No user library,
 third-party installers, local backups, scheduled task IDs or logs are shipped.
 The Replay Studio package pairs the official installer and add-on with the

@@ -21,7 +21,7 @@ test("each criterion supports both directions without changing the projects", ()
     }
   }
   assert.deepEqual(labExperiments, before);
-  assert.deepEqual(sortLabProjects(labExperiments, "updated", "desc").slice(0, 3).map(project => project.id), ["LAB-14", "LAB-15", "LAB-17"]);
+  assert.deepEqual(sortLabProjects(labExperiments, "updated", "desc").slice(0, 3).map(project => project.id), ["LAB-10", "LAB-11", "LAB-14"]);
   assert.equal(sortLabProjects(labExperiments, "name", "asc")[0].id, "LAB-14");
 });
 

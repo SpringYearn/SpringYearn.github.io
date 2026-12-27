@@ -11,13 +11,13 @@ export type LabExperiment = {
 export const labExperiments: LabExperiment[] = [
   {
     id: "LAB-01",
-    date: {"created":"2026-09-06","updated":"2026-11-22"},
+    date: {"created":"2026-09-06","updated":"2026-12-20"},
     title: "FusionDynamics2D",
     type: "Fusion Lua / Physics",
-    status: { en: "0.6.4-width", zh: "0.6.4-width" },
+    status: { en: "0.8.1-performance", zh: "0.8.1-performance" },
     body: {
-      en: "Set up gravity and collisions in Fusion, preview the simulation and bake it to keyframes. In 0.6.4, drag either edge to resize the panel without losing your selection or simulation.",
-      zh: "在 Fusion 設定重力與碰撞，預覽模擬後再烘焙成關鍵影格。0.6.4 可從面板左右兩側調整寬度，保留選取物件和模擬結果。",
+      en: "Set up gravity and collisions in Fusion, preview the motion, then bake it to keyframes. The tool flags stale previews before you bake again.",
+      zh: "在 Fusion 設定重力與碰撞，預覽動作後再烘焙成關鍵影格。重新烘焙前，工具會提醒你預覽是否已過期。",
     },
     checkpoint: {
       date: "2026.09",
@@ -86,6 +86,14 @@ export const labExperiments: LabExperiment[] = [
         body: {
           en: "Added side grips and a second row for World and Tools. Simulation and bake controls stay in view.",
           zh: "新增左右拖曳把手，把「世界」和「工具」移至第二排，模擬與烘焙按鈕常駐底部。",
+        },
+      },
+      {
+        date: "2026-12-20",
+        title: { en: "0.8.1-performance", zh: "0.8.1-performance" },
+        body: {
+          en: "In a local test with 200 objects over 240 frames, median simulation time fell from 14.53 to 6.14 seconds. Resolve testing is still pending.",
+          zh: "在 200 個物件、240 格的本機測試中，模擬時間中位數從 14.53 秒降至 6.14 秒。仍待 Resolve 實機驗證。",
         },
       },
     ],
@@ -315,13 +323,13 @@ export const labExperiments: LabExperiment[] = [
   },
   {
     id: "LAB-09",
-    date: {"created":"2026-09-30","updated":"2026-10-11"},
+    date: {"created":"2026-09-30","updated":"2026-12-22"},
     title: "SY_Handwriter",
     type: "Fusion Lua / Handwriting",
-    status: { en: "0.5.0 / local checks complete; host pending", zh: "0.5.0／本地驗證完成，實機待確認" },
+    status: { en: "0.6.0 / Text+", zh: "0.6.0 / Text+" },
     body: {
-      en: "A stroke-by-stroke handwriting tool that keeps the original Text+ font. Version 0.5.0 adds glyph skeleton fitting, per-stroke reveal regions, frame-by-frame Follower baking and custom Unicode stroke data, with 9,574 Chinese characters included. The package records 62 passing local checks. Resolve 21, Windows installation and 細明體_HKSCS still need host validation; overlapping strokes can need manual correction, and changed source animation needs rebaking.",
-      zh: "保留 Text+ 原字型的逐筆手寫動畫工具。0.5.0 加入字形骨架貼合、逐筆顯示區域、Follower 逐幀烘焙與 Unicode 自訂筆順，內附 9,574 個中文字資料。套件紀錄為 62 項本地檢查通過；Resolve 21、Windows 安裝與細明體_HKSCS 仍待實機確認。相黏或交叉筆畫可能需要手動修正，來源動畫改動後也需要重新生成。",
+      en: "Animate Text+ one stroke at a time in the original font. Set the start time and duration independently in frames or seconds. The tool includes stroke data for 9,574 Chinese characters.",
+      zh: "保留 Text+ 原字型，讓文字一筆一畫寫出來。開始時間和書寫時長可分別用影格或秒數設定，內附 9,574 個中文字的筆順。",
     },
     history: [
       {
@@ -372,18 +380,26 @@ export const labExperiments: LabExperiment[] = [
           en: "Per-stroke regions, frame-by-frame Follower baking and custom Unicode data; 62 local checks passed, host validation pending.",
           zh: "加入逐筆區域、Follower 逐幀烘焙與 Unicode 自訂筆順；62 項本地檢查通過，實機仍待確認。",
         },
-      }
+      },
+      {
+        date: "2026-12-22",
+        title: { en: "0.6.0 / Text+", zh: "0.6.0 / Text+" },
+        body: {
+          en: "Improved fine lines and crossing strokes. The installer backs up the previous version and keeps custom strokes and presets.",
+          zh: "改善細線和筆畫交叉處的顯示。安裝時會備份舊版，並保留自訂筆順和預設。",
+        },
+      },
     ],
   },
   {
     id: "LAB-10",
-    date: { created: "2026-10-12", updated: "2026-12-03" },
+    date: { created: "2026-10-12", updated: "2026-12-26" },
     title: "Nebulosity Resolve",
     type: "Fusion / OpenFX / 3D Volume",
-    status: { en: "0.6.0 / Win64", zh: "0.6.0 / Win64" },
+    status: { en: "0.9.0 / Win64", zh: "0.9.0 / Win64" },
     body: {
-      en: "Place 3D clouds and fog in a tracked shot. Quick Composite connects the footage to a camera exported from CameraTracker. Keep wind still while lining up the fog, then switch it back on.",
-      zh: "在追蹤過的鏡頭中放入立體雲霧。「追蹤素材快速合成」會接好素材與 CameraTracker 匯出的攝影機。定位時可先固定風場，調整好再恢復流動。",
+      en: "Place clouds and fog in a tracked shot and watch the result in the Fusion Viewer as you adjust it. Choose Done to apply the changes to the node or Cancel to discard them.",
+      zh: "在追蹤過的鏡頭裡放入雲霧，邊調整邊看 Fusion 檢視器裡的合成結果。按「完成」才會寫入節點，按「取消」即可放棄這次調整。",
     },
     history: [
       {
@@ -418,14 +434,22 @@ export const labExperiments: LabExperiment[] = [
           zh: "草稿與平衡模式改以原始解析度素材合成雲霧，保留細線與半透明邊緣。",
         },
       },
+      {
+        date: "2026-12-26",
+        title: { en: "0.9.0 / Fusion Viewer", zh: "0.9.0 / Fusion Viewer" },
+        body: {
+          en: "Live previews now update as you drag a slider. Collapse the preset library to make more room for the shot.",
+          zh: "拖動滑桿時可即時預覽合成結果。收合預設庫，就能騰出更多空間看畫面。",
+        },
+      },
     ],
   },
   {
     id: "LAB-11",
-    date: { created: "2026-10-30", updated: "2026-11-22" },
+    date: { created: "2026-10-30", updated: "2026-12-26" },
     title: "CurveDrag OFX",
     type: "OpenFX / Curve Distortion",
-    status: { en: "0.3.0 / Windows x64", zh: "0.3.0 / Windows x64" },
+    status: { en: "0.6.0 / Windows x64", zh: "0.6.0 / Windows x64" },
     body: {
       en: "Pull pixels along a four-point Bézier curve in Fusion. Five luminance weights let you stretch the highlights while holding the shadows in place, or do the reverse.",
       zh: "沿四點貝茲曲線拉動畫面，用五段亮度權重控制變形。可以只拉開亮部、保留陰影，也可以反過來。",
@@ -445,6 +469,14 @@ export const labExperiments: LabExperiment[] = [
         body: {
           en: "The Windows x64 package includes a one-click installer and a separate launcher that needs no administrator rights.",
           zh: "Windows x64 版加入一鍵安裝程式，也能用免管理員權限的啟動器開啟 Resolve。",
+        },
+      },
+      {
+        date: "2026-12-26",
+        title: { en: "0.6.0 / GPU", zh: "0.6.0 / GPU" },
+        body: {
+          en: "The GPU reuses data while the curve stays put. Quick drags update once per redraw, and you can undo the entire drag in one step.",
+          zh: "曲線不變時，GPU 會沿用已算好的資料。快速拖曳時會合併更新，復原一次就能回到拖曳前的位置。",
         },
       },
     ],
@@ -488,14 +520,14 @@ export const labExperiments: LabExperiment[] = [
   },
   {
     id: "LAB-13",
-    date: { created: "2026-10-12", updated: "2026-12-08" },
+    date: { created: "2026-10-12", updated: "2026-12-23" },
     title: "SY Render",
     type: "Blender / Render Engine",
     platform: "blender",
-    status: { en: "0.1.2 / Blender 4.5 add-on", zh: "0.1.2 / Blender 4.5 外掛版" },
+    status: { en: "0.2.6 / Blender 4.5 / Windows x64", zh: "0.2.6 / Blender 4.5 / Windows x64" },
     body: {
-      en: "An experimental Blender render engine with a native integration and a Windows add-on. The 0.1.2 add-on passed Install from Disk and F12 output checks in an isolated Blender 4.5.5 profile. Native development has reached a second reflection bounce and volume shadow experiments. Viewport responsiveness and performance in larger scenes still need testing.",
-      zh: "實驗性的 Blender 渲染引擎，有原生整合版與 Windows 外掛版。0.1.2 外掛在隔離的 Blender 4.5.5 環境通過從磁碟安裝及 F12 渲染檢查。原生版已加入第二次反射與體積陰影實驗，視窗即時預覽與大型場景效能仍待驗證。",
+      en: "Render with SY in Blender 4.5 on Windows. Install the ZIP directly from disk, then select SY Render. On RTX cards, the viewport tries Vulkan first and falls back to OpenGL if needed.",
+      zh: "在 Windows 版 Blender 4.5 從磁碟安裝 ZIP，再選擇 SY Render 渲染引擎。使用 RTX 顯示卡時，視窗預覽會優先使用 Vulkan，必要時切回 OpenGL。",
     },
     history: [
       {
@@ -530,18 +562,26 @@ export const labExperiments: LabExperiment[] = [
           zh: "提供 Windows x64 外掛包。在 Blender 4.5 選擇「從磁碟安裝」，直接選取 ZIP，無須解壓縮。",
         },
       },
+      {
+        date: "2026-12-23",
+        title: { en: "0.2.6 / Vulkan", zh: "0.2.6 / Vulkan" },
+        body: {
+          en: "Large meshes and dense fog use less duplicate data in the viewport. F12 renders keep your original output settings.",
+          zh: "預覽大型網格和濃霧時，減少重複儲存的資料。按 F12 渲染仍沿用原本的輸出設定。",
+        },
+      },
     ],
   },
   {
     id: "LAB-14",
-    date: { created: "2026-12-11", updated: "2026-12-15" },
+    date: { created: "2026-12-11", updated: "2026-12-26" },
     title: "AtmosForge",
     type: "Blender / Atmosphere",
     platform: "blender",
-    status: { en: "1.3.1 / Blender 4.5+", zh: "1.3.1 / Blender 4.5+" },
+    status: { en: "1.4.2 / Blender 4.5+", zh: "1.4.2 / Blender 4.5+" },
     body: {
-      en: "Start with one of 20 presets in Blender 4.5 or later. Adjust the atmosphere in Cycles, then save a copy that can render on another machine without AtmosForge installed.",
-      zh: "從 20 組預設挑一種氛圍，在 Blender 4.5 以上版本用 Cycles 預覽調整。要交給另一台電腦渲染時，存成場景副本即可，對方不需安裝 AtmosForge。",
+      en: "Layer rain, snow, petals and wind in Blender. Pack the scene and its external caches to render on another machine without installing AtmosForge there.",
+      zh: "在 Blender 疊加雨雪、花瓣與風帶。將場景連同外部快取一起打包，就能交給沒裝 AtmosForge 的電腦渲染。",
     },
     history: [
       {
@@ -552,18 +592,26 @@ export const labExperiments: LabExperiment[] = [
           zh: "修正啟用剛體磁碟快取時 Blender 可能意外關閉的問題。",
         },
       },
+      {
+        date: "2026-12-26",
+        title: { en: "1.4.2 / Geometry Nodes", zh: "1.4.2 / Geometry Nodes" },
+        body: {
+          en: "Faster frame changes and material updates in layered scenes. You can upgrade individual layers in older scenes.",
+          zh: "加快多圖層場景的換幀與材質同步。舊場景可以逐層升級。",
+        },
+      },
     ],
   },
   {
     id: "LAB-15",
-    date: { created: "2026-11-11", updated: "2026-12-13" },
+    date: { created: "2026-11-11", updated: "2026-12-23" },
     title: "Valorant Replay Studio",
     type: "Blender / Replay",
     platform: "blender",
-    status: { en: "0.6.24 / Windows x64", zh: "0.6.24 / Windows x64" },
+    status: { en: "0.7.19 / Windows x64", zh: "0.7.19 / Windows x64" },
     body: {
-      en: "Choose a player and a time range in a local replay. Export the shot from the Windows app, then edit the camera and character motion in Blender 4.5.",
-      zh: "從本機回放選出玩家和時間範圍，用 Windows 應用程式匯出片段，再到 Blender 4.5 調整攝影機和角色動作。",
+      en: "Choose a player and a time range in a VALORANT replay, then reframe the shot in Blender 4.5. The ZIP includes the Windows installer and matching add-on. Installation needs an internet connection.",
+      zh: "從 VALORANT 回放選出玩家和片段，再到 Blender 4.5 重新安排鏡位。ZIP 內含 Windows 安裝程式與同版外掛，安裝時需要連網。",
     },
     history: [
       {
@@ -574,14 +622,22 @@ export const labExperiments: LabExperiment[] = [
           zh: "整合 Windows x64 安裝程式、同版本的 Blender 外掛與發行檔校驗碼。",
         },
       },
+      {
+        date: "2026-12-23",
+        title: { en: "0.7.19 / Blender 4.5", zh: "0.7.19 / Blender 4.5" },
+        body: {
+          en: "White maps now show shallow water and reflections. Adjust waves and ripples separately in Blender. Re-export older scenes to use these controls.",
+          zh: "純白地圖加入淺水與倒影，可在 Blender 分別調整風浪和漣漪。舊場景需重新匯出才能使用。",
+        },
+      },
     ],
   },
   {
     id: "LAB-16",
-    date: { created: "2026-12-04", updated: "2026-12-04" },
+    date: { created: "2026-12-04", updated: "2026-12-21" },
     title: "SY Plugin Manager",
     type: "Fusion / Plug-ins",
-    status: { en: "Windows 11 / PowerShell 5.1", zh: "Windows 11 / PowerShell 5.1" },
+    status: { en: "2026.12.21 / Windows 11 / PowerShell 5.1", zh: "2026.12.21 / Windows 11 / PowerShell 5.1" },
     body: {
       en: "Import your own plug-ins on Windows 11. Check for missing files, preview an update with Dry Run or roll back to a saved version. The library starts empty and scheduled checks are off.",
       zh: "在 Windows 11 匯入自己的外掛，檢查有沒有缺檔。更新前可用 Dry Run 預覽變更，也能退回已保存的版本。首次啟動時清單為空，排程檢查預設關閉。",
@@ -595,14 +651,22 @@ export const labExperiments: LabExperiment[] = [
           zh: "加入受管理外掛的檔案檢查、備份與版本回復，提供繁體中文 PowerShell 操作介面。",
         },
       },
+      {
+        date: "2026-12-21",
+        title: { en: "OFX / Fusion", zh: "OFX / Fusion" },
+        body: {
+          en: "Manage supported shared OFX plug-ins and their Fusion panels together. Close Resolve and Fusion before using administrator mode to update shared files.",
+          zh: "支援的共用 OFX 外掛可連同 Fusion 面板一起管理。請先關閉 Resolve 和 Fusion，再用管理員模式更新共用檔案。",
+        },
+      },
     ],
   },
   {
     id: "LAB-17",
-    date: { created: "2026-12-09", updated: "2026-12-09" },
+    date: { created: "2026-12-09", updated: "2026-12-22" },
     title: "CityFoundry",
     type: "Fusion / 3D",
-    status: { en: "1.2.0 / Resolve Studio 21.2", zh: "1.2.0 / Resolve Studio 21.2" },
+    status: { en: "1.3.1 / Resolve Studio 21.2", zh: "1.3.1 / Resolve Studio 21.2" },
     body: {
       en: "Draw a footprint or pick one of 34 building styles. Lay out up to 30 buildings in Fusion, then return to the nodes to adjust floors, façades and lighting. Built for Resolve Studio 21.2 on Windows.",
       zh: "手繪地基，或從 34 種建築樣式開始。在 Fusion 一次排列最多 30 棟建築，之後還能回到節點修改樓層、立面與燈光。適用於 Windows 版 Resolve Studio 21.2。",
@@ -614,6 +678,14 @@ export const labExperiments: LabExperiment[] = [
         body: {
           en: "Added 34 building styles and color controls. The Edit page includes separate tower and skyline generators.",
           zh: "提供 34 款建築樣式與配色控制，剪輯頁可分別生成單棟建築或天際線。",
+        },
+      },
+      {
+        date: "2026-12-22",
+        title: { en: "1.3.1 / Fusion", zh: "1.3.1 / Fusion" },
+        body: {
+          en: "Fixed connections between identically named nodes in different buildings. Building a city and updating previews now take less time.",
+          zh: "修正不同建築的同名節點互相誤接的問題，並加快城市生成與預覽更新。",
         },
       },
     ],

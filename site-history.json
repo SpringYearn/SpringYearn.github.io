@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Updated the introduction to VCT 2026 / Lyric Frag Reel."
+      "Updated nine LAB tools and their downloads."
     ],
     "zh": [
-      "更新《VCT 2026 / Lyric Frag Reel》的作品簡介。"
+      "更新 9 款 LAB 工具的開發紀錄與下載檔。"
     ]
   },
   "releases": [
+    {
+      "version": "V.157",
+      "date": "2026-12-28",
+      "en": ["Updated nine LAB tools and their downloads."],
+      "zh": ["更新 9 款 LAB 工具的開發紀錄與下載檔。"]
+    },
     {
       "version": "V.156",
       "date": "2026-12-24",
