@@ -60,7 +60,7 @@ export function LabContent({ showResourceSections = false }: { showResourceSecti
 const LabListing = memo(function LabListing({ showResourceSections, recordDownload }: {
   showResourceSections: boolean; recordDownload: Totals["recordDownload"];
 }) {
-  const { language, locale } = useSiteLanguage();
+  const { language, locale, formatCopy } = useSiteLanguage();
   const numberFormat = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const [sortKey, setSortKey] = useListingOption<LabSortKey>("labSort", "updated");
   const [sortDirection, setSortDirection] = useListingOption<LabSortDirection>("labDirection", "desc");
@@ -128,7 +128,7 @@ const LabListing = memo(function LabListing({ showResourceSections, recordDownlo
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </h2>
-                  <p data-localize="off">{shortDescriptions[experiment.id]?.[locale] ?? experiment.type}</p>
+                  <p data-localize="off">{formatCopy(shortDescriptions[experiment.id]?.[locale] ?? experiment.type)}</p>
                 </div>
                 <CardDownload project={experiment} language={language} recordDownload={recordDownload} deferDialog />
               </article>

@@ -12,7 +12,7 @@ export function ProjectGallery({ project }: { project: Project }) {
     <div className="item-gallery-heading"><p className="mono-label">SY / {language==="en"?"Project details":"專案詳情"}</p><h2 id="project-gallery-title">{language==="en"?"Design details":"設計細節"}</h2></div>
     {project.gallery.map(image => <figure key={image.src}>
       <MediaViewer className="item-gallery-link" src={image.src} title={image.title[language]}>
-        <img src={image.src} alt={image.title[language]} loading="lazy" />
+        <img src={image.src} width={image.width} height={image.height} alt={image.title[language]} loading="lazy" />
         <span className="item-preview-caption">
           <span>{image.title[language]}</span>
           <span>{language === "en" ? "Open full image" : "開啟原圖"}<Expand aria-hidden="true" /></span>

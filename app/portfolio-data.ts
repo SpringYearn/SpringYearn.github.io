@@ -18,7 +18,7 @@ export type Project = {
   playPosition?: "lower-left";
   fit?: "cover" | "contain";
   frame?: "landscape" | "portrait";
-  gallery?: { src: string; title: Record<Language, string> }[];
+  gallery?: { src: string; width: number; height: number; title: Record<Language, string> }[];
 };
 
 export function projectTitle(project: Project, locale: Locale) {
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     thumbnail: "/works/paike-mobile-interface.webp",
     fit: "contain",
     frame: "portrait",
-    gallery: [{ src: "/works/paike-app-system.webp", title: { en: "App design system / Figma process", zh: "APP 設計系統／Figma 設計流程" } }],
+    gallery: [{ src: "/works/paike-app-system.webp", width: 1866, height: 961, title: { en: "App design system / Figma process", zh: "APP 設計系統／Figma 設計流程" } }],
   },
   {
     id: "16",
@@ -346,6 +346,8 @@ export const projects: Project[] = [
     playPosition: "lower-left",
     gallery: [{
       src: "/works/vct-2026-type.webp",
+      width: 1920,
+      height: 1080,
       title: { en: "Lyric typography on KAY/O’s visor", zh: "KAY/O 面罩上的歌詞排版" },
     }],
   },

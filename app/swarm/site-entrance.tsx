@@ -26,7 +26,7 @@ export function SiteEntrance({ button, ready, onEnter }: {
   ready: boolean;
   onEnter: () => void;
 }) {
-  const { locale } = useSiteLanguage();
+  const { locale, formatCopy } = useSiteLanguage();
   const field = useRef<HTMLCanvasElement>(null);
   const emblem = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -38,7 +38,7 @@ export function SiteEntrance({ button, ready, onEnter }: {
   return (
     <section className="site-entrance" role="dialog" aria-modal="true" aria-label="SpringYearn" style={entranceStyle} data-no-ripple>
       <canvas className="site-entrance-field" ref={field} aria-hidden="true" />
-      <button className="site-entrance-enter" ref={button} type="button" aria-label={enterCopy[locale]} disabled={!ready} onClick={onEnter}>
+      <button className="site-entrance-enter" ref={button} type="button" aria-label={formatCopy(enterCopy[locale])} disabled={!ready} onClick={onEnter}>
         <span className="site-entrance-float" ref={emblem}>
           <span className="site-entrance-zoom">
             <img className="site-entrance-logo" src="/logo.png" alt="" width={150} height={157} draggable={false} />

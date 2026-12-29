@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Added an in-page media viewer, fixed Pudding Motion Study playback and updated the Valorant Replay Studio preview."
+      "Fixed scrolling when closing artwork, added Simplified Chinese and matched the default language to your browser."
     ],
     "zh": [
-      "作品圖片與影片可在頁內放大。修復《Pudding Motion Study》播放中斷，更新 Valorant Replay Studio 預覽。"
+      "修正關閉作品預覽時的捲動偏移，新增簡體中文，首次造訪會依瀏覽器偏好選擇語言。"
     ]
   },
   "releases": [
+    {
+      "version": "V.160",
+      "date": "2026-12-30",
+      "en": ["Fixed scrolling when closing artwork, added Simplified Chinese and matched the default language to your browser."],
+      "zh": ["修正關閉作品預覽時的捲動偏移，新增簡體中文，首次造訪會依瀏覽器偏好選擇語言。"]
+    },
     {
       "version": "V.159",
       "date": "2026-12-30",

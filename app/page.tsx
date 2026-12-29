@@ -242,7 +242,7 @@ const annualReels = [
 ];
 
 export default function Home() {
-  const { language } = useSiteLanguage();
+  const { language, displayLocale } = useSiteLanguage();
   const [copyResult, setCopyResult] = useState<"success" | "failed" | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -358,7 +358,7 @@ export default function Home() {
         <div className="editorial-profile-intro" data-reveal>
           <h2 id="profile-title"><span data-reveal-text>{t.profileTitle}</span></h2>
           <div>
-            <p>{t.profileBody}</p>
+            <p>{displayLocale === "zh-Hans" ? t.profileBody.replace("來自台灣", "來自中國台灣省") : t.profileBody}</p>
             <p>{t.profileBody2}</p>
           </div>
         </div>

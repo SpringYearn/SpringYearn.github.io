@@ -120,6 +120,12 @@
   --italic-type: "Instrument Serif", "SpringYearn TC", sans-serif;
 }
 
+:root:lang(zh-Hans) {
+  --body-type: "Satoshi", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "SpringYearn TC", sans-serif;
+  --code-type: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+  --italic-type: "Instrument Serif", var(--body-type);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

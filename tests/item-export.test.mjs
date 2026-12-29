@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
+import sharp from "sharp";
 import { projects } from "../app/portfolio-data.ts";
 import { projectFiles } from "../app/project-files/files.ts";
 import { featuredWorkIds } from "../app/work/featured-data.ts";
@@ -331,6 +332,17 @@ test("preview links explain their destination and Project Files retains one deta
     assert.match(html, /<a class="item-preview-link[^"]*"[^>]*aria-label="[^"]*opens in a new tab"/);
   }
   assert.ok(!read("project-files/ratchet/index.html").includes('class="item-preview-play"'));
+});
+
+test("each gallery image reserves its natural aspect ratio before the file loads", async () => {
+  for (const project of projects) {
+    const html = read(`work/${project.id}/index.html`);
+    for (const { src } of project.gallery ?? []) {
+      const tag = html.match(/<img\b[^>]*>/g).find(image => image.includes(`src="${src}"`));
+      const { width, height } = await sharp(readFileSync(new URL("../public" + src, import.meta.url))).metadata();
+      assert.ok(tag.includes(`width="${width}"`) && tag.includes(`height="${height}"`), src);
+    }
+  }
 });
 
 test("local originals and gallery photos open in-page while external destinations stay external", () => {

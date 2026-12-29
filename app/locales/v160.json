@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v160.release",
+    "en": "Fixed scrolling when closing artwork, added Simplified Chinese and matched the default language to your browser.",
+    "zh": "修正關閉作品預覽時的捲動偏移，新增簡體中文，首次造訪會依瀏覽器偏好選擇語言。",
+    "ja": "作品のプレビューを閉じたときのスクロールのずれを修正しました。簡体字中国語に対応し、初回はブラウザーの言語設定に合わせて表示します。",
+    "ko": "작품 미리보기를 닫을 때 화면이 밀리는 문제를 고쳤습니다. 중국어 간체를 추가하고 처음 방문할 때 브라우저 언어 설정을 따르도록 했습니다.",
+    "ru": "Исправлен сдвиг страницы при закрытии просмотра работ. Добавлен упрощённый китайский. При первом посещении сайт учитывает языковые настройки браузера.",
+    "vi": "Đã sửa lỗi trang bị cuộn khi đóng bản xem trước, thêm tiếng Trung giản thể và tự chọn ngôn ngữ theo trình duyệt khi bạn truy cập lần đầu."
+  }
+]

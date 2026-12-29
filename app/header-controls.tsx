@@ -8,7 +8,7 @@ import { selectResource } from "./resources/select-resource";
 import { useTheme } from "next-themes";
 import { Dialog, DropdownMenu } from "radix-ui";
 import { ArrowUpRight, Check, ChevronDown, Globe2, Menu, Moon, Sun, X } from "lucide-react";
-import { localeNames, locales, useSiteLanguage, type Locale } from "./site-language";
+import { localeNames, locales, useSiteLanguage, type DisplayLocale } from "./site-language";
 
 const pages = [
   { id: "work", href: "/work/", en: "Work archive", zh: "作品集" },
@@ -23,7 +23,7 @@ const mobilePages = [{ id: "home", href: "/#top", en: "Home", zh: "首頁" } as 
 export function SiteHeader() {
   const route = usePathname()?.split("/")[1] ?? "";
   const active = ["lab", "project-files", "share"].includes(route) ? "resources" : route;
-  const { language, locale, setLanguage } = useSiteLanguage();
+  const { language, displayLocale, setLanguage } = useSiteLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -60,12 +60,12 @@ export function SiteHeader() {
       <DropdownMenu.Trigger className={mobile ? "mobile-language-switch" : "language-switch header-language-switch"}
         aria-label={languageLabel} title={languageLabel}>
         <Globe2 aria-hidden="true" />
-        <span data-localize="off">{localeNames[locale]}</span>
+        <span data-localize="off">{localeNames[displayLocale]}</span>
         <ChevronDown className="language-chevron" aria-hidden="true" />
       </DropdownMenu.Trigger>
       {(!mobile || !waitingForDrawer) && <DropdownMenu.Portal>
         <DropdownMenu.Content className="language-menu" sideOffset={8} align="end" collisionPadding={12} loop>
-          <DropdownMenu.RadioGroup value={locale} onValueChange={code => setLanguage(code as Locale)}>
+          <DropdownMenu.RadioGroup value={displayLocale} onValueChange={code => setLanguage(code as DisplayLocale)}>
             {locales.map(code => (
               <DropdownMenu.RadioItem className="language-menu-option" key={code} value={code} textValue={localeNames[code]}>
                 <span data-localize="off" lang={code === "zh" ? "zh-Hant" : code}>{localeNames[code]}</span>

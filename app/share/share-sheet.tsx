@@ -118,7 +118,7 @@ function FilePreview({ resource }: { resource: Extract<SharedResource, { kind: "
 }
 
 export function ShareSheet({ resource, url, children }: { resource: SharedResource; url: string; children: ReactNode }) {
-  const { language, locale } = useSiteLanguage();
+  const { language, locale, formatCopy } = useSiteLanguage();
   const lab = resource.kind === "lab";
   return <Localized>
     <section className="section-block resource-sheet" aria-labelledby="resource-name">
@@ -136,7 +136,7 @@ export function ShareSheet({ resource, url, children }: { resource: SharedResour
               <span>{resource.label}</span>
             </p>
             <h1 id="resource-name" data-localize="off" data-long-word={/\S{12}/.test(resource.title) || undefined}>{resource.title}</h1>
-            {lab ? <p data-localize="off">{resource.summary[locale]}</p> :
+            {lab ? <p data-localize="off">{formatCopy(resource.summary[locale])}</p> :
               <p>{materialLabel(resource.file, language)}</p>}
             {lab && resource.available && <p className="share-access">For authorized testers only. Contact SpringYearn for access.</p>}
           </div>

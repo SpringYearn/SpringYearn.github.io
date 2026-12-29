@@ -17,7 +17,7 @@ const initial:BuilderSnapshot={phase:'ready',done:0,total:0,cursors:0,speed:1,so
 const handoffDuration = 280;
 
 export function SwarmWebsiteBuilder() {
-  const { locale } = useSiteLanguage();
+  const { locale, formatCopy } = useSiteLanguage();
   const pathname = usePathname();
   const host = useRef<HTMLDivElement>(null);
   const entryButton = useRef<HTMLButtonElement>(null);
@@ -161,7 +161,7 @@ export function SwarmWebsiteBuilder() {
     <SiteEntrance button={entryButton} ready={entranceReady} onEnter={() => enter.current?.()} />
     <aside className="swarm-root" data-swarm-phase={state.phase} data-swarm-done={state.done} data-swarm-total={state.total} data-swarm-cursors={state.cursors} data-swarm-sound={String(state.sound)} data-no-ripple data-localize="off" aria-label="Swarm Website Builder">
       <div className="swarm-surface" ref={host} aria-hidden="true" />
-      {active && <div className="swarm-panel"><button type="button" className="swarm-skip" onClick={() => controller.current?.finish('done')}>{skipCopy[locale]} ↗</button></div>}
+      {active && <div className="swarm-panel"><button type="button" className="swarm-skip" onClick={() => controller.current?.finish('done')}>{formatCopy(skipCopy[locale])} ↗</button></div>}
     </aside>
   </>;
 }

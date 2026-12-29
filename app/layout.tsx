@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     description: shareDescription,
     type: "website",
     locale: "en_US",
-    alternateLocale: ["zh_TW","ja_JP","ko_KR","ru_RU","vi_VN"],
+    alternateLocale: ["zh_TW","zh_CN","ja_JP","ko_KR","ru_RU","vi_VN"],
     images: [shareCover],
   },
   twitter: {

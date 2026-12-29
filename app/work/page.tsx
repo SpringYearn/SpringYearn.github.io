@@ -85,7 +85,7 @@ function ArchiveMedia({ project, ready }: { project: Project; ready: boolean }) 
 }
 
 export default function WorkArchive() {
-  const { language, locale } = useSiteLanguage();
+  const { language, locale, formatCopy } = useSiteLanguage();
   const [filter, setFilter] = useListingOption<Category>("category", "all");
   const [sortKey, setSortKey] = useListingOption<WorkSortKey>("workSort", "updated");
   const [sortDirection, setSortDirection] = useListingOption<WorkSortDirection>("workDirection", "desc");
@@ -138,7 +138,7 @@ export default function WorkArchive() {
 
         <div ref={grid} className="archive-spreads" data-length={filteredProjects.length === 1 ? "single" : "multiple"}>
           {filteredProjects.map(project => {
-            const title = projectTitle(project, locale);
+            const title = formatCopy(projectTitle(project, locale));
             return (
               <article className="archive-entry" id={`work-${project.id}`} key={project.id} data-reveal
                 data-project-id={project.id} data-category={project.category} data-frame={project.frame ?? "landscape"}>

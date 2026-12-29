@@ -14,7 +14,7 @@ const slides = featuredWorkIds.map(id => projects.find(project => project.id ===
 const interval = 2000;
 
 export function FeaturedCarousel() {
-  const { language, locale } = useSiteLanguage();
+  const { language, locale, formatCopy } = useSiteLanguage();
   const stage = useRef<HTMLDivElement>(null);
   const near = useNearMedia(stage);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
@@ -143,7 +143,7 @@ export function FeaturedCarousel() {
                   <span className="sr-only" id={`edit-action-${project.id}`}>View details</span>
                   <ArrowRight aria-hidden="true" />
                 </div>
-                <p data-localize="off">{featuredSummaries[project.id][locale] ?? featuredSummaries[project.id][language]}</p>
+                <p data-localize="off">{formatCopy(featuredSummaries[project.id][locale] ?? featuredSummaries[project.id][language])}</p>
               </div>
             </Link>
             {position !== index && (

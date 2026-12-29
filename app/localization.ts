@@ -1,4 +1,4 @@
-import type {Locale} from './site-language';
+import type { DisplayLocale, Locale } from './language-preference';
 import aliases from './locales/aliases.json';
 import en from './locales/en.json';
 import zh from './locales/zh.json';
@@ -13,7 +13,14 @@ const languageFiles = {
   vi: () => import('./locales/compiled/vi.json'),
 };
 const loaded = new Set<Locale>(['en','zh']);
-export function prepareLanguage(locale: Locale): Promise<void> | undefined {
+let convert: ((text: string) => string) | undefined;
+export function prepareLanguage(locale: DisplayLocale): Promise<void> | undefined {
+  if (locale === 'zh-Hans') {
+    if (convert) return;
+    return import('opencc-js/t2cn').then(({ Converter }) => {
+      convert ??= Converter({ from: 'twp', to: 'cn' });
+    });
+  }
   if (locale === 'en' || locale === 'zh' || loaded.has(locale)) return;
   return languageFiles[locale]().then(({ default: base }) => {
     dictionaries[locale] = base;
@@ -42,13 +49,30 @@ function translateText(value:string,locale:Locale):string {
   return value;
 }
 
-export function localizeText(value: string, locale: Locale): string {
+export function simplify(text: string): string {
+  if (!convert || !/[\u3400-\u9fff]/.test(text) || /^(https?:\/\/|mailto:|\/)/i.test(text)) return text;
+  // Keep editing and interface terms idiomatic after script conversion.
+  return convert(text)
+    .replaceAll('项目档', '工程文件')
+    .replace(/(ZIP|AEP) 档/g, '$1 文件')
+    .replaceAll('动态图像', '动态影像')
+    .replaceAll('打开原图', '查看原图')
+    .replaceAll('开发纪录', '开发记录')
+    .replaceAll('拷贝链接', '复制链接')
+    .replaceAll('卷动', '滚动')
+    .replaceAll('拖曳', '拖动')
+    .replace(/^复原$/, '撤销');
+}
+
+export function localizeText(value: string, displayLocale: DisplayLocale): string {
+  const locale = displayLocale === 'zh-Hans' ? 'zh' : displayLocale;
   const text = translateText(value, locale);
   if (locale !== 'zh') return text;
 
   // Apply the current Chinese typography when rendering older records as well.
-  return text.replace(/[^\S\r\n]*／[^\S\r\n]*/g, ' / ')
+  const chinese = text.replace(/[^\S\r\n]*／[^\S\r\n]*/g, ' / ')
     .replaceAll('動態圖形', '動態設計')
     .replace(/^聯繫我$/, '聯絡我')
     .replace(/共用(?:塗鴉)?白板|共享白板/g, '塗鴉板');
+  return displayLocale === 'zh-Hans' ? simplify(chinese) : chinese;
 }

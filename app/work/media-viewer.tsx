@@ -50,12 +50,13 @@ type Props = {
 
 export function MediaViewer({ src, title, className, children, player }: Props) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLAnchorElement>(null);
   const { translate } = useSiteLanguage();
   const label = translate(player ? "Enlarge video" : "Open full image");
   const name = translate(title);
   return <Dialog.Root open={open} onOpenChange={next => { if (!next) setOpen(false); }}>
     <Dialog.Trigger asChild>
-      <a className={className} href={src} aria-label={name + " — " + label}
+      <a ref={trigger} className={className} href={src} aria-label={name + " — " + label}
         onClick={event => {
           // Preserve explicit new-tab shortcuts and the non-scripted link.
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -66,6 +67,11 @@ export function MediaViewer({ src, title, className, children, player }: Props) 
     <Dialog.Portal>
       <Dialog.Overlay className="work-viewer-backdrop" />
       <Dialog.Content className="work-viewer" aria-describedby={undefined}
+        onCloseAutoFocus={event => {
+          // Returning focus must not center a partly visible thumbnail.
+          event.preventDefault();
+          trigger.current?.focus({ preventScroll: true });
+        }}
         onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
         <Dialog.Title className="sr-only">{name}</Dialog.Title>
         <Dialog.Close className="work-viewer-close" aria-label={translate("Close")}>
