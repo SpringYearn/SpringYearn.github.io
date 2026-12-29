@@ -325,10 +325,46 @@ test("preview links explain their destination and Project Files retains one deta
   assert.ok(read("work/05/index.html").includes("Open on Instagram"));
   assert.ok(read("work/14/index.html").includes("Open full image"));
   assert.ok(read("project-files/500lbs/index.html").includes("Watch on YouTube"));
-  for (const path of ["work/01", "work/05", "work/14", "project-files/500lbs"]) {
+  for (const path of ["work/01", "work/05", "project-files/500lbs"]) {
     const html = read(path + "/index.html");
     assert.ok(html.includes("item-preview-caption"));
     assert.match(html, /<a class="item-preview-link[^"]*"[^>]*aria-label="[^"]*opens in a new tab"/);
   }
   assert.ok(!read("project-files/ratchet/index.html").includes('class="item-preview-play"'));
+});
+
+test("local originals and gallery photos open in-page while external destinations stay external", () => {
+  for (const project of projects) {
+    const html = read(`work/${project.id}/index.html`);
+    const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => decode(tag));
+    const original = links.find(tag => tag.includes(`href="${project.href}"`));
+    assert.ok(original, project.id);
+    if (project.href.startsWith("https://")) {
+      assert.match(original, /target="_blank"/, project.id);
+    }
+    for (const src of [project.href, ...(project.gallery ?? []).map(image => image.src)]) {
+      if (!src.startsWith("/works/")) continue;
+      const link = links.find(tag => tag.includes(`href="${src}"`));
+      assert.ok(link, src);
+      assert.doesNotMatch(link, /target="_blank"|opens in a new tab/, src);
+      assert.match(link, /aria-haspopup="dialog"/, src);
+    }
+  }
+});
+
+test("local MP4 originals contain the complete media declared by their containers", () => {
+  for (const { href } of projects) {
+    if (!href.startsWith("/works/") || !href.endsWith(".mp4")) continue;
+    const file = readFileSync(new URL("../out" + href, import.meta.url));
+    let hasMedia = false;
+    for (let pos = 0; pos < file.length;) {
+      const size = file.readUInt32BE(pos);
+      const type = file.toString("ascii", pos + 4, pos + 8);
+      const bytes = size === 1 ? Number(file.readBigUInt64BE(pos + 8)) : size || file.length - pos;
+      assert.ok(bytes >= 8 && pos + bytes <= file.length, `${href} has a truncated ${type} box`);
+      if (type === "mdat") hasMedia = true;
+      pos += bytes;
+    }
+    assert.ok(hasMedia, href);
+  }
 });

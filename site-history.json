@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Improved video startup, image loading and page transitions."
+      "Added an in-page media viewer, fixed Pudding Motion Study playback and updated the Valorant Replay Studio preview."
     ],
     "zh": [
-      "加快首頁影片起播，改善圖片載入與換頁流暢度。"
+      "作品圖片與影片可在頁內放大。修復《Pudding Motion Study》播放中斷，更新 Valorant Replay Studio 預覽。"
     ]
   },
   "releases": [
+    {
+      "version": "V.159",
+      "date": "2026-12-30",
+      "en": ["Added an in-page media viewer, fixed Pudding Motion Study playback and updated the Valorant Replay Studio preview."],
+      "zh": ["作品圖片與影片可在頁內放大。修復《Pudding Motion Study》播放中斷，更新 Valorant Replay Studio 預覽。"]
+    },
     {
       "version": "V.158",
       "date": "2026-12-28",

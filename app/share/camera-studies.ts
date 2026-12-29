@@ -1,4 +1,5 @@
 import { type Study, type Point, clamp, disk, green, ink, line, mix, muted, paper, polygon, ring, tau, teal, ticks } from "./preview-primitives";
+import { rifleColor, rifleProfile } from "./replay-prop";
 
 const {sin, cos} = Math;
 
@@ -132,7 +133,7 @@ export function replay(): Study {
         line(c,project([a,h,b]),project([d,h,e]),"#cedab9",2);
       }
     }
-    // A plain articulated rig shows how the same stride reads from either angle.
+    // The shoulder, both grips and the prop share the same moving frame.
     const joint=(x:number,y:number,z:number)=>project([px+x,y,pz+z]);
     const hip=.87+.045*cos(gait*2);
     const [fx,fy]=joint(0,0,0);
@@ -142,15 +143,37 @@ export function replay(): Study {
     for(const side of [-1,1]){
       const swing=sin(gait)*side, lift=Math.max(0,-cos(gait)*side);
       const knee=joint(.16+.23*swing,.49+.1*lift,side*.105);
-      const elbow=joint(-.08-.24*swing,hip+.27,side*.21);
       const color=side===1?green:"#658477";
       line(c,joint(0,hip,side*.095),knee,color,thick*1.24);
       line(c,knee,joint(.45*swing-.13*lift,.075+.32*lift,side*.11),color,thick);
-      line(c,joint(.09,hip+.5,side*.16),elbow,color,thick*.84);
-      line(c,elbow,joint(.17-.34*swing,hip+.18-.19*swing,side*.21),color,thick*.75);
     }
+    const pitch=.105+.036*sin(gait*2+.45);
+    const dx=cos(pitch)/100,dy=sin(pitch)/100;
+    const shoulder=.105+.018*sin(gait);
+    const gun=([u,v]:Point,z=0)=>joint(shoulder+dx*u-dy*v,hip+.51-dy*u-dx*v,.115+z);
+    const frontGrip=gun([68,5]), rearGrip=gun([34,10],.035);
+    const farElbow=joint(.41,hip+.25+.018*cos(gait),-.16);
+    const nearElbow=joint(.045,hip+.215+.014*sin(gait),.265);
+    line(c,joint(.1,hip+.48,-.15),farElbow,"#658477",thick*.87);
+    line(c,farElbow,frontGrip,"#8aa99a",thick*.76);
     line(c,joint(0,hip,0),joint(.1,hip+.49,0),paper,thick*2.13);
     disk(c,...joint(.135,hip+.82,0),thick*1.12,green);
+
+    // Extrude the profile so it retains a visible end face when the camera
+    // passes the barrel or looks over the runner's shoulder.
+    const half=ca*distance>.115 ? .043 : -.043;
+    const front=rifleProfile.map(p=>gun(p,half));
+    const back=rifleProfile.map(p=>gun(p,-half));
+    polygon(c,back,rifleColor);
+    for(let i=0;i<front.length;i++){
+      const j=(i+1)%front.length;
+      polygon(c,[front[i],front[j],back[j],back[i]],"#465957");
+    }
+    polygon(c,front,rifleColor);
+    disk(c,...frontGrip,thick*.43,"#abc4a5");
+    line(c,joint(.09,hip+.49,.16),nearElbow,green,thick*.94);
+    line(c,nearElbow,rearGrip,green,thick*.78);
+    disk(c,...rearGrip,thick*.46,paper);
     c.restore();
     c.strokeStyle="#adc8bd8c";c.lineWidth=1.3;c.strokeRect(273,55,324,224);
     for(const [x,y,u,v] of [[286,68,1,1],[584,68,-1,1],[286,266,1,-1],[584,266,-1,-1]]){

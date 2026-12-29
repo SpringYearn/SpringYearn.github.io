@@ -1,5 +1,6 @@
 import { springStrokes, testBars, tones, warpGrid } from "./lab-graphics";
 import { crowns, foliage, island, seasons } from "./weather-scene";
+import { rifleColor, rifleProfile } from "./replay-prop";
 
 // The web page and its unfurl use the same deterministic, vector-only artwork.
 const green = "#c2d497";
@@ -196,11 +197,17 @@ function motif(id: string) {
         <path d="M289 83V69h16m262 0h16v14m0 165v16h-16m-262 0h-16v-16" stroke={paper} strokeWidth="3"/>
         <ellipse cx="430" cy="249" rx="50" ry="7" fill={ink}/>
         <g strokeLinecap="round" strokeLinejoin="round">
-          <path d="M443 129 403 152 427 183M431 181 410 213 377 202" stroke="#81a194" strokeWidth="13"/>
-          <path d="M443 129 460 162 490 148M431 181 463 203 442 240" stroke={green} strokeWidth="14"/>
+          <path d="M443 129 477 154 510 140M431 181 410 213 377 202" stroke="#81a194" strokeWidth="13"/>
+          <path d="M431 181 463 203 442 240" stroke={green} strokeWidth="14"/>
           <path d="M443 129 431 181" stroke={paper} strokeWidth="26"/>
         </g>
         <circle cx="451" cy="99" r="16" fill={green}/>
+        <g transform="translate(443 127) rotate(7)">
+          <path d={`M${rifleProfile.join("L")}Z`} fill={rifleColor}/>
+          <circle cx="68" cy="5" r="5.5" fill="#abc4a5"/>
+        </g>
+        <path d="M443 129 439 159 476 141" stroke={green} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="476" cy="141" r="5.5" fill={paper}/>
         <path d="M80 318H560" stroke={blue} strokeWidth="4"/>
         <path d="M80 318H252M252 300V345" stroke={green} strokeWidth="5"/>
         {series(5).map(i=><circle key={i} cx={80+i*120} cy="318" r="5" fill={paper}/>)}

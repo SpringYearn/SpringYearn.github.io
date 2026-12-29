@@ -1,4 +1,5 @@
 "use client";
+import { useCallback, useRef } from "react";
 import { Localized } from "./localized";
 
 import { ScrollProgress } from "./scroll-progress";
@@ -14,11 +15,16 @@ import { featuredSummaries } from "./work/featured-data";
 import { WorkStory, WorkProjectLink } from "./work/work-story";
 import { workStories } from "./work/work-stories";
 import { ProjectGallery } from "./work/project-gallery";
+import { MediaViewer } from "./work/media-viewer";
 
 type Props = { kind: "work"; project: Project } | { kind: "project-files"; project: ProjectFile };
-function quietPreview(video: HTMLVideoElement | null) { if (video) video.volume = .25; }
 
 export function ItemPage(props: Props) {
+  const player = useRef<HTMLVideoElement>(null);
+  const quietPreview = useCallback((video: HTMLVideoElement | null) => {
+    player.current = video;
+    if (video) video.volume = .25;
+  }, []);
   const { language, locale } = useSiteLanguage();
   const chinese = language === "zh";
   const { project, kind } = props;
@@ -28,6 +34,7 @@ export function ItemPage(props: Props) {
   const video = props.kind === "work" ? props.project.mediaType === "video" ? props.project.thumbnail : null : "video" in props.project.preview ? props.project.preview.video : null;
   const poster = props.kind === "work" ? props.project.poster : preview;
   const source = props.kind === "work" ? props.project.href : "youtubeId" in props.project.preview ? `https://youtu.be/${props.project.preview.youtubeId}` : props.project.preview.video;
+  const localWork = kind === "work" && source.startsWith("/works/");
   const youtube = /^https:\/\/(?:www\.)?(?:youtu\.be|youtube\.com)\//i.test(source);
   const instagram = /^https:\/\/(?:www\.)?instagram\.com\//i.test(source);
   const xVideo = props.kind === "work" && props.project.art === "video" && /^https:\/\/x\.com\/\w+\/status\/\d+/.test(source);
@@ -39,6 +46,12 @@ export function ItemPage(props: Props) {
   const label = props.kind === "work" ? props.project.type[language] : `${props.project.software === "ae" ? "After Effects" : "DaVinci Resolve"} / ${chinese ? "免費專案檔" : "FREE PROJECT FILE"}`;
   const story = props.kind === "work" ? workStories[props.project.id] : undefined;
   const intro = props.kind === "work" ? featuredSummaries[props.project.id]?.[locale] ?? featuredSummaries[props.project.id]?.[language] : materialLabel(props.project, language);
+  const visual = !video && (
+    <span className="item-preview-visual">
+      <img src={preview} alt={title} style={{ objectFit: props.kind === "work" ? props.project.fit ?? "cover" : "cover" }} />
+      {sourceVideo && <span className="item-preview-play" data-position={props.kind === "work" ? props.project.playPosition : undefined} aria-hidden="true"><Play /></span>}
+    </span>
+  );
   return <Localized>{<main id="top" className={`site-shell item-page item-page-${kind}`}>
     <ScrollProgress /><div className="grain" aria-hidden="true" />
     <section className="section-block item-hero">
@@ -50,11 +63,21 @@ export function ItemPage(props: Props) {
       {kind === "project-files" && <p className="item-intro">{intro}</p>}
     </section>
     <section className="section-block item-content" aria-label={chinese ? "項目預覽與資訊" : "Item preview and information"} data-reveal>
-      <div className="item-preview">{video ? <video ref={quietPreview} controls playsInline preload="none" poster={poster} src={video} /> : <a className={`item-preview-link${sourceVideo ? " is-video-destination" : ""}`} href={source} target="_blank" rel="noreferrer" aria-label={`${title} — ${sourceLabel}, ${chinese ? "在新分頁開啟" : "opens in a new tab"}`}>
-        <span className="item-preview-visual"><img src={preview} alt={title} style={{ objectFit: props.kind === "work" ? props.project.fit ?? "cover" : "cover" }} />
-        {sourceVideo && <span className="item-preview-play" data-position={props.kind === "work" ? props.project.playPosition : undefined} aria-hidden="true"><Play /></span>}</span>
-        <span className="item-preview-caption"><span>{!sourceVideo && <Expand aria-hidden="true" />}{sourceLabel}</span><ArrowUpRight aria-hidden="true" /></span>
-      </a>}</div>
+      <div className="item-preview">
+        {video ? (
+          <video ref={quietPreview} controls playsInline preload="none" poster={poster} src={video} />
+        ) : localWork ? (
+          <MediaViewer className="item-preview-link" src={source} title={title}>
+            {visual}
+            <span className="item-preview-caption"><span>{sourceLabel}</span><Expand aria-hidden="true" /></span>
+          </MediaViewer>
+        ) : (
+          <a className={`item-preview-link${sourceVideo ? " is-video-destination" : ""}`} href={source} target="_blank" rel="noreferrer" aria-label={`${title} — ${sourceLabel}, ${chinese ? "在新分頁開啟" : "opens in a new tab"}`}>
+            {visual}
+            <span className="item-preview-caption"><span>{!sourceVideo && <Expand aria-hidden="true" />}{sourceLabel}</span><ArrowUpRight aria-hidden="true" /></span>
+          </a>
+        )}
+      </div>
       <div className="item-information">
         {props.kind === "work" ? <>
           <p className="mono-label item-category">{label}</p>
@@ -66,7 +89,9 @@ export function ItemPage(props: Props) {
           <p className="item-file-meta">{props.project.filename} / {props.project.bytes >= 1_000_000_000 ? `${(props.project.bytes / 1_000_000_000).toFixed(2)} GB` : `${(props.project.bytes / 1_000_000).toFixed(1)} MB`}</p>
           <a className="pf-download-link" href={props.project.downloadUrl} download={props.project.downloadUrl.startsWith("/") ? props.project.filename : undefined} target={props.project.downloadUrl.startsWith("/") ? undefined : "_blank"} rel="noreferrer"><span>{chinese ? "免費下載" : "Free download"}</span><Download aria-hidden="true" /></a>
         </>}
-        {video && <a className="text-link" href={source} target="_blank" rel="noreferrer">{chinese ? "觀看原始作品 / 預覽" : "View original work / preview"}<ArrowUpRight aria-hidden="true" /></a>}
+        {video && (localWork
+          ? <MediaViewer className="text-link" src={source} title={title} player={player}>{chinese ? "放大影片" : "Enlarge video"}<Expand aria-hidden="true" /></MediaViewer>
+          : <a className="text-link" href={source} target="_blank" rel="noreferrer">{chinese ? "觀看原始作品 / 預覽" : "View original work / preview"}<ArrowUpRight aria-hidden="true" /></a>)}
         <Link className="text-link" href="/#contact">{chinese ? "聯絡" : "Contact"}<ArrowUpRight aria-hidden="true" /></Link>
       </div>
     </section>

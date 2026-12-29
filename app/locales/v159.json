@@ -1,0 +1,20 @@
+[
+  {
+    "id": "v159.release",
+    "en": "Added an in-page media viewer, fixed Pudding Motion Study playback and updated the Valorant Replay Studio preview.",
+    "zh": "作品圖片與影片可在頁內放大。修復《Pudding Motion Study》播放中斷，更新 Valorant Replay Studio 預覽。",
+    "ja": "作品の画像や動画をページ内で拡大できるようになりました。『Pudding Motion Study』の再生が途中で止まる問題を修正し、Valorant Replay Studio のプレビューを更新しました。",
+    "ko": "페이지에서 작품 이미지와 영상을 확대할 수 있습니다. Pudding Motion Study 재생이 중간에 멈추는 문제를 해결하고 Valorant Replay Studio 미리보기를 업데이트했습니다.",
+    "ru": "Фото и видео теперь можно увеличить прямо на странице. Исправлено воспроизведение Pudding Motion Study и обновлено превью Valorant Replay Studio.",
+    "vi": "Giờ bạn có thể phóng to ảnh và video ngay trên trang. Đã sửa lỗi Pudding Motion Study dừng giữa chừng và cập nhật bản xem trước của Valorant Replay Studio."
+  },
+  {
+    "id": "v159.expand",
+    "en": "Enlarge video",
+    "zh": "放大影片",
+    "ja": "動画を拡大",
+    "ko": "동영상 확대",
+    "ru": "Увеличить видео",
+    "vi": "Phóng to video"
+  }
+]
