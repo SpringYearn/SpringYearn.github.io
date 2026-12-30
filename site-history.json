@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Fixed scrolling when closing artwork, added Simplified Chinese and matched the default language to your browser."
+      "Images and videos now expand smoothly from their place on the page and return when closed."
     ],
     "zh": [
-      "修正關閉作品預覽時的捲動偏移，新增簡體中文，首次造訪會依瀏覽器偏好選擇語言。"
+      "作品圖片與影片可從原位平滑放大，關閉時收回原位。"
     ]
   },
   "releases": [
+    {
+      "version": "V.161",
+      "date": "2026-12-30",
+      "en": ["Images and videos now expand smoothly from their place on the page and return when closed."],
+      "zh": ["作品圖片與影片可從原位平滑放大，關閉時收回原位。"]
+    },
     {
       "version": "V.160",
       "date": "2026-12-30",

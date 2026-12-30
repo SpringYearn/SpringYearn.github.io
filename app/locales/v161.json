@@ -1,0 +1,11 @@
+[
+  {
+    "id": "v161.release",
+    "en": "Images and videos now expand smoothly from their place on the page and return when closed.",
+    "zh": "作品圖片與影片可從原位平滑放大，關閉時收回原位。",
+    "ja": "作品の画像や動画がその場から滑らかに拡大し、閉じると元の位置に戻るようになりました。",
+    "ko": "작품 이미지와 영상이 원래 위치에서 부드럽게 확대되고, 닫으면 제자리로 돌아갑니다.",
+    "ru": "Изображения и видео плавно разворачиваются на странице и возвращаются на место при закрытии.",
+    "vi": "Ảnh và video phóng to mượt mà ngay tại chỗ và thu về vị trí ban đầu khi đóng."
+  }
+]

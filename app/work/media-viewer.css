@@ -8,6 +8,19 @@
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
+/* Keep the source in flow, with no second copy beneath the moving artwork. */
+img[data-viewer-source] { visibility: hidden; }
+.item-preview[data-viewer-source]::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+}
+@media (max-width: 620px) {
+  .item-preview[data-viewer-source]::before { max-height: none; }
+}
+.work-viewer video { aspect-ratio: 16 / 9; }
 .work-viewer {
   display: grid;
   place-items: center;
@@ -54,10 +67,6 @@
   .work-viewer { --viewer-width: min(78vw, 100vw - 136px); --viewer-height: 88dvh; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .work-viewer > :is(img, .work-viewer-video) {
-    animation: work-enlarge 280ms cubic-bezier(.2,.78,.22,1);
-  }
   .work-viewer-close { transition: color .18s, background .18s, scale .18s; }
   .work-viewer-close:active { scale: .9; }
-  @keyframes work-enlarge { from { transform: scale(.94) translateY(8px); opacity: .35; } }
 }
