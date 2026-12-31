@@ -78,11 +78,11 @@ test("V.157 updates nine projects without changing any other LAB record or downl
   }
 });
 
-test("V.161 extends V.160 without changing existing releases or date automation", () => {
-  const before = JSON.parse(gitFile("site-history.json", "ff64da14d8dd0984b2dace8d318900c855d20133"));
+test("V.162 extends V.161 without changing existing releases or date automation", () => {
+  const before = JSON.parse(gitFile("site-history.json", "18979932abd3b57beeb601fcce557fb48ade80eb"));
   const after = JSON.parse(read("site-history.json"));
-  assert.equal(after.releases[0].version, "V.161");
-  assert.equal(after.releases[0].date, "2026-12-30");
+  assert.equal(after.releases[0].version, "V.162");
+  assert.equal(after.releases[0].date, "2027-01-01");
   for (const locale of ["en", "zh"]) assert.deepEqual(after.latestUpdate[locale], after.releases[0][locale]);
   assert.deepEqual(after.releases.slice(1), before.releases);
   for (const key of ["initialLastUpdated", "previousReleaseCommit", "timeZone"]) {

@@ -4,13 +4,19 @@
   "timeZone": "Asia/Taipei",
   "latestUpdate": {
     "en": [
-      "Images and videos now expand smoothly from their place on the page and return when closed."
+      "Added the 2026 showreel to the homepage."
     ],
     "zh": [
-      "作品圖片與影片可從原位平滑放大，關閉時收回原位。"
+      "首頁新增 2026 年度總結。"
     ]
   },
   "releases": [
+    {
+      "version": "V.162",
+      "date": "2027-01-01",
+      "en": ["Added the 2026 showreel to the homepage."],
+      "zh": ["首頁新增 2026 年度總結。"]
+    },
     {
       "version": "V.161",
       "date": "2026-12-30",

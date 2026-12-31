@@ -251,8 +251,12 @@ test("homepage sections are named by their headings and the showreel leads to th
   const resourcesLink = homeWorks.match(/<a\b[^>]*id="lab"[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.match(resourcesLink, /href="\/resources\/"/);
   assert.match(resourcesLink, /Free project files and tools/);
-  assert.match(homeWorks, /youtu\.be\/nC9t-suMW7Y/);
-  assert.match(homeWorks, /youtu\.be\/B97PZErKCOQ/);
+  const annualReels = [...homeWorks.matchAll(/<a\b[^>]*href="https:\/\/youtu\.be\/([^"?]+)[^"]*"[^>]*>(\d{4})</g)];
+  assert.deepEqual(annualReels.map(([, id, year]) => [year, id]), [
+    ["2026", "XQLZiY20Omw"],
+    ["2025", "nC9t-suMW7Y"],
+    ["2024", "B97PZErKCOQ"],
+  ]);
   for (const panel of ["editorial-showreel", "editorial-profile-intro", "editorial-brand", "editorial-practice",
     "editorial-history-heading", "editorial-event", "editorial-contact-info", "editorial-socials"]) {
     assert.ok([...home.matchAll(new RegExp(`class="${panel}"[^>]*>`, "g"))].some(([tag]) => tag.includes("data-reveal=")), panel);

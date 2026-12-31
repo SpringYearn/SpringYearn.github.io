@@ -70,7 +70,7 @@ test('Simplified Chinese is lazy and keeps names, links and the other locales in
   assert.equal(exports.prepareLanguage('zh-Hans'), undefined);
 });
 
-for (const version of ["v137", "v140", "v150", "v151", "v152", "v153", "v154", "v155", "v156", "v157", "v158", "v159", "v160", "v161"]) test(`${version} labels resolve in all six languages`, () => {
+for (const version of ["v137", "v140", "v150", "v151", "v152", "v153", "v154", "v155", "v156", "v157", "v158", "v159", "v160", "v161", "v162"]) test(`${version} labels resolve in all six languages`, () => {
   const rows = JSON.parse(readFileSync(new URL(`../app/locales/${version}.json`, import.meta.url), "utf8"));
   const {localizeText} = exports;
   for (const row of rows) {

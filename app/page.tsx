@@ -232,6 +232,10 @@ const socialLinks = [
 
 const annualReels = [
   {
+    year: "2026",
+    href: "https://youtu.be/XQLZiY20Omw?si=bShGuSQaGLZ_KilW",
+  },
+  {
     year: "2025",
     href: "https://youtu.be/nC9t-suMW7Y?si=yDNmrzpVW0p3dn1x",
   },

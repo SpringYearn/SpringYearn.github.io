@@ -16,7 +16,8 @@ test("daily groups retain all release versions and bilingual notes without chang
       assert.deepEqual(day[language], [...new Set(original.flatMap(release => release[language]))]);
     }
   }
-  assert.deepEqual(days.slice(0, 31).map(day => day.version), [
+  assert.deepEqual(days.slice(0, 32).map(day => day.version), [
+    "V.162",
     "V.159 — V.161",
     "V.157 — V.158",
     "V.155 — V.156",
